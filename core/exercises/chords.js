@@ -73,6 +73,31 @@ module.exports = {
     }
   },
 
+  "sixth-chords": {
+    "sixth-as-home": {
+      title: "The sixth chord as home", tempo: 110, comp: "drop2", swing: true, line: { position: 10 },
+      bars: [
+        { chord: "Dm7", solo: seq("A4 C5 E5 D5 C5/4 A4/4") },
+        { chord: "G7",  solo: seq("B4 D5 F5 E5 D5/4 B4/4") },
+        { chord: "C6",  solo: seq("E5/4 C5 A4 G4/4 A4/4") },
+        { chord: "C6",  solo: seq("G4 A4 C5/4 A4/2") }
+      ]
+    },
+    "line-cliche": {
+      title: "The minor line cliche", tempo: 100, comp: "drop2", swing: true, line: { position: 10 },
+      bars: [
+        { chord: "Cm",       voicing: "8 x 10 8 8 x", solo: seq("C5/2 G4/4 Eb4/4") },
+        { chord: "Cm(maj7)", voicing: "8 x 9 8 8 x",  solo: seq("B4/2 G4/4 Eb4/4") },
+        { chord: "Cm7",      voicing: "8 x 8 8 8 x",  solo: seq("Bb4/2 G4/4 Eb4/4") },
+        { chord: "Cm6",      voicing: "8 x 7 8 8 x",  solo: seq("A4/2 G4/4 Eb4/4") },
+        { chord: "Dm7b5",    solo: seq("Ab4 F4 D4 F4 Ab4/4 C5/4") },
+        { chord: "G7b9",     voicing: "x x 9 10 9 10", solo: seq("B4 D5 F5 D5 Ab4/4 G4/4") },
+        { chord: "Cm6",      solo: seq("C5/4 A4/4 G4/4 Eb4/4") },
+        { chord: "Cm6",      solo: seq("C5/2 r/2") }
+      ]
+    }
+  },
+
   "extensions": {
     "ninths-and-thirteenths": {
       title: "Ninths and thirteenths", tempo: 110, comp: ["rootless", "drop2"],

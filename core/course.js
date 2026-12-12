@@ -21,6 +21,7 @@ var COURSE = [
       { slug: "seventh-chords", en: { title: "Seventh chords", blurb: "Four chord qualities, built in thirds, and the seven chords of a major key." } },
       { slug: "shell-voicings", en: { title: "Shell voicings", blurb: "Root, third and seventh: three-note shapes that cover most jazz comping." } },
       { slug: "drop-2", en: { title: "Drop 2 voicings", blurb: "Four-note chords that fit under the fingers, in every inversion." } },
+      { slug: "sixth-chords", en: { title: "Sixth chords and m(maj7)", blurb: "C6 and Cm6 as home chords, and the minor major seventh in the line cliché." } },
       { slug: "extensions", en: { title: "Extensions: 9, 11, 13", blurb: "Colour tones above the seventh, and why guitarists leave out the root." } }
     ]
   },
