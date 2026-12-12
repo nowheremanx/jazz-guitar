@@ -47,7 +47,7 @@ var COURSE = [
       { slug: "superimposition", en: { title: "Arpeggio superimposition", blurb: "Arpeggios built on the third or the fifth that reach the chord's ninth." } },
       { slug: "motifs", en: { title: "Motifs and development", blurb: "A short idea, repeated, moved, extended and shifted, instead of a stream of notes." } },
       { slug: "phrasing", en: { title: "Rhythm and phrasing", blurb: "Anticipations, displacement and rests: where the notes fall matters as much as which notes." } },
-      { slug: "triad-pairs", en: { title: "Triad pairs and side-slipping", blurb: "Two triads a step apart for a modern sound, and a shape moved a half step out and back." } },
+      { slug: "triad-pairs", en: { title: "Triad pairs", blurb: "Two triads a step apart, with no notes in common, for an open, modern sound." } },
       { slug: "octaves", en: { title: "Octaves and double stops", blurb: "Melodies in octaves, and lines in thirds and sixths." } }
     ]
   },

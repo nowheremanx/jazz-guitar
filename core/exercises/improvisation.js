@@ -142,13 +142,13 @@ module.exports = {
         { chord: "Dm7", solo: seq("F4 A4 G4 B4 D5/2") }
       ]
     },
-    "side-slip": {
-      title: "A half step up and back", tempo: 110, comp: "drop2", swing: true,
+    "two-five-one": {
+      title: "Two pairs through a ii-V-I", tempo: 110, comp: "drop2", swing: true, line: { position: 10 },
       bars: [
-        { chord: "Dm7", solo: seq("D4 F4 G4 A4 C5 A4 G4 F4") },
-        { chord: "Dm7", solo: seq("Eb4 Gb4 Ab4 Bb4 Db5 Bb4 Ab4 Gb4") },
-        { chord: "Dm7", solo: seq("F4 D4 F4 G4 A4 C5 A4 G4") },
-        { chord: "Dm7", solo: seq("F4/4 D4/2 r/4") }
+        { chord: "Dm7",   solo: seq("C5 A4 F4 A4 B4 G4 D4 G4") },
+        { chord: "G7",    solo: seq("F4 A4 C5 A4 B4 D5 B4 G4") },
+        { chord: "Cmaj7", solo: seq("G4 B4 D5 B4 C5 E5 C5 A4") },
+        { chord: "Cmaj7", solo: seq("D5 B4 A4 C5 E5/2") }
       ]
     }
   },
