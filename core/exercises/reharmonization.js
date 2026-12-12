@@ -5,10 +5,11 @@ var seq = require("./seq.js").seq;
 /* the melody of the last lesson, the same in all three exercises */
 var TUNE = ["E5/2 D5/4 C5/4", "E5/2 G4/2", "F4/4 A4/4 D5/4 C5/4", "B4/2 F4/2",
             "E4/4 G4/4 C5/4 E5/4", "D5/2 A4/2", "C5/4 D5/4 F5/2", "E5/1"];
-function tune(chords, extra) {
+/* respell: bars (0-based) whose melody is written another way over the new chord, the same pitches with new names */
+function tune(chords, extra, respell) {
   var ex = { tempo: 90, comp: ["drop2", "shell"], swing: true, line: { position: 10, open: 20 }, bars: [] };
   for (var k in extra) ex[k] = extra[k];
-  for (var i = 0; i < 8; i++) ex.bars.push({ chord: chords[i], solo: seq(TUNE[i]) });
+  for (var i = 0; i < 8; i++) ex.bars.push({ chord: chords[i], solo: seq(respell && respell[i] || TUNE[i]) });
   return ex;
 }
 
@@ -22,7 +23,7 @@ module.exports = {
         { chord: "Cmaj7", solo: seq("E4/1") },
         { chord: "Cmaj7", solo: seq("B4/2 G4/2") },
         { chord: "Dm7",   solo: seq("F4/2 C5/2") },
-        { chord: "Db7",   solo: seq("B4/2 F4/2") },
+        { chord: "Db7",   solo: seq("Cb5/2 F4/2") },
         { chord: "Cmaj7", solo: seq("E4/1") },
         { chord: "Cmaj7", solo: seq("B4/2 G4/2") }
       ]
@@ -33,7 +34,7 @@ module.exports = {
         { chord: "Cmaj7 A7",  solo: seq("C5 B4 G4 E4 C#4 E4 G4 Bb4") },
         { chord: "Dm7 G7",    solo: seq("A4 F4 D4 C4 B3 D4 F4 Ab4") },
         { chord: "Cmaj7 Eb7", solo: seq("G4 B4 C5 E5 Db5 Bb4 G4 Eb4") },
-        { chord: "Dm7 Db7",   solo: seq("D4 F4 A4 C5 F4 Ab4 B4 Db5") }
+        { chord: "Dm7 Db7",   solo: seq("D4 F4 A4 C5 F4 Ab4 Cb5 Db5") }
       ]
     }
   },
@@ -76,7 +77,7 @@ module.exports = {
         { chord: "Cmaj7 A7",     solo: seq("G4 B4 D5 C5 C#5 A4 G4 E4") },
         { chord: "Dm7 G7",       solo: seq("F4 A4 C5 E5 D5 B4 G4 F4") },
         { chord: "Cmaj7",        solo: seq("E4/2 r/2") },
-        { chord: "Em7 Ebdim7",   solo: seq("E4 G4 B4 D5 C5 A4 Gb4 Eb4") },
+        { chord: "Em7 Ebdim7",   solo: seq("E4 G4 B4 D5 Dbb5 Bbb4 Gb4 Eb4") },
         { chord: "Dm7 G7",       solo: seq("D4 F4 A4 C5 B4 G4 F4 D4") },
         { chord: "Cmaj7",        solo: seq("C4 E4 G4 B4 D5/4 B4/4") },
         { chord: "Cmaj7",        solo: seq("C5/2 r/2") }
@@ -137,6 +138,6 @@ module.exports = {
   "step-by-step": {
     "plain": tune(["Cmaj7", "Am7", "Dm7", "G7", "Cmaj7", "Fmaj7", "Dm7 G7", "Cmaj7"], { title: "A melody with plain chords" }),
     "two-fives": tune(["Cmaj7", "Em7 A7", "Dm7", "G7", "Gm7 C7", "Fmaj7", "Dm7 G7", "Cmaj7"], { title: "The melody with ii-Vs" }),
-    "colours": tune(["Cmaj7", "C#dim7", "Dm7", "Db7", "Cmaj7", "Fmaj7", "Fm6 Bb7", "Cmaj7"], { title: "The melody with new colours" })
+    "colours": tune(["Cmaj7", "C#dim7", "Dm7", "Db7", "Cmaj7", "Fmaj7", "Fm6 Bb7", "Cmaj7"], { title: "The melody with new colours" }, { 3: "Cb5/2 F4/2" })
   }
 };

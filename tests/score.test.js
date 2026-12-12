@@ -187,6 +187,21 @@ test("seq reads triplets and accents", () => {
   assert.throws(() => seq("r/4>"), /accent/);
 });
 
+test("double sharps and flats are written as named, and chord shapes are spelled from their chord", () => {
+  assert.deepStrictEqual(seq("Cb5 Dbb5/4 Fx4 F##4 E#4+Bbb4").map(n => n.note), ["Cb5", "Dbb5", "F##4", "F##4", "E#4"]);
+  assert.strictEqual(seq("E#4+Bbb4")[0].with[0].note, "Bbb4");
+  const ex = { comp: "none", bass: "none", bars: [
+    { chord: "Db7", solo: seq("Cb5/4 Dbb5/4 F##4/4 E#4/4") },
+    { chord: "Ebdim7", solo: seq("x-6-7-5-7-x/1") },
+    { chord: "C#7", solo: seq("x-4-6-4-6-4/1") }] };
+  const { tex, line } = Score.build(ex);
+  assert.deepStrictEqual(line.notes.slice(0, 4).map(n => n.midi), [71, 72, 67, 65]);
+  const bars = parse(tex).tracks[0].staves[0].bars;
+  const modes = bars.map(bar => bar.voices[0].beats.map(b => b.notes.map(n => n.accidentalMode).join(",")).join(" "));
+  /* 3 sharp, 4 double sharp, 5 flat, 6 double flat, 0 as the key gives it */
+  assert.deepStrictEqual(modes, ["5 6 4 3", "5,6,6,5", "3,3,0,3,3"]);
+});
+
 test("triplet eighths take a third of a beat each and are written as triplets", () => {
   const ex = { comp: "drop2", bars: [{ chord: "Dm7", solo: seq("D4/8t E4/8t F4/8t A4/4> C5/2") }] };
   const bar = parse(Score.build(ex).tex).tracks[0].staves[0].bars[0];

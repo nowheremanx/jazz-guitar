@@ -79,23 +79,25 @@ var Score = (function () {
     }
     return { note: w.note, midi: m, s: s, f: f, string: 6 - s };
   }
-  /* A black key's accidental. A note written as a name keeps its own (F#4, Bb3); a note given as a number (a chord shape,
-     arp()) is spelled from the chord it sounds over: its degree picks the letter, so F# in D7 and Bb in C7 come out
-     right. A degree the chord does not hold is read as the usual tension (b9, #9 over a major third, #11 beside a
-     perfect fifth, b13). */
+  /* A note's accidental. A note written as a name keeps its own, double sharps and flats included (F#4, Bb3, Cb4,
+     Dbb4, F##4); a note given as a number (a chord shape, arp()) is spelled from the chord it sounds over: its degree
+     picks the letter, so F# in D7, Bb in C7, E# in C#7 and Dbb (the bb7) in Ebdim7 come out right. A degree the chord
+     does not hold is read as the usual tension (b9, #9 over a major third, #11 beside a perfect fifth, b13). */
   var LETTERS = "CDEFGAB", NATURAL = [0, 2, 4, 5, 7, 9, 11];
+  var ACC = { "#": "{acc #}", "##": "{acc x}", "b": "{acc b}", "bb": "{acc bb}" };
+  var BY_DIFF = { 1: "{acc #}", 2: "{acc x}", 11: "{acc b}", 10: "{acc bb}" };
   function spell(note, midi, chord, C) {
-    var pc = midi % 12;
-    if ([1, 3, 6, 8, 10].indexOf(pc) < 0) return "";
-    if (typeof note === "string") return note.indexOf("#") > 0 ? "{acc #}" : "{acc b}";
+    var pc = midi % 12, black = [1, 3, 6, 8, 10].indexOf(pc) >= 0;
+    if (typeof note === "string") return ACC[/^[A-Ga-g](##|#|bb|b)?/.exec(note)[1] || ""] || "";
     var c = chord && C.parse(chord), m = chord && /^([A-G])/.exec(chord);
-    if (!c || !m) return "{acc b}";
+    if (!c || !m) return black ? "{acc b}" : "";
     var Q = C.qual(c.q), i = (pc - c.root + 12) % 12, k = Q.iv.indexOf(i), deg;
     if (k >= 0) deg = Q.lab[k] === "R" ? 1 : parseInt(Q.lab[k].replace(/[#b]/g, ""), 10);
     else deg = { 0: 1, 1: 9, 2: 9, 3: Q.iv.indexOf(4) >= 0 ? 9 : 3, 4: 3, 5: 11, 6: Q.iv.indexOf(7) >= 0 ? 11 : 5,
                  7: 5, 8: Q.iv.indexOf(7) >= 0 ? 13 : 5, 9: 13, 10: 7, 11: 7 }[i];
     var letter = (LETTERS.indexOf(m[1]) + (deg - 1)) % 7, diff = (pc - NATURAL[letter] + 12) % 12;
-    return diff === 1 ? "{acc #}" : "{acc b}";
+    if (BY_DIFF[diff]) return BY_DIFF[diff];
+    return diff === 0 ? "" : black ? "{acc b}" : "";
   }
 
   /* the bass's second note: the chord's own fifth (a b5 on a half-diminished or diminished chord) */
