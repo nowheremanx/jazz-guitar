@@ -1,0 +1,61 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: basics
+lesson: fretboard
+---
+import Exercise from "../../../components/Exercise.astro";
+import ScaleBox from "../../../components/ScaleBox.astro";
+
+A pianist sees every note once, laid out from left to right. A guitarist sees most notes in several places at once:
+the same pitch sits on up to four or five strings, at different frets. That is the guitar's difficulty and its gift.
+Once you know where the notes are, you can choose the place that keeps your hand still, and play a whole phrase
+without looking for the next note.
+
+## The notes on the neck
+
+The six strings are tuned E A D G B E, from the thickest to the thinnest. Each fret raises the pitch by a half step,
+so twelve frets bring a string back to its own name an octave higher. Between most natural notes there is a whole
+step, two frets; between E and F and between B and C there is only a half step, one fret. With those two facts you
+can name every fret from any open string.
+
+<ScaleBox root="C" scale="major" labels="names" from={0} to={12} caption="The natural notes from the open strings to the twelfth fret. Every C is orange." />
+
+Learn the notes on the sixth and fifth strings first. Most chord shapes in this course have their root there, and
+every other note can be found from those two strings.
+
+## Octaves
+
+The fastest way to find a note on another string is its octave shape. From the sixth or fifth string, the octave is
+**two strings up and two frets up**. From the fourth or third string it is **two strings up and three frets up**,
+because the B string is tuned one half step lower than the pattern of the other strings would put it. You will meet
+that extra fret again in every shape that crosses from the G string to the B string.
+
+## Positions
+
+A **position** is where the hand sits: the index finger over one fret, the other fingers over the next three, one
+finger per fret. In fifth position the index covers fret 5 and the little finger fret 8. Every note in those four
+frets, on all six strings, is under a finger without moving the hand; a reach of one fret either side is a small
+stretch. Jazz lines are played in positions like this, and the tab on this site is fingered the same way.
+
+## Exercise 1: octave shapes
+
+Each bar plays the root of the chord and its octave, low, high, low, high. Watch the tab: over Cmaj7 and Dm7 the
+low note is on the third string and the octave three frets higher on the first string; over Am7 the low note is on
+the fourth string and the octave three frets higher on the second; over G7 the low note is on the fifth string at
+fret 10 and the octave two frets higher on the third string.
+
+<Exercise lesson="fretboard" id="octave-shapes" />
+
+## Exercise 2: one phrase in two positions
+
+The first two bars play a short phrase over a ii-V in fifth position, between frets 5 and 8. Bars 3 and 4 play the
+same notes, at the same pitch, between frets 10 and 13, one string lower each time. Nothing sounds different, but
+the hand is somewhere else: this is how a guitarist chooses where to play a line.
+
+<Exercise lesson="fretboard" id="two-positions" />
+
+## Practice ideas
+
+- Name the note at every fret of the sixth string, then the fifth, saying the names aloud while you play.
+- Pick a note and find it on every string between the nut and the twelfth fret, using the octave shapes.
+- Turn on **Backing only** and play the roots of the chords in Exercise 2 in fifth position, then between frets 10 and 13.

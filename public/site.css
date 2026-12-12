@@ -94,3 +94,16 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-ali
 .exercise .at-highlight * { fill: var(--accent); stroke: var(--accent); }
 .exercise .at-selection div { background: rgba(179, 84, 30, 0.15); }
 
+
+/* scale diagrams: a window of the fretboard, high E on top as in tab */
+.scalebox { margin: 16px 0; max-width: 100%; }
+.scalebox svg { display: block; max-width: 100%; height: auto; }
+.scalebox .name { font: 600 11px system-ui, sans-serif; fill: var(--ink); }
+.scalebox .string { stroke: #b9b9be; stroke-width: 1; }
+.scalebox .grid { stroke: #d5d5d9; stroke-width: 1; }
+.scalebox .nut { fill: var(--ink); }
+.scalebox .fret { font: 9px system-ui, sans-serif; fill: var(--muted); }
+.scalebox .dot { fill: var(--ink); }
+.scalebox .dot.root { fill: var(--accent); }
+.scalebox .deg { font: 600 7.5px system-ui, sans-serif; fill: #fff; }
+.scalebox figcaption { font-size: 13px; color: var(--muted); }

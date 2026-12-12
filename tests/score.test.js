@@ -55,3 +55,36 @@ test("a note's string pin is kept", () => {
   assert.strictEqual(line.notes[0].string, 2);
   assert.strictEqual(line.notes[0].f, 5);
 });
+
+const BAR = (chord, extra) => Object.assign({ chord, solo: [{ note: "C4", dur: 2 }, { note: "E4", dur: 2 }] }, extra || {});
+
+test("swing: every bar plays with a triplet feel", () => {
+  const score = parse(Score.build({ comp: "drop2", swing: true, bars: [BAR("Cmaj7"), BAR("Dm7 G7")] }).tex);
+  assert.deepStrictEqual(score.masterBars.map(m => m.tripletFeel), [2, 2]);
+});
+
+test("swing: a bar's own setting overrides the exercise's", () => {
+  const ex = { comp: "drop2", bars: [BAR("Cmaj7"), BAR("Cmaj7", { swing: true }), BAR("Cmaj7", { swing: true }), BAR("Cmaj7", { swing: false })] };
+  assert.deepStrictEqual(parse(Score.build(ex).tex).masterBars.map(m => m.tripletFeel), [0, 2, 2, 0]);
+  const straight = parse(Score.build({ comp: "drop2", bars: [BAR("Cmaj7")] }).tex);
+  assert.deepStrictEqual(straight.masterBars.map(m => m.tripletFeel), [0]);
+});
+
+test("compRhythm four: the comping strikes every beat, split between two chords", () => {
+  const score = parse(Score.build({ comp: "drop2", compRhythm: "four", bars: [BAR("Cmaj7"), BAR("Dm7 G7")] }).tex);
+  const bars = score.tracks[1].staves[0].bars;
+  for (const bar of bars) {
+    const beats = bar.voices[0].beats;
+    assert.strictEqual(beats.length, 4);
+    assert.ok(beats.every(b => b.duration === 4 && b.notes.length >= 3));
+  }
+  const pitches = b => b.notes.map(n => n.realValue).sort().join(",");
+  const two = bars[1].voices[0].beats;
+  assert.strictEqual(pitches(two[0]), pitches(two[1]));
+  assert.strictEqual(pitches(two[2]), pitches(two[3]));
+  assert.notStrictEqual(pitches(two[1]), pitches(two[2]));
+});
+
+test("an unknown comp rhythm is refused", () => {
+  assert.throws(() => Score.build({ comp: "drop2", compRhythm: "polka", bars: [BAR("Cmaj7")] }), /comp rhythm/);
+});

@@ -1,5 +1,4 @@
 /* All exercises by lesson id. */
-var chords = require("./chords.js"), progressions = require("./progressions.js"), all = {}, k;
-for (k in chords) all[k] = chords[k];
-for (k in progressions) all[k] = progressions[k];
+var parts = [require("./basics.js"), require("./chords.js"), require("./progressions.js")], all = {}, k;
+parts.forEach(function (part) { for (k in part) { if (all[k]) throw new Error("two lessons named " + k); all[k] = part[k]; } });
 module.exports = all;

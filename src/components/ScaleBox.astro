@@ -1,0 +1,54 @@
+---
+/* A scale on a window of the fretboard, drawn at build time: the strings run left to right as in tab, high E on
+   top, frets from..to (fret 0 is drawn left of the nut). Every note of the scale in the window is marked with its
+   degree (R, 2, b3 ...) or, with labels="names", its name; the root is orange.
+   <ScaleBox root="C" scale="R 2 3 4 5 6 7" from={7} to={10} caption="Seventh position" />
+   scale is a list of degrees above the root, or a name from SCALES below. */
+import { createRequire } from "node:module";
+const require = createRequire(process.cwd() + "/");
+const Chords = require("./core/chords.js");
+const SCALES = { major: "R 2 3 4 5 6 7" };
+const SEMIS = { R: 0, "1": 0, b2: 1, "2": 2, "#2": 3, b3: 3, "3": 4, "4": 5, "#4": 6, b5: 6, "5": 7, "#5": 8, b6: 8, "6": 9, bb7: 9, b7: 10, "7": 11 };
+const { root, scale = "major", from = 0, to = 4, caption, labels = "degrees", name } = Astro.props;
+const rootChord = Chords.parse(root);
+if (!rootChord) throw new Error("not a note: " + root);
+const degrees = String(SCALES[scale] || scale).trim().split(/\s+/);
+const byPc = {};
+for (const d of degrees) {
+  if (!(d in SEMIS)) throw new Error("not a degree: " + d);
+  const pc = Chords.mod12(rootChord.root + SEMIS[d]);
+  byPc[pc] = labels === "names" ? Chords.spell(root, d, pc) : d;
+}
+const OPEN = Chords.OPEN;                       /* low E first */
+const DX = 24, DY = 17, X0 = from === 0 ? 30 : 14, Y0 = name ? 26 : 12;
+const cols = to - from + 1, fretted = from === 0 ? cols - 1 : cols;
+const W = X0 + fretted * DX + 8, H = Y0 + DY * 5 + 28;
+/* the centre of a fret's cell: an open string sits left of the nut */
+const cx = f => f === 0 ? X0 - 14 : X0 + (f - Math.max(from, 1) + 0.5) * DX;
+const marks = [];
+for (let row = 0; row < 6; row++) {
+  const s = 5 - row;
+  for (let f = from; f <= to; f++) {
+    const pc = Chords.mod12(OPEN[s] + f);
+    if (byPc[pc] !== undefined) marks.push({ x: cx(f), y: Y0 + row * DY, lab: byPc[pc], root: pc === rootChord.root });
+  }
+}
+const firstFret = Math.max(from, 1);
+const nums = [];
+for (let f = firstFret; f <= to; f++) nums.push(f);
+---
+<figure class="scalebox">
+  <svg viewBox={`0 0 ${W} ${H}`} width={W * 1.25} role="img" aria-label={`${root} ${scale}, frets ${from} to ${to}`}>
+    {name && <text x={W / 2} y="12" text-anchor="middle" class="name">{name}</text>}
+    {Array.from({ length: 6 }, (_, row) => <line x1={X0} x2={X0 + fretted * DX} y1={Y0 + row * DY} y2={Y0 + row * DY} class="string" />)}
+    {Array.from({ length: fretted + 1 }, (_, i) => i === 0 && from <= 1
+      ? <rect x={X0 - 2} y={Y0} width="3" height={DY * 5} class="nut" />
+      : <line x1={X0 + i * DX} x2={X0 + i * DX} y1={Y0} y2={Y0 + DY * 5} class="grid" />)}
+    {nums.map(f => <text x={cx(f)} y={Y0 + DY * 5 + 16} text-anchor="middle" class="fret">{f}</text>)}
+    {marks.map(m => <g>
+      <circle cx={m.x} cy={m.y} r="7.5" class={m.root ? "dot root" : "dot"} />
+      <text x={m.x} y={m.y + 3} text-anchor="middle" class="deg">{m.lab}</text>
+    </g>)}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

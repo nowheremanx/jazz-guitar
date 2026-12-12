@@ -13,7 +13,8 @@ The outline (sections, lessons, titles) is `core/course.js`; it drives the home 
 contents column and the previous/next links. A lesson is `src/pages/en/<section>/<lesson>.mdx` with the
 `Lesson.astro` layout. In it, `<Exercise lesson="..." id="..." />` builds its score from `core/` at build time, and
 alphaTab draws it in the browser with notation and tab, a looping band, a "backing only" switch and speed;
-`<ChordBox name="G7" frets="3 x 3 4 x x" />` draws a chord diagram with each note's degree.
+`<ChordBox name="G7" frets="3 x 3 4 x x" />` draws a chord diagram with each note's degree, and
+`<ScaleBox root="C" scale="major" from={7} to={10} />` draws a scale on a window of the fretboard.
 
 ```
 npm ci
@@ -30,9 +31,10 @@ Every push to `main` runs the tests, builds and deploys to GitHub Pages (`.githu
 - `chords.js`: chords and jazz voicings, copied from Lo-PDA's chord book.
 - `score.js`: an exercise (chords + solo line) to alphaTex: solo, comping with smooth voice leading, bass.
 - `course.js`: the course outline.
-- `exercises/`: the exercises by section (`chords.js`, `progressions.js`), written with `seq.js`'s short form:
+- `exercises/`: the exercises by section (`basics.js`, `chords.js`, `progressions.js`), written with `seq.js`'s short form:
   `"C4 E4/4 r/2 F#4/4. G3@4"` (duration after `/`, default an eighth; a dot; `@n` pins the note to string n).
   A bar may hold two chords (`"Dm7 G7"`, two beats each) and may fix the comping voicing (`voicing: "x 5 7 5 6 x"`).
+  `swing: true` swings the eighths (per exercise or per bar) and `compRhythm: "four"` comps on every beat.
 
 ## core/line.js
 

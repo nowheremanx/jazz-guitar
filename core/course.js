@@ -2,7 +2,18 @@
    section pages and previous/next links from this; a translation adds its own titles next to "en".
    Sections with no lessons are planned and shown greyed out. Text CC BY 4.0. */
 var COURSE = [
-  { slug: "basics", en: { title: "Basics", blurb: "Scales, intervals, keys and swing feel, laid out on the fretboard." }, lessons: [] },
+  {
+    slug: "basics",
+    en: { title: "Basics", blurb: "Scales, intervals, keys and swing feel, laid out on the fretboard." },
+    lessons: [
+      { slug: "fretboard", en: { title: "The fretboard and positions", blurb: "Where the notes are, how octaves repeat, and what it means to play in a position." } },
+      { slug: "intervals", en: { title: "Intervals on the neck", blurb: "Every interval is a shape under the fingers, with one twist between the G and B strings." } },
+      { slug: "major-scale", en: { title: "The major scale in positions", blurb: "Two positions of C major, each played without moving the hand." } },
+      { slug: "keys", en: { title: "Keys and the cycle of fifths", blurb: "Why keys gain one sharp or flat at a time, and the cycle that orders jazz harmony." } },
+      { slug: "triads", en: { title: "Triads and inversions", blurb: "Three-note chords on three adjacent strings, in every inversion, up the neck." } },
+      { slug: "swing", en: { title: "Swing feel", blurb: "Long and short eighths, the beat on two and four, and notes that land off the beat." } }
+    ]
+  },
   {
     slug: "chords",
     en: { title: "Jazz Chords", blurb: "Seventh chords and the guitar's own ways of voicing them: shells, drop 2 and extensions." },
