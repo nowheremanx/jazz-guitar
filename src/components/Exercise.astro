@@ -28,11 +28,6 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     </label>
     <span class="status" aria-live="polite"></span>
   </div>
-  <div class="where">
-    <span class="pos" aria-live="off">Bar 1 / {ex.bars.length}</span>
-    <span class="range" hidden></span>
-    <button type="button" class="clear" hidden title="Loop the whole exercise again">Clear selection</button>
-  </div>
   <p class="hint">Click a note to start there. Drag across notes to loop just that part.</p>
   <div class="sheet"></div>
 </section>
@@ -89,36 +84,6 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
       if (r.top < 60 || r.bottom > window.innerHeight - 20) window.scrollBy({ top: r.top - window.innerHeight * 0.3, behavior: "smooth" });
     });
     api.error.on((e: any) => { status.textContent = "Could not load: " + (e && e.message || e); });
-
-    /* where the player is: "Bar 3 / 12 · Loop 2", and the bars a selection loops */
-    const pos = root.querySelector(".where .pos") as HTMLElement;
-    const range = root.querySelector(".where .range") as HTMLElement;
-    const clear = root.querySelector(".clear") as HTMLButtonElement;
-    let lastBar = 0, loops = 1;
-    const barAt = (tick: number) => {
-      const mbs = score ? score.masterBars : [];
-      let i = 0;
-      while (i + 1 < mbs.length && mbs[i + 1].start <= tick) i++;
-      return i;
-    };
-    const showPos = () => { pos.textContent = `Bar ${lastBar + 1} / ${score ? score.masterBars.length : 0}` + (loops > 1 ? ` · Loop ${loops}` : ""); };
-    api.playedBeatChanged.on((beat: any) => {
-      const bar = beat.voice.bar.index;
-      if (playing && bar < lastBar) loops++;
-      lastBar = bar;
-      showPos();
-    });
-    api.playerStateChanged.on((e: any) => { if (e.state !== 1 && e.stopped) { loops = 1; lastBar = 0; showPos(); } });
-    api.playbackRangeChanged.on((e: any) => {
-      const r = e.playbackRange;
-      clear.hidden = range.hidden = !r;
-      if (r) {
-        const a = barAt(r.startTick) + 1, b = barAt(Math.max(r.startTick, r.endTick - 1)) + 1;
-        range.textContent = a === b ? `Looping bar ${a}` : `Looping bars ${a}-${b}`;
-      }
-      loops = 1; showPos();
-    });
-    clear.addEventListener("click", () => { api.playbackRange = null; api.clearPlaybackRangeHighlight(); });
 
     play.addEventListener("click", () => api.playPause());
     root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach(b => b.addEventListener("click", () => { view = b.dataset.view!; render(); }));

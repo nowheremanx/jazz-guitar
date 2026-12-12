@@ -94,5 +94,3 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-ali
 .exercise .at-highlight * { fill: var(--accent); stroke: var(--accent); }
 .exercise .at-selection div { background: rgba(179, 84, 30, 0.15); }
 
-.exercise .where { display: flex; align-items: center; gap: 12px; padding: 8px 12px 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 36px; flex-wrap: wrap; }
-.exercise .where .range { color: var(--accent); font-weight: 500; }
