@@ -16,13 +16,14 @@ var COURSE = [
   },
   {
     slug: "chords",
-    en: { title: "Jazz Chords", blurb: "Seventh chords and the guitar's own ways of voicing them: shells, drop 2 and extensions." },
+    en: { title: "Jazz Chords", blurb: "Seventh chords and the guitar's own ways of voicing them: shells, drop 2, sixths, extensions and altered dominants." },
     lessons: [
       { slug: "seventh-chords", en: { title: "Seventh chords", blurb: "Four chord qualities, built in thirds, and the seven chords of a major key." } },
       { slug: "shell-voicings", en: { title: "Shell voicings", blurb: "Root, third and seventh: three-note shapes that cover most jazz comping." } },
       { slug: "drop-2", en: { title: "Drop 2 voicings", blurb: "Four-note chords that fit under the fingers, in every inversion." } },
       { slug: "sixth-chords", en: { title: "Sixth chords and m(maj7)", blurb: "C6 and Cm6 as home chords, and the minor major seventh in the line cliché." } },
-      { slug: "extensions", en: { title: "Extensions: 9, 11, 13", blurb: "Colour tones above the seventh, and why guitarists leave out the root." } }
+      { slug: "extensions", en: { title: "Extensions: 9, 11, 13", blurb: "Colour tones above the seventh, and why guitarists leave out the root." } },
+      { slug: "altered-dominants", en: { title: "Altered dominants", blurb: "The b9, #9 and #5 on a dominant chord: the shapes, and where each altered note goes." } }
     ]
   },
   {
