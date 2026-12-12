@@ -1,0 +1,20 @@
+---
+/* An old address that moved: a plain page that sends the browser on at once, with the site's icon so the browser
+   doesn't ask the domain root for one (that 404 showed as a console error). */
+const { to, text = "This lesson has moved:" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = base + to;
+const canonical = new URL(href, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Jazz Guitar</title>
+    <meta http-equiv="refresh" content={"0;url=" + href} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={base + "favicon.svg"} type="image/svg+xml" />
+  </head>
+  <body><p>{text} <a href={href}>{canonical}</a></p></body>
+</html>

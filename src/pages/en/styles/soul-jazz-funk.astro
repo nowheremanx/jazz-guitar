@@ -1,5 +1,5 @@
 ---
 /* The old address of the soul jazz and funk lesson: it was split into two lessons. */
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-return Astro.redirect(base + "en/styles/soul-jazz/");
+import Redirect from "../../../layouts/Redirect.astro";
 ---
+<Redirect to="en/styles/soul-jazz/" />

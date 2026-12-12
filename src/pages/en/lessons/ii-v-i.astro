@@ -1,5 +1,5 @@
 ---
 /* The first lesson's old address: it moved into the Progressions section. */
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-return Astro.redirect(base + "en/progressions/ii-v-i/");
+import Redirect from "../../../layouts/Redirect.astro";
 ---
+<Redirect to="en/progressions/ii-v-i/" />
