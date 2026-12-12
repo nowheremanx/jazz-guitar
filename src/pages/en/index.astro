@@ -4,9 +4,9 @@ import { COURSE, sectionUrl, lessonUrl } from "../../lib/course.mjs";
 const lang = "en";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
-<Base title="Lessons">
-  <h1>Jazz Guitar</h1>
-  <p class="lead">Free, open-source jazz guitar lessons. Every exercise shows standard notation and tab, plays with a band that loops, and lets you mute the solo to improvise yourself. The tab is fingered by a solver that keeps each line under one hand.</p>
+<Base title="Jazz Guitar">
+  <h1 class="home">Free, open-source jazz guitar lessons</h1>
+  <p class="lead">Every exercise shows standard notation and tab, plays with a band that loops, and lets you mute the solo to improvise yourself. The tab is fingered by a solver that keeps each line under one hand.</p>
   <ol class="sectionlist">
     {COURSE.map((s, i) => (
       <li class={s.lessons.length ? "" : "planned"}>

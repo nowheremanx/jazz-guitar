@@ -3,6 +3,9 @@ body { margin: 0; line-height: 1.6; }
 header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 header { padding-top: 16px; font-weight: 600; }
 header a { color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 700; }
+.brand img { display: block; border-radius: 6px; }
+h1.home { font-size: 30px; margin-top: 32px; }
 footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 8px; }
 a { color: var(--accent); }
 .exercise { border: 1px solid var(--line); border-radius: 10px; margin: 24px 0; overflow: hidden; }

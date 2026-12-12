@@ -1,5 +1,5 @@
 ---
-const { title = "Jazz Guitar", lang = "en" } = Astro.props.frontmatter || Astro.props;
+const { title = "Jazz Guitar", lang = "en", description = "Free, open-source jazz guitar lessons with notation, tab and a band that plays along." } = Astro.props.frontmatter || Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 <!doctype html>
@@ -7,13 +7,19 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Jazz Guitar</title>
+    <title>{title === "Jazz Guitar" ? title : title + " · Jazz Guitar"}</title>
+    <meta name="description" content={description} />
     <link rel="icon" href={base + "favicon.svg"} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={base + "apple-touch-icon.png"} />
+    <meta property="og:title" content={title === "Jazz Guitar" ? title : title + " · Jazz Guitar"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(base + "social-preview.png", Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href={base + "site.css"} />
     <script is:inline src={base + "alphatab/alphaTab.min.js"}></script>
   </head>
   <body data-base={base}>
-    <header><a href={base + "en/"}>Jazz Guitar</a></header>
+    <header><a class="brand" href={base + "en/"}><img src={base + "logo.svg"} width="28" height="28" alt="" />Jazz Guitar</a></header>
     <main><slot /></main>
     <footer>
       <p>Lesson text and examples: CC BY 4.0. Code: MIT. <a href="https://github.com/nowheremanx/jazz-guitar">Source on GitHub</a>.</p>

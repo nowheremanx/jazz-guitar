@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#b3541e"/><text x="16" y="23" font-size="18" text-anchor="middle" fill="#fff" font-family="serif">ii</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Jazz Guitar">
+  <rect width="64" height="64" rx="14" fill="#b3541e"/>
+  <path d="M10 25H54M10 30H54M10 35H54M10 40H54M10 45H54M10 50H54" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+  <g fill="#fff"><circle cx="24" cy="17" r="3.6"/><circle cx="40" cy="17" r="3.6"/><path d="M18 25H27V46H30V50H18V46H21V28.5H18Z M34 25H43V46H46V50H34V46H37V28.5H34Z"/></g>
+</svg>
