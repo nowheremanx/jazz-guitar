@@ -98,7 +98,7 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-ali
 /* scale diagrams: a window of the fretboard, high E on top as in tab */
 .scalebox { margin: 16px 0; max-width: 100%; }
 .scalebox svg { display: block; max-width: 100%; height: auto; }
-.scalebox .name { font: 600 11px system-ui, sans-serif; fill: var(--ink); }
+.scalebox .name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
 .scalebox .string { stroke: #b9b9be; stroke-width: 1; }
 .scalebox .grid { stroke: #d5d5d9; stroke-width: 1; }
 .scalebox .nut { fill: var(--ink); }

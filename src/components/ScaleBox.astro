@@ -21,7 +21,7 @@ for (const d of degrees) {
   byPc[pc] = labels === "names" ? Chords.spell(root, d, pc) : d;
 }
 const OPEN = Chords.OPEN;                       /* low E first */
-const DX = 24, DY = 17, X0 = from === 0 ? 30 : 14, Y0 = name ? 26 : 12;
+const DX = 24, DY = 17, X0 = from === 0 ? 30 : 14, Y0 = 12;
 const cols = to - from + 1, fretted = from === 0 ? cols - 1 : cols;
 const W = X0 + fretted * DX + 8, H = Y0 + DY * 5 + 28;
 /* the centre of a fret's cell: an open string sits left of the nut */
@@ -41,8 +41,8 @@ const nums = [];
 for (let f = firstFret; f <= to; f++) nums.push(f);
 ---
 <figure class="scalebox">
+  {name && <div class="name">{name}</div>}
   <svg viewBox={`0 0 ${W} ${H}`} width={W * 1.25} role="img" aria-label={`${title}, frets ${from} to ${to}`}>
-    {name && <text x={W / 2} y="12" text-anchor="middle" class="name">{name}</text>}
     {Array.from({ length: 6 }, (_, row) => <line x1={X0} x2={X0 + fretted * DX} y1={Y0 + row * DY} y2={Y0 + row * DY} class="string" />)}
     {Array.from({ length: fretted + 1 }, (_, i) => i === 0 && from <= 1
       ? <rect x={X0 - 2} y={Y0} width="3" height={DY * 5} class="nut" />
