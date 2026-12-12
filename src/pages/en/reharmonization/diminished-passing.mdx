@@ -1,0 +1,67 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: reharmonization
+lesson: diminished-passing
+---
+import Exercise from "../../../components/Exercise.astro";
+import ChordBox from "../../../components/ChordBox.astro";
+import ChordRow from "../../../components/ChordRow.astro";
+
+When two chords have roots a whole step apart, like Cmaj7 and Dm7, there is a note between them: C#. A
+**diminished seventh chord** on that note fills the gap, and the bass climbs a half step at a time: C, C#, D. This is
+the **diminished passing chord**, and it is one of the oldest sounds in jazz.
+
+## Why it works
+
+A diminished seventh chord is built from minor thirds: C#dim7 is C#, E, G and Bb (R, b3, b5, bb7). Those are also the
+3, 5, b7 and b9 of **A7b9**, the V of D minor. So C#dim7 is A7b9 without its root, and it leads to Dm7 the way a
+dominant leads to its target: C# rises to D, Bb falls to A, G falls to F.
+
+The same holds a step higher. D#dim7 (D#, F#, A, C) is B7b9 without its root, and it leads to Em7. In C major the
+rising passing chords are:
+
+| From | Passing chord | To |
+|---|---|---|
+| Cmaj7 | C#dim7 | Dm7 |
+| Dm7 | D#dim7 | Em7 |
+| Fmaj7 | F#dim7 | C/G (Cmaj7 with G in the bass) |
+
+The last one is common at the end of a phrase: the bass climbs F, F#, G and the chord on G is the tonic.
+
+The diminished chord also works on the way down, as a chromatic step with no dominant pull. Between Em7 and Dm7 it
+is **Ebdim7** (Eb, Gb, A, C): the bass falls E, Eb, D. Here C is the bb7: strictly D double flat, written as C, the note it sounds as.
+
+## On the guitar
+
+Put the two shapes side by side and the link is plain to see: C#dim7 on the top four strings is A7b9 with the root
+on the sixth string taken away. A diminished seventh chord also repeats every three frets, because it is all minor
+thirds, so this one shape slid up three frets is the same four notes again.
+
+<ChordRow>
+  <ChordBox name="C#dim7" frets="x x 5 6 5 6" caption="passing" />
+  <ChordBox name="A7b9" frets="5 x 5 6 5 6" caption="V7b9 of Dm" />
+</ChordRow>
+
+## Exercise 1: diminished chords on the way up
+
+Cmaj7 C#dim7, Dm7 D#dim7, Em7 A7, Dm7 G7. In the first two bars the line goes up the major or minor chord and
+comes down the diminished one, and the last note of each diminished arpeggio is its root, C# and then D#, which
+rises a half step to the root of the next chord. Bars 3 and 4, Em7 A7 Dm7 G7, are a iii-VI-ii-V that leads back to
+Cmaj7 at the top.
+
+<Exercise lesson="diminished-passing" id="rising" />
+
+## Exercise 2: up from the IV, down from the iii
+
+Eight bars. The first phrase climbs Fmaj7 to F#dim7, and the F# at the end of bar 1 rises to G, the 5 of Cmaj7,
+so the line plays the C/G sound even though the bass plays C. The second phrase uses the falling passing chord:
+Em7 to Ebdim7 to Dm7. The line ends bar 5 on Eb, the root of Ebdim7, and falls a half step to D at the start of
+bar 6.
+
+<Exercise lesson="diminished-passing" id="up-and-down" />
+
+## Practice ideas
+
+- Play the C#dim7 shape above, then slide it up three, six and nine frets, and hear that it is the same chord.
+- Comp Exercise 1 yourself with drop 2 shapes, and keep the top note moving by step as the bass climbs.
+- In a tune with a bar of I and a bar of ii, split the first bar and add the diminished chord on beats 3 and 4.

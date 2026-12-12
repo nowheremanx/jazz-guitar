@@ -1,0 +1,69 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: reharmonization
+lesson: related-ii
+---
+import Exercise from "../../../components/Exercise.astro";
+import ChordBox from "../../../components/ChordBox.astro";
+import ChordRow from "../../../components/ChordRow.astro";
+
+Every dominant chord has a **related ii**: the minor seventh chord whose root is a fifth above the dominant's root.
+Put it in front of the dominant and the dominant becomes a [ii-V](../../progressions/ii-v-i/). Jazz musicians
+do this all the time, often without writing it down, because it gives the line one more chord to outline and makes
+the harmony move twice as fast.
+
+## Finding the ii
+
+Count up a fifth from the dominant's root, or think of the dominant as a V and ask which key it is the V of. The
+ii of that key is the related ii.
+
+| Dominant | It is the V of | Related ii |
+|---|---|---|
+| A7 | D | Em7 |
+| D7 | G | Am7 |
+| G7 | C | Dm7 |
+| C7 | F | Gm7 |
+
+The ii usually takes the first half of the dominant's bar, or the bar before it. Either way the dominant
+still leads to the same chord as before, so the melody does not have to change.
+
+## A chain of dominants
+
+A common place to add ii chords is a chain of **secondary dominants**, where each dominant falls a fifth to the
+next: Cmaj7, A7, D7, G7, and back to C. With a related ii in front of each one, the chain becomes three ii-Vs in a row:
+Em7 A7, Am7 D7, Dm7 G7. Each dominant now moves to the next ii instead of straight to the next dominant. A7 goes to
+Am7, a chord on its own root, and the ear accepts it because Am7 D7 is the next ii-V in the chain.
+
+## On the guitar
+
+A ii and its V share two notes, so the change is small. In these shells for Am7 to D7 the root moves from the
+sixth string to the fifth, C stays where it is (the b3 of Am7 becomes the b7 of D7), and G, the b7 of Am7, falls a
+half step to F#, the 3 of D7.
+
+<ChordRow>
+  <ChordBox name="Am7" frets="5 x 5 5 x x" caption="ii of G" />
+  <ChordBox name="D7" frets="x 5 4 5 x x" caption="V of G" />
+</ChordRow>
+
+## Exercise 1: a chain of dominants
+
+Four bars, one chord each: Cmaj7, A7, D7, G7. Every bar starts on a note close to the end of the last one: the B
+at the end of bar 1 falls to Bb, the b9 of A7; the E at the end of bar 2 rises to F#, the 3 of D7; and the C at the
+end of bar 3 falls to B, the 3 of G7.
+
+<Exercise lesson="related-ii" id="dominants" />
+
+## Exercise 2: the same chain with a ii before each V
+
+The same four bars with the related ii added: Cmaj7, Em7 A7, Am7 D7, Dm7 G7. Each ii gets beats 1 and 2 and each
+dominant keeps beats 3 and 4. The line now outlines eight chords instead of four, mostly as straight arpeggios. The
+Bb at the end of bar 2, the b9 of A7, falls to A, the root of Am7, and the C at the end of bar 3, the b7 of D7, rises
+to D, the root of Dm7.
+
+<Exercise lesson="related-ii" id="with-ii" />
+
+## Practice ideas
+
+- Play both exercises with **Backing only** and listen to how much busier the second one sounds under the same tune.
+- Take any tune you know with a bar of a single dominant chord, and comp the related ii on beats 1 and 2.
+- Do the reverse: find a ii-V in a tune and play only the V for the whole bar. Both versions are correct.

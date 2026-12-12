@@ -1,0 +1,63 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: reharmonization
+lesson: tritone-sub
+---
+import Exercise from "../../../components/Exercise.astro";
+import ChordBox from "../../../components/ChordBox.astro";
+import ChordRow from "../../../components/ChordRow.astro";
+
+To **reharmonize** is to give a melody new chords. The melody stays the same, and the new chords colour it
+differently or lead to the next chord in a new way. The first and most used trick is the **tritone substitution**:
+any dominant seventh chord can be replaced by the dominant seventh a tritone (three whole steps) away.
+
+## Why it works
+
+What makes G7 want to move to C is its **tritone**, the 3 and the b7: B and F. Look for the other dominant chord
+that holds those same two notes, and you find Db7. Its 3 is F and its b7 is Cb, which sounds the same as B.
+
+| | R | 3 | 5 | b7 |
+|---|---|---|---|---|
+| **G7** | G | B | D | F |
+| **Db7** | Db | F | Ab | Cb (B) |
+
+The two notes swap jobs, the 3 of one chord is the b7 of the other, but the sound of the tritone is the same, and
+it resolves the same way: B rises to C and F falls to E. What changes is the bass. Instead of falling a fifth from
+G to C, it falls a half step from Db to C, which is smooth and a little darker.
+
+The same goes for every dominant: A7 and Eb7 share C# and G, D7 and Ab7 share F# and C. The tritone substitute
+of the V is often called the **bII7**, because Db is a half step above the key's root.
+
+## On the guitar
+
+The shells make this easy to see. The G7 shell has its root on the sixth string; the Db7 shell has its root on the
+fifth string, and the other two notes, F and B, stay on the same frets. Only the bass note moves.
+
+<ChordRow>
+  <ChordBox name="G7" frets="3 x 3 4 x x" caption="V7" />
+  <ChordBox name="Db7" frets="x 4 3 4 x x" caption="bII7" />
+</ChordRow>
+
+## Exercise 1: the same two notes over G7 and Db7
+
+Eight bars of half notes, two ii-V-Is in C. The first time the V is G7, the second time it is Db7, and the line is
+the same: F and C over Dm7, then B and F over the dominant, then E over Cmaj7. Over G7, B is the 3 and F the b7; over
+Db7, B is the b7 and F the 3. Listen to the bass under those two bars, and to how the same B and F sound over it.
+
+<Exercise lesson="tritone-sub" id="shared-tritone" />
+
+## Exercise 2: tritone substitutes in a turnaround
+
+The turnaround I-VI7-ii-V, Cmaj7 A7 Dm7 G7, played once as written and once with both dominants swapped: A7
+becomes Eb7 and G7 becomes Db7. In the first half the line climbs to the b9 of each dominant, Bb over A7 and Ab over
+G7, which falls a half step to the next chord. In the second half each bar outlines the substitute from the top
+down or the bottom up, so bar 3 ends on Eb, the root of Eb7, and bar 4 climbs Db7 from F, its 3, to Db, its root.
+After Cmaj7 the roots of the second half fall a half step at a time, Eb, D, Db, and land on C at the top.
+
+<Exercise lesson="tritone-sub" id="turnaround" />
+
+## Practice ideas
+
+- Play the shells of Exercise 1 yourself, G7 then Db7, and keep the two top fingers still while the bass moves.
+- Find the tritone substitute of every dominant in a blues you know, then play it with one or two of them swapped.
+- Over Exercise 2, improvise with the arpeggio of each substitute: Eb7 over the A7 bar, Db7 over the G7 bar.

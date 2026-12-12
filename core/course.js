@@ -78,7 +78,17 @@ var COURSE = [
       { slug: "coltrane-cycles", en: { title: "Major-third cycles", blurb: "Three keys a major third apart, and how they stand in for a ii-V-I." } }
     ]
   },
-  { slug: "reharmonization", en: { title: "Reharmonization", blurb: "Tritone substitution, passing chords and other ways to recolour a tune." }, lessons: [] },
+  {
+    slug: "reharmonization", en: { title: "Reharmonization", blurb: "Tritone substitution, passing chords and other ways to recolour a tune." },
+    lessons: [
+      { slug: "tritone-sub", en: { title: "Tritone substitution", blurb: "Swap a dominant for the one a tritone away, which shares its 3 and b7." } },
+      { slug: "related-ii", en: { title: "Adding related ii chords", blurb: "Put the ii in front of any dominant, so each V becomes a ii-V." } },
+      { slug: "diminished-passing", en: { title: "Diminished passing chords", blurb: "A diminished seventh between two chords a whole step apart." } },
+      { slug: "approach-chords", en: { title: "Chromatic approach chords", blurb: "Reach any chord from the same chord a half step above or below." } },
+      { slug: "modal-interchange", en: { title: "Modal interchange", blurb: "Borrow the minor iv and the backdoor ii-V from the parallel minor key." } },
+      { slug: "step-by-step", en: { title: "Reharmonizing a melody", blurb: "One short tune, three sets of chords, the melody unchanged." } }
+    ]
+  },
   { slug: "modern", en: { title: "Modern Jazz", blurb: "Modal jazz, pedal points and playing outside." }, lessons: [] },
   { slug: "styles", en: { title: "Styles", blurb: "Swing, bebop, bossa nova, ballads and funk on the guitar." }, lessons: [] }
 ];
