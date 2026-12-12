@@ -91,3 +91,10 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-ali
 .lessonlist li > a { font-size: 18px; font-weight: 600; }
 .lessonlist p { margin: 2px 0; }
 .lessonlist small { color: var(--muted); }
+
+/* alphaTab's playback cursor: the bar being played is shaded, the beat is a line across notation and tab,
+   and the notes being played turn orange */
+.exercise .at-cursor-bar { background: rgba(179, 84, 30, 0.08); }
+.exercise .at-cursor-beat { background: var(--accent); width: 3px; opacity: 0.85; }
+.exercise .at-highlight * { fill: var(--accent); stroke: var(--accent); }
+.exercise .at-selection div { background: rgba(179, 84, 30, 0.15); }

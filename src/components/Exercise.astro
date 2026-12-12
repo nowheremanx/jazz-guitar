@@ -42,6 +42,8 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
   declare const alphaTab: any;
   const base = new URL(document.body.dataset.base || "/", location.href).href;   /* absolute: the workers need it */
 
+  const players: any[] = [];   /* one exercise plays at a time */
+
   function setup(root: HTMLElement) {
     const sheet = root.querySelector(".sheet") as HTMLElement;
     const play = root.querySelector(".play") as HTMLButtonElement;
@@ -49,7 +51,10 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     const api = new alphaTab.AlphaTabApi(sheet, {
       core: { fontDirectory: base + "alphatab/font/", scriptFile: base + "alphatab/alphaTab.min.js" },
       display: { layoutMode: alphaTab.LayoutMode.Page, scale: 0.9 },
-      player: { enablePlayer: true, enableCursor: true, enableSeekToClick: true, enablePlaybackRangeSelection: true, soundFont: base + "alphatab/soundfont/sonivox.sf2" }
+      /* no automatic scrolling: with several players on a page each one would pull the page to its own cursor
+         on load; the page follows only the exercise that is playing (below) */
+      player: { enablePlayer: true, enableCursor: true, enableAnimatedBeatCursor: true, enableElementHighlighting: true,
+                scrollMode: alphaTab.ScrollMode.Off, enableSeekToClick: true, enablePlaybackRangeSelection: true, soundFont: base + "alphatab/soundfont/sonivox.sf2" }
     });
     let score: any = null;
     let view = window.innerWidth < 640 ? "tab" : "both";
@@ -69,7 +74,21 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     api.scoreLoaded.on((s: any) => { score = s; applyView(); });
     api.soundFontLoad.on((e: any) => { status.textContent = `Loading sounds ${Math.round(e.loaded / e.total * 100)}%`; });
     api.playerReady.on(() => { play.disabled = false; play.textContent = "Play"; status.textContent = ""; api.isLooping = true; });
-    api.playerStateChanged.on((e: any) => { play.textContent = e.state === 1 ? "Pause" : "Play"; });
+    let playing = false;
+    players.push(api);
+    api.playerStateChanged.on((e: any) => {
+      playing = e.state === 1;
+      play.textContent = playing ? "Pause" : "Play";
+      if (playing) players.forEach(p => { if (p !== api) p.pause(); });
+    });
+    /* while this exercise plays, keep its cursor on screen: scroll only when the cursor's line leaves the view */
+    api.playedBeatChanged.on(() => {
+      if (!playing) return;
+      const cur = sheet.querySelector(".at-cursor-beat") as HTMLElement | null;
+      if (!cur) return;
+      const r = cur.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > window.innerHeight - 20) window.scrollBy({ top: r.top - window.innerHeight * 0.3, behavior: "smooth" });
+    });
     api.error.on((e: any) => { status.textContent = "Could not load: " + (e && e.message || e); });
 
     /* the progress bar: follows the player, and dragging it seeks; a selected range shows as a band on it */
