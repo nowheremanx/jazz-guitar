@@ -71,7 +71,11 @@ var COURSE = [
       { slug: "ii-v-i", en: { title: "The ii-V-I", blurb: "The progression at the heart of jazz, and the guide tones that make it move." } },
       { slug: "minor-ii-v-i", en: { title: "The minor ii-V-i", blurb: "A half-diminished chord, a dominant with a flat nine, and a minor home." } },
       { slug: "turnarounds", en: { title: "Turnarounds", blurb: "Two bars that lead back to the top: I-vi-ii-V and its secondary dominants." } },
-      { slug: "jazz-blues", en: { title: "The jazz blues", blurb: "Twelve bars in F with the changes jazz players add to the blues." } }
+      { slug: "jazz-blues", en: { title: "The jazz blues", blurb: "Twelve bars in F with the changes jazz players add to the blues." } },
+      { slug: "rhythm-changes", en: { title: "Rhythm changes", blurb: "A fast I-VI-ii-V in Bb, and a bridge of dominants a fourth apart." } },
+      { slug: "minor-blues", en: { title: "The minor blues", blurb: "Twelve bars in C minor, with a flat-six dominant before the turnaround." } },
+      { slug: "bebop-blues", en: { title: "The bebop blues", blurb: "The jazz blues with a ii-V in every bar, falling a step at a time." } },
+      { slug: "coltrane-cycles", en: { title: "Major-third cycles", blurb: "Three keys a major third apart, and how they stand in for a ii-V-I." } }
     ]
   },
   { slug: "reharmonization", en: { title: "Reharmonization", blurb: "Tritone substitution, passing chords and other ways to recolour a tune." }, lessons: [] },
