@@ -19,7 +19,8 @@ for (const [lesson, set] of Object.entries(ALL)) for (const [id, ex] of Object.e
     /* solo pitches survive the round trip */
     const got = [];
     for (const bar of score.tracks[0].staves[0].bars) for (const b of bar.voices[0].beats) for (const n of b.notes) got.push(n.realValue);
-    assert.deepStrictEqual(got, line.notes.filter(n => !n.rest).map(n => n.midi));
+    const sounding = line.notes.filter(n => !n.rest).flatMap(n => [n].concat(n.added || []));
+    assert.deepStrictEqual(got, sounding.map(n => n.midi));
     /* comping: no open strings, at most 4 fingers, fretted span <= 4 frets */
     for (const v of voicings) {
       const fr = v.frets.filter(f => f > 0);
@@ -28,7 +29,7 @@ for (const [lesson, set] of Object.entries(ALL)) for (const [id, ex] of Object.e
     }
     assert.ok(line.shifts <= 4, "solo shifts " + line.shifts);
     /* black keys are spelled as the exercise writes them: 5 = flat, 3 = sharp */
-    const written = line.notes.filter(n => !n.rest);
+    const written = sounding;
     let i = 0;
     for (const bar of score.tracks[0].staves[0].bars) for (const b of bar.voices[0].beats) for (const n of b.notes) {
       const w = written[i++];
@@ -87,4 +88,34 @@ test("compRhythm four: the comping strikes every beat, split between two chords"
 
 test("an unknown comp rhythm is refused", () => {
   assert.throws(() => Score.build({ comp: "drop2", compRhythm: "polka", bars: [BAR("Cmaj7")] }), /comp rhythm/);
+});
+
+const { seq } = require("../core/exercises/seq.js");
+
+test("seq: +note adds a higher note, and a rest takes none", () => {
+  assert.deepStrictEqual(seq("C3/4+C4 E4+G4@2"), [
+    { note: "C3", dur: 4, with: [{ note: "C4" }] },
+    { note: "E4", dur: 8, with: [{ note: "G4", str: 2 }] }]);
+  assert.throws(() => seq("r/4+C4"), /rest/);
+});
+
+test("double stops: the added note sits on a higher string near the line note and sounds as one beat", () => {
+  const ex = { comp: "drop2", bars: [{ chord: "Cmaj7", solo: seq("C3/4+C4 D3/4+D4 E3/4+E4 G3/4+G4") }] };
+  const { line, tex } = Score.build(ex);
+  for (const n of line.notes) {
+    assert.strictEqual(n.added.length, 1);
+    const a = n.added[0];
+    assert.strictEqual(a.midi - n.midi, 12);
+    assert.ok(a.s > n.s, "added note on a higher string");
+    assert.ok(a.f >= n.f - 2 && a.f <= n.f + 3, "added note within the hand");
+  }
+  const beats = parse(tex).tracks[0].staves[0].bars[0].voices[0].beats;
+  assert.deepStrictEqual(beats.map(b => b.notes.length), [2, 2, 2, 2]);
+});
+
+test("double stops: a pinned added string is used, and a wrong one is refused", () => {
+  const { line } = Score.build({ comp: "drop2", bars: [{ chord: "G7", solo: seq("B3/2+F4@2 F4/2+B4") }] });
+  assert.strictEqual(line.notes[0].added[0].string, 2);
+  assert.throws(() => Score.build({ comp: "drop2", bars: [{ chord: "G7", solo: seq("F4/1@2+B4@3") }] }), /not on string 3/);
+  assert.throws(() => Score.build({ comp: "drop2", bars: [{ chord: "G7", solo: seq("B4/1+F4") }] }), /no place/);
 });

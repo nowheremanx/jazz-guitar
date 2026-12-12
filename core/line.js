@@ -28,7 +28,7 @@ var Line = (function () {
     sameFinger: 1.5,     /* one finger on two different notes in a row */
     height: 0.05,        /* per fret of position, a slight pull toward the nut */
     position: null,      /* lock the hand to this position (stretches still allowed) */
-    pins: null           /* {index: {string, fret}}: notes the author placed by hand */
+    pins: null           /* {index: {string, fret}}: notes the author placed by hand; {strings: [s...]} allows only those */
   };
 
   var NAMES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -56,7 +56,8 @@ var Line = (function () {
     for (s = 0; s < o.tuning.length; s++) {
       f = m - o.tuning[s];
       if (f < 0 || f > o.maxFret) continue;
-      if (pin && (pin.string !== s || pin.fret !== f)) continue;
+      if (pin && pin.strings) { if (pin.strings.indexOf(s) < 0) continue; }
+      else if (pin && (pin.string !== s || pin.fret !== f)) continue;
       if (f === 0) {
         for (p = 1; p <= maxP; p++) if (o.position == null || p === o.position) out.push({ s: s, f: 0, finger: 0, p: p, stretch: false });
         continue;

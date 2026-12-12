@@ -1,14 +1,25 @@
-/* A short way to write a bar of solo: "C4 E4/4 r/2 F#4/4. G3@4".
+/* A short way to write a bar of solo: "C4 E4/4 r/2 F#4/4. G3@4 C4/4+C5".
    note[/duration][.][@string]: duration 1 2 4 8 16 (default 8, an eighth), a dot after it for a dotted note,
-   @n pins the note to string n (1 = high E). "r" is a rest. MIT License. */
+   @n pins the note to string n (1 = high E). "r" is a rest. "+note[@string]" adds a higher note sounding with it, for
+   a double stop or an octave: the first note is the one the fingering follows, the added note goes on a higher string
+   near it (or on the string given). MIT License. */
 function seq(text) {
   return String(text).trim().split(/\s+/).map(function (tok) {
-    var m = /^([A-Ga-g](?:#|b)?-?\d|r)(?:\/(\d+))?(\.)?(?:@(\d))?$/.exec(tok);
+    var parts = tok.split("+");
+    var m = /^([A-Ga-g](?:#|b)?-?\d|r)(?:\/(\d+))?(\.)?(?:@(\d))?$/.exec(parts[0]);
     if (!m) throw new Error("bad token: " + tok);
     var n = m[1] === "r" ? { rest: true } : { note: m[1] };
     n.dur = m[2] ? parseInt(m[2], 10) : 8;
     if (m[3]) n.dot = true;
     if (m[4]) n.str = parseInt(m[4], 10);
+    if (parts.length > 1) {
+      if (n.rest) throw new Error("a rest takes no added note: " + tok);
+      n.with = parts.slice(1).map(function (p) {
+        var x = /^([A-Ga-g](?:#|b)?-?\d)(?:@(\d))?$/.exec(p);
+        if (!x) throw new Error("bad added note: " + tok);
+        return x[2] ? { note: x[1], str: parseInt(x[2], 10) } : { note: x[1] };
+      });
+    }
     return n;
   });
 }

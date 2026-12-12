@@ -37,7 +37,20 @@ var COURSE = [
       { slug: "pentatonics", en: { title: "Pentatonics over jazz chords", blurb: "Five-note scales that land on a chord's upper notes, and one that spells the altered tensions." } }
     ]
   },
-  { slug: "improvisation", en: { title: "Improvisation", blurb: "Target notes, enclosures, motifs and phrasing over changes." }, lessons: [] },
+  {
+    slug: "improvisation",
+    en: { title: "Improvisation", blurb: "Target notes, enclosures, motifs and phrasing over changes." },
+    lessons: [
+      { slug: "targets", en: { title: "Target notes and approach notes", blurb: "Pick the note you want on the downbeat, then arrive at it from a step away." } },
+      { slug: "enclosures", en: { title: "Enclosures", blurb: "Surround the target from above and below before you land on it." } },
+      { slug: "chromatic", en: { title: "Chromatic passing tones", blurb: "Notes from outside the key that keep the chord tones on the beat." } },
+      { slug: "superimposition", en: { title: "Arpeggio superimposition", blurb: "Arpeggios built on the third or the fifth that reach the chord's ninth." } },
+      { slug: "motifs", en: { title: "Motifs and development", blurb: "A short idea, repeated, moved, extended and shifted, instead of a stream of notes." } },
+      { slug: "phrasing", en: { title: "Rhythm and phrasing", blurb: "Anticipations, displacement and rests: where the notes fall matters as much as which notes." } },
+      { slug: "triad-pairs", en: { title: "Triad pairs and side-slipping", blurb: "Two triads a step apart for a modern sound, and a shape moved a half step out and back." } },
+      { slug: "octaves", en: { title: "Octaves and double stops", blurb: "Melodies in octaves, and lines in thirds and sixths." } }
+    ]
+  },
   { slug: "comping", en: { title: "Voicings and Comping", blurb: "Rhythm guitar, quartal voicings, chord melody and walking bass lines." }, lessons: [] },
   {
     slug: "progressions",
