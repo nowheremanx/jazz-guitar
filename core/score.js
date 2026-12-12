@@ -92,8 +92,10 @@ var Score = (function () {
     var c = chord && C.parse(chord), m = chord && /^([A-G])/.exec(chord);
     if (!c || !m) return black ? "{acc b}" : "";
     var Q = C.qual(c.q), i = (pc - c.root + 12) % 12, k = Q.iv.indexOf(i), deg;
-    if (k >= 0) deg = Q.lab[k] === "R" ? 1 : parseInt(Q.lab[k].replace(/[#b]/g, ""), 10);
-    else deg = { 0: 1, 1: 9, 2: 9, 3: Q.iv.indexOf(4) >= 0 ? 9 : 3, 4: 3, 5: 11, 6: Q.iv.indexOf(7) >= 0 ? 11 : 5,
+    /* a #9 is written as the minor third (Eb on C7), as jazz charts do; a raised ninth only when it is a passing note on a major-type chord */
+    var dom = Q.iv.indexOf(4) >= 0 && Q.iv.indexOf(10) >= 0;
+    if (k >= 0) deg = Q.lab[k] === "R" ? 1 : Q.lab[k] === "#9" ? 3 : parseInt(Q.lab[k].replace(/[#b]/g, ""), 10);
+    else deg = { 0: 1, 1: 9, 2: 9, 3: Q.iv.indexOf(4) >= 0 && !dom ? 9 : 3, 4: 3, 5: 11, 6: Q.iv.indexOf(7) >= 0 ? 11 : 5,
                  7: 5, 8: Q.iv.indexOf(7) >= 0 ? 13 : 5, 9: 13, 10: 7, 11: 7 }[i];
     var letter = (LETTERS.indexOf(m[1]) + (deg - 1)) % 7, diff = (pc - NATURAL[letter] + 12) % 12;
     if (BY_DIFF[diff]) return BY_DIFF[diff];

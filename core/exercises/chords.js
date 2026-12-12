@@ -125,7 +125,7 @@ module.exports = {
       bars: [
         { chord: "Gm7 C7b9", voicing: ["3 x 3 3 3 x", "x 3 2 3 2 x"], solo: seq("Bb4/4 D5/4 C5/4 Db5/4") },
         { chord: "Fmaj7",    voicing: "1 x 2 2 1 x",           solo: seq("C5/2 A4/2") },
-        { chord: "Gm7 C7#9", voicing: ["3 x 3 3 3 x", "x 3 2 3 4 x"], solo: seq("F4/4 Bb4/4 E5/4 D#5/4") },
+        { chord: "Gm7 C7#9", voicing: ["3 x 3 3 3 x", "x 3 2 3 4 x"], solo: seq("F4/4 Bb4/4 E5/4 Eb5/4") },
         { chord: "Fmaj7",    voicing: "1 x 2 2 1 x",           solo: seq("E5/2 C5/2") },
         { chord: "Gm7 C7#5", voicing: ["3 x 3 3 3 x", "x 3 x 3 5 4"], solo: seq("D5/4 Bb4/4 Bb4/4 G#4/4") },
         { chord: "Fmaj7",    voicing: "1 x 2 2 1 x",           solo: seq("A4/2 F4/2") },
@@ -137,7 +137,7 @@ module.exports = {
       title: "An altered turnaround", tempo: 120, comp: "drop2", swing: true, line: { position: 10, open: 20 },
       bars: [
         { chord: "F7 D7b9",  voicing: ["1 x 1 2 1 x", "x 5 4 5 4 x"], solo: seq("A4 C5 Eb5 C5 Eb5 C5 A4 F#4") },
-        { chord: "Gm7 C7#9", voicing: ["3 x 3 3 3 x", "x 3 2 3 4 x"], solo: seq("G4 Bb4 D5 F5 D#5 E5 Bb4 G4") },
+        { chord: "Gm7 C7#9", voicing: ["3 x 3 3 3 x", "x 3 2 3 4 x"], solo: seq("G4 Bb4 D5 F5 Eb5 E5 Bb4 G4") },
         { chord: "F7 D7b9",  voicing: ["1 x 1 2 1 x", "x 5 4 5 4 x"], solo: seq("A4/4 F4/4 F#4 A4 C5 Eb5") },
         { chord: "Gm7 C7#5", voicing: ["3 x 3 3 3 x", "x 3 x 3 5 4"], solo: seq("D5 Bb4 G4 Bb4 Bb4 C5 Bb4 G#4") }
       ]

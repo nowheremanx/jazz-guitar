@@ -146,10 +146,10 @@ test("a black key given as a number is spelled from its chord", () => {
       for (const n of b.notes) if ([1, 3, 6, 8, 10].includes(n.realValue % 12)) out.push(n.accidentalMode);
     return out;
   };
-  /* F# in D7, Bb in C7, A# as the #9 of G7#9, Bb and Db (the b9) in C7b9: 3 = sharp, 5 = flat */
+  /* F# in D7, Bb in C7, Bb as the #9 of G7#9 (written as the minor third, as jazz charts do), Bb and Db (the b9) in C7b9: 3 = sharp, 5 = flat */
   assert.deepStrictEqual(modes({ comp: "none", bars: [{ chord: "D7", solo: seq("x-5-4-5-x-x/1") }] }), [3]);
   assert.deepStrictEqual(modes({ comp: "none", bars: [{ chord: "C7", solo: seq("x-3-2-3-x-x/1") }] }), [5]);
-  assert.deepStrictEqual(modes({ comp: "none", bars: [{ chord: "G7#9", solo: seq("x-10-9-10-11-x/1") }] }), [3]);
+  assert.deepStrictEqual(modes({ comp: "none", bars: [{ chord: "G7#9", solo: seq("x-10-9-10-11-x/1") }] }), [5]);
   assert.deepStrictEqual(modes({ comp: "none", bars: [{ chord: "C7b9", solo: seq("x-3-2-3-2-x/1") }] }), [5, 5]);
 });
 
