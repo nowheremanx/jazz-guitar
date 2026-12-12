@@ -1,0 +1,33 @@
+---
+/* The course contents, on the left of every lesson and section page (a fold-out list on phones). The current
+   section is open; on a section's own page its title is marked as the current page. */
+import { COURSE, lessonUrl, sectionUrl } from "../lib/course.mjs";
+const { section, lesson } = Astro.props;
+const lang = "en";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<nav class="toc" aria-label="Course contents">
+  <details open>
+    <summary>Contents</summary>
+    <ol class="sections">
+      {COURSE.map(s => (
+        <li class={(s.lessons.length ? "" : "planned ") + (s.slug === section ? "here" : "")}>
+          {s.lessons.length
+            ? <a href={sectionUrl(base, lang, s.slug)} class="sec" aria-current={s.slug === section && !lesson ? "page" : undefined}>{s[lang].title}</a>
+            : <span class="sec">{s[lang].title} <small>soon</small></span>}
+          {s.slug === section && (
+            <ol class="lessons">
+              {s.lessons.map(l => (
+                <li><a href={lessonUrl(base, lang, s.slug, l.slug)} aria-current={l.slug === lesson ? "page" : undefined}>{l[lang].title}</a></li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  </details>
+</nav>
+<script>
+  /* phones: the contents start folded */
+  if (window.innerWidth < 860) document.querySelectorAll<HTMLDetailsElement>(".toc details").forEach(d => { d.open = false; });
+</script>

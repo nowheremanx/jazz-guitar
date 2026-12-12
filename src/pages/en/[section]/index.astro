@@ -1,22 +1,37 @@
 ---
-/* A section's page: its lessons in order with what each covers. */
+/* A section's page: the course contents on the left, as on a lesson page, and the section's introduction with its
+   lessons in order on the right. */
 import Base from "../../../layouts/Base.astro";
-import { COURSE, EXERCISES, lessonUrl } from "../../../lib/course.mjs";
+import Toc from "../../../components/Toc.astro";
+import { COURSE, EXERCISES, lessonUrl, sectionUrl } from "../../../lib/course.mjs";
 export function getStaticPaths() {
   return COURSE.filter(s => s.lessons.length).map(s => ({ params: { section: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
 const lang = "en";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const open = COURSE.filter(x => x.lessons.length);
+const n = open.indexOf(s);
+const prev = open[n - 1];
+const first = s.lessons[0];
 ---
 <Base title={s[lang].title}>
-  <p class="crumbs"><a href={`${base}${lang}/`}>All sections</a></p>
-  <h1>{s[lang].title}</h1>
-  <p class="lead">{s[lang].blurb}</p>
-  <ol class="lessonlist">
-    {s.lessons.map(l => {
-      const n = Object.keys(EXERCISES[l.slug] || {}).length;
-      return <li><a href={lessonUrl(base, lang, s.slug, l.slug)}>{l[lang].title}</a><p>{l[lang].blurb}</p><small>{n} exercise{n === 1 ? "" : "s"} with a looping band</small></li>;
-    })}
-  </ol>
+  <div class="course">
+    <Toc section={s.slug} />
+    <article>
+      <p class="crumbs">Section {n + 1} of {open.length} · {s.lessons.length} lessons</p>
+      <h1>{s[lang].title}</h1>
+      <p class="lead">{s[lang].blurb}</p>
+      <ol class="lessonlist">
+        {s.lessons.map(l => {
+          const k = Object.keys(EXERCISES[l.slug] || {}).length;
+          return <li><a href={lessonUrl(base, lang, s.slug, l.slug)}>{l[lang].title}</a><p>{l[lang].blurb}</p><small>{k} exercise{k === 1 ? "" : "s"} with a looping band</small></li>;
+        })}
+      </ol>
+      <nav class="pager" aria-label="Previous section and first lesson">
+        {prev ? <a class="prev" href={sectionUrl(base, lang, prev.slug)}><small>Previous section</small>{prev[lang].title}</a> : <span />}
+        <a class="next" href={lessonUrl(base, lang, s.slug, first.slug)}><small>Start</small>{first[lang].title}</a>
+      </nav>
+    </article>
+  </div>
 </Base>
