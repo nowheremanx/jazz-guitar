@@ -6,6 +6,28 @@ An open-source jazz guitar course: lessons on the website (GitHub Pages) and an 
 The order of topics was inspired by [The Jazz Piano Site](https://www.thejazzpianosite.com/jazz-piano-lessons/).
 All lesson text and musical examples here are original.
 
+## Website
+
+Astro + MDX, English first (pages live under `src/pages/en/`, so other languages can sit beside it later).
+Lessons are in `src/pages/en/lessons/`; an `<Exercise lesson="..." id="..." />` builds its score from `core/` at build
+time, and alphaTab draws it in the browser with notation and tab, a looping band, a "backing only" switch and speed.
+
+```
+npm ci
+npm test         # the core's tests
+npm run dev      # http://localhost:4321/jazz-guitar/
+npm run build    # static site in dist/
+```
+
+Every push to `main` runs the tests, builds and deploys to GitHub Pages (`.github/workflows/pages.yml`).
+
+## core/
+
+- `line.js`: fingering for single-note lines (below).
+- `chords.js`: chords and jazz voicings, copied from Lo-PDA's chord book.
+- `score.js`: an exercise (chords + solo line) to alphaTex: solo, comping with smooth voice leading, bass.
+- `exercises/`: the exercises, one file per lesson.
+
 ## core/line.js
 
 Places a single-note line on the neck so a hand can play it: one finger per fret, stretches allowed at a cost,

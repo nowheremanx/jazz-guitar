@@ -4,6 +4,10 @@
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
+    "assets": "node scripts/copy-alphatab.mjs",
+    "dev": "npm run assets && astro dev",
+    "build": "npm run assets && astro build",
+    "preview": "astro preview",
     "test": "node --test tests/*.test.js"
   },
   "devDependencies": {

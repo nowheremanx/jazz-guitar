@@ -1,0 +1,18 @@
+:root { --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e3e6; --accent: #b3541e; font-family: system-ui, sans-serif; color: var(--ink); }
+body { margin: 0; line-height: 1.6; }
+header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 16px; font-weight: 600; }
+header a { color: var(--ink); text-decoration: none; }
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 8px; }
+a { color: var(--accent); }
+.exercise { border: 1px solid var(--line); border-radius: 10px; margin: 24px 0; overflow: hidden; }
+.exercise .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #fafafa; }
+.exercise button, .exercise select { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; min-height: 36px; }
+.exercise button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.exercise .play { background: var(--accent); color: #fff; border-color: var(--accent); min-width: 72px; }
+.exercise .group { display: inline-flex; }
+.exercise .group button { border-radius: 0; margin-left: -1px; }
+.exercise .group button:first-child { border-radius: 6px 0 0 6px; }
+.exercise .group button:last-child { border-radius: 0 6px 6px 0; }
+.exercise .status { color: var(--muted); font-size: 13px; margin-left: auto; }
+.exercise .sheet { min-height: 160px; }

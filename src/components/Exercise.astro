@@ -1,0 +1,85 @@
+---
+/* One solo exercise: the line on notation and tab, comping and bass under it, looped. The alphaTex is built here,
+   at build time, by the shared core (core/score.js); the browser only runs alphaTab. */
+import { createRequire } from "node:module";
+const require = createRequire(process.cwd() + "/");   /* the project root: the bundled page lives elsewhere */
+const Score = require("./core/score.js");
+const all = require("./core/exercises/index.js");
+const { lesson, id } = Astro.props;
+const ex = all[lesson] && all[lesson][id];
+if (!ex) throw new Error(`no exercise ${lesson}/${id}`);
+const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson heading already names it */
+---
+<section class="exercise" data-tex={tex} data-tempo={ex.tempo}>
+  <div class="bar">
+    <button class="play" type="button" disabled>Loading…</button>
+    <span class="group" role="group" aria-label="View">
+      <button type="button" data-view="both">Notation + Tab</button>
+      <button type="button" data-view="tab">Tab</button>
+      <button type="button" data-view="score">Notation</button>
+    </span>
+    <button type="button" data-toggle="backing" aria-pressed="false" title="Mute the solo and play over the band">Backing only</button>
+    <button type="button" data-toggle="loop" aria-pressed="true">Loop</button>
+    <button type="button" data-toggle="metronome" aria-pressed="false">Click</button>
+    <label>Speed
+      <select data-speed>
+        <option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option>
+      </select>
+    </label>
+    <span class="status" aria-live="polite"></span>
+  </div>
+  <div class="sheet"></div>
+</section>
+
+<script>
+  declare const alphaTab: any;
+  const base = new URL(document.body.dataset.base || "/", location.href).href;   /* absolute: the workers need it */
+
+  function setup(root: HTMLElement) {
+    const sheet = root.querySelector(".sheet") as HTMLElement;
+    const play = root.querySelector(".play") as HTMLButtonElement;
+    const status = root.querySelector(".status") as HTMLElement;
+    const api = new alphaTab.AlphaTabApi(sheet, {
+      core: { fontDirectory: base + "alphatab/font/", scriptFile: base + "alphatab/alphaTab.min.js" },
+      display: { layoutMode: alphaTab.LayoutMode.Page, scale: 0.9 },
+      player: { enablePlayer: true, enableCursor: true, enableUserInteraction: true, soundFont: base + "alphatab/soundfont/sonivox.sf2" }
+    });
+    let score: any = null;
+    let view = window.innerWidth < 640 ? "tab" : "both";
+
+    function applyView() {
+      const st = score.tracks[0].staves[0];
+      st.showStandardNotation = view !== "tab";
+      st.showTablature = view !== "score";
+      root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+    }
+    function render() {
+      if (!score) return;
+      applyView();
+      api.renderTracks([score.tracks[0]]);           /* only the solo is drawn; comping and bass still play */
+    }
+
+    api.scoreLoaded.on((s: any) => { score = s; applyView(); });
+    api.soundFontLoad.on((e: any) => { status.textContent = `Loading sounds ${Math.round(e.loaded / e.total * 100)}%`; });
+    api.playerReady.on(() => { play.disabled = false; play.textContent = "Play"; status.textContent = ""; api.isLooping = true; });
+    api.playerStateChanged.on((e: any) => { play.textContent = e.state === 1 ? "Pause" : "Play"; });
+    api.error.on((e: any) => { status.textContent = "Could not load: " + (e && e.message || e); });
+
+    play.addEventListener("click", () => api.playPause());
+    root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach(b => b.addEventListener("click", () => { view = b.dataset.view!; render(); }));
+    root.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach(b => b.addEventListener("click", () => {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(on));
+      if (b.dataset.toggle === "loop") api.isLooping = on;
+      if (b.dataset.toggle === "metronome") api.metronomeVolume = on ? 1 : 0;
+      if (b.dataset.toggle === "backing" && score) api.changeTrackMute([score.tracks[0]], on);
+    }));
+    (root.querySelector("[data-speed]") as HTMLSelectElement).addEventListener("change", e => {
+      api.playbackSpeed = parseFloat((e.target as HTMLSelectElement).value);
+    });
+
+    api.tex(root.dataset.tex, [0]);
+  }
+
+  document.querySelectorAll<HTMLElement>(".exercise").forEach(setup);
+</script>
