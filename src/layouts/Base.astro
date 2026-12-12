@@ -1,6 +1,8 @@
 ---
 const { title = "Jazz Guitar", lang = "en", description = "Free, open-source jazz guitar lessons with notation, tab and a band that plays along." } = Astro.props.frontmatter || Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+/* a build stamp on the stylesheet, so a browser that cached the old one fetches the new one after a deploy */
+const stamp = Date.now().toString(36);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -15,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(base + "social-preview.png", Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href={base + "site.css"} />
+    <link rel="stylesheet" href={base + "site.css?v=" + stamp} />
     <script is:inline src={base + "alphatab/alphaTab.min.js"}></script>
   </head>
   <body data-base={base}>
