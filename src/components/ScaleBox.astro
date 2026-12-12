@@ -7,8 +7,9 @@
 import { createRequire } from "node:module";
 const require = createRequire(process.cwd() + "/");
 const Chords = require("./core/chords.js");
-const SCALES = { major: "R 2 3 4 5 6 7" };
-const SEMIS = { R: 0, "1": 0, b2: 1, "2": 2, "#2": 3, b3: 3, "3": 4, "4": 5, "#4": 6, b5: 6, "5": 7, "#5": 8, b6: 8, "6": 9, bb7: 9, b7: 10, "7": 11 };
+const SCALES = { major: "R 2 3 4 5 6 7", "melodic minor": "R 2 b3 4 5 6 7", "harmonic minor": "R 2 b3 4 5 b6 7" };
+const SEMIS = { R: 0, "1": 0, b2: 1, b9: 1, "2": 2, "9": 2, "#2": 3, "#9": 3, b3: 3, "3": 4, "4": 5, "11": 5, "#4": 6, "#11": 6,
+  b5: 6, "5": 7, "#5": 8, b6: 8, b13: 8, "6": 9, "13": 9, bb7: 9, b7: 10, "7": 11 };
 const { root, scale = "major", from = 0, to = 4, caption, labels = "degrees", name } = Astro.props;
 const rootChord = Chords.parse(root);
 if (!rootChord) throw new Error("not a note: " + root);
@@ -33,12 +34,14 @@ for (let row = 0; row < 6; row++) {
     if (byPc[pc] !== undefined) marks.push({ x: cx(f), y: Y0 + row * DY, lab: byPc[pc], root: pc === rootChord.root });
   }
 }
+const title = !name ? root + " " + scale
+  : name.startsWith(root + " ") ? name : root + " " + (SCALES[scale] ? scale : "scale") + ", " + name;
 const firstFret = Math.max(from, 1);
 const nums = [];
 for (let f = firstFret; f <= to; f++) nums.push(f);
 ---
 <figure class="scalebox">
-  <svg viewBox={`0 0 ${W} ${H}`} width={W * 1.25} role="img" aria-label={`${root} ${scale}, frets ${from} to ${to}`}>
+  <svg viewBox={`0 0 ${W} ${H}`} width={W * 1.25} role="img" aria-label={`${title}, frets ${from} to ${to}`}>
     {name && <text x={W / 2} y="12" text-anchor="middle" class="name">{name}</text>}
     {Array.from({ length: 6 }, (_, row) => <line x1={X0} x2={X0 + fretted * DX} y1={Y0 + row * DY} y2={Y0 + row * DY} class="string" />)}
     {Array.from({ length: fretted + 1 }, (_, i) => i === 0 && from <= 1

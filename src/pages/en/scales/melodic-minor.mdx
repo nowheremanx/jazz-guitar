@@ -1,0 +1,71 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: scales
+lesson: melodic-minor
+---
+import Exercise from "../../../components/Exercise.astro";
+import ScaleBox from "../../../components/ScaleBox.astro";
+
+The major scale gives you the chords inside a key. The **melodic minor** scale gives you the colours outside it: its
+modes cover the minor-major seventh chord, the dominant with a raised eleventh and the fully altered dominant. Many
+jazz players learn it as the second scale after major, because so much modern harmony comes from it.
+
+## The scale
+
+Jazz melodic minor is a major scale with a flat third: C D Eb F G A B, or R 2 b3 4 5 6 7. Classical theory plays it
+this way only going up, and uses natural minor coming down; jazz uses the same notes both ways. It fits a minor chord
+with a major seventh or a sixth, Cm(maj7) or Cm6, the sound of a minor key's home chord.
+
+Like major, it has seven modes. Two of them are everywhere in jazz:
+
+| Mode | Example | Degrees | Chord |
+|---|---|---|---|
+| 1st, melodic minor | C D Eb F G A B | R 2 b3 4 5 6 7 | m(maj7), m6 |
+| 4th, lydian dominant | F G A B C D Eb | R 9 3 #11 5 13 b7 | 7 with #11 |
+| 7th, altered | B C D Eb F G A | R b9 #9 3 b5 b13 b7 | 7alt |
+
+Both are modes of C melodic minor, but a soloist thinks of them from the chord's root, and the quickest way to find
+them is from the dominant: **lydian dominant on X7 is melodic minor a fifth above X**, and **altered on X7 is melodic
+minor a half step above X**.
+
+## Lydian dominant
+
+Lydian dominant is mixolydian with a raised fourth: R 9 3 #11 5 13 b7. The #11 removes mixolydian's avoid note and
+gives a bright, floating dominant that does not need to resolve down a fifth. Use it on dominants that go somewhere
+else: a II7 that moves to ii, a bVII7, a tritone substitute, or a dominant held for a long time. Lead sheets often
+write such a chord as 7#11, 9 or 13.
+
+<ScaleBox root="D" scale="R 9 3 #11 5 13 b7" from={7} to={10} name="D lydian dominant, seventh position" />
+
+## The altered scale
+
+The altered scale keeps the dominant's root, third and seventh and alters everything else: b9, #9, b5 (also called
+#11) and b13 (also called #5). It is the strongest tension a dominant can carry, and it wants to resolve. Use it on a
+V7 that goes to its I, when the chord is written 7alt, 7#9, 7b9#5 or similar, or whenever you want that pull. Spelled
+from G, it is G Ab Bb B Db Eb F, the notes of Ab melodic minor.
+
+<ScaleBox root="G" scale="R b9 #9 3 b5 b13 b7" from={9} to={12} name="G altered, ninth position" />
+
+## Exercise 1: lydian dominant on II7
+
+Cmaj7, D9, Dm7, G7, all in seventh position. D9 is the II7 chord, and it moves to Dm7, not to G, so the line uses D
+lydian dominant, the notes of A melodic minor. Its #11, G#, falls on beat 2 and is held on beat 4, then rises a half
+step to A, the fifth of Dm7, at the start of bar 3. The F# on the last eighth of bar 1 is the third of D9, arriving
+early.
+
+<Exercise lesson="melodic-minor" id="lydian-dominant" />
+
+## Exercise 2: the altered scale on V
+
+A ii-V-I in C with G7#9 as the V. Bar 2 comes down G altered from F: F, Eb, Db, B, Bb, B, then Ab on beat 4. The
+beats carry the b7, the b5, the #9 and the b9, and the b9, Ab, falls a half step to G, the fifth of Cmaj7, on the
+next downbeat. The line moves down the neck during bar 2, from twelfth position to seventh.
+
+<Exercise lesson="melodic-minor" id="altered" />
+
+## Practice ideas
+
+- Play G altered in ninth position from G to G, naming each degree, then play the same notes from Ab and hear Ab
+  melodic minor.
+- With **Backing only** on Exercise 1, play D mixolydian over D9 for one loop and D lydian dominant for the next.
+- Over Exercise 2's backing, end every G7#9 bar on Ab and resolve it to G, then try Eb rising to E, the third of C.

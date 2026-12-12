@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: scales
+lesson: modes
+---
+import Exercise from "../../../components/Exercise.astro";
+import ScaleBox from "../../../components/ScaleBox.astro";
+
+Start the C major scale on each of its seven notes and you get seven **modes**. They share every note, but each has
+its own root, its own steps and its own sound. Jazz players lean on three of them most, dorian, mixolydian and
+lydian, and the quickest way to learn any mode is to compare it with the major or minor scale it nearly is.
+
+## Seven modes of C major
+
+| Mode | From | Degrees | Compared with | Chord |
+|---|---|---|---|---|
+| ionian | C | R 2 3 4 5 6 7 | the major scale itself | maj7 |
+| dorian | D | R 2 b3 4 5 6 b7 | natural minor with a raised 6 | m7 |
+| phrygian | E | R b2 b3 4 5 b6 b7 | natural minor with a flat 2 | m7 |
+| lydian | F | R 2 3 #4 5 6 7 | major with a raised 4 | maj7 |
+| mixolydian | G | R 2 3 4 5 6 b7 | major with a flat 7 | 7 |
+| aeolian | A | R 2 b3 4 5 b6 b7 | the natural minor scale | m7 |
+| locrian | B | R b2 b3 4 b5 b6 b7 | phrygian with a flat 5 | m7b5 |
+
+The last column but one is the useful one. Each mode is a familiar scale with one note moved, and that note is its
+**characteristic note**, the one to play when you want the mode to be heard: the 6 of dorian, the #4 of lydian, the
+b7 of mixolydian.
+
+## Why dorian for minor seventh chords
+
+Three modes fit a m7 chord: dorian, phrygian and aeolian. Jazz uses dorian by default because the ii chord of a major
+key is dorian, and its natural 6 has no half step above a chord tone. Aeolian's b6 sits a half step above the fifth,
+and phrygian's b2 a half step above the root, so both are darker and harder to use on a strong beat.
+
+## Why lydian for the IV chord
+
+In C, the chord on F is Fmaj7, and the F-to-F scale of the key has B natural: a raised fourth. So the IV chord of any
+major key is lydian. Lydian has no avoid note either: the #4 is a whole step above the third, not a half step, so it
+can sit on a beat. Players often choose lydian over a maj7 chord on purpose for that bright, open sound.
+
+## On the guitar
+
+Here is D dorian in fifth position, the position of Exercise 1. The root is orange; the 6, B, is at fret 7 on the
+first and sixth strings.
+
+<ScaleBox root="D" scale="R 2 b3 4 5 6 b7" from={5} to={8} name="D dorian, fifth position" />
+
+## Exercise 1: dorian, the sixth
+
+Four bars of Dm7 with a line in fifth position that keeps returning to B, the sixth. It falls on beat 3 of bars 1
+and 3 and on an offbeat in bars 2 and 4. Play the backing and sing a Bb over it once, then the B: the B is what makes
+this dorian.
+
+<Exercise lesson="modes" id="dorian" />
+
+## Exercise 2: lydian, the raised fourth
+
+Cmaj7 and Fmaj7 in turn, in fifth position. Over Cmaj7 the line stays mostly on C, E, G and B; over Fmaj7 it puts B, the #11 of
+F, on beats 2 and 4 of bar 2 and on beat 2 of bar 4, then ends on E, the seventh. The B is a note of C major, so
+nothing in the key changes: Fmaj7 simply makes it sound raised.
+
+<Exercise lesson="modes" id="lydian" />
+
+## Practice ideas
+
+- Play each mode of C major in seventh position, from its own root, and name its characteristic note as you reach it.
+- With **Backing only** on Exercise 1, improvise using D natural minor (with Bb), then D dorian, and compare.
+- Play Bb instead of B over Fmaj7 in Exercise 2, which turns lydian into plain F major, and listen to the difference.

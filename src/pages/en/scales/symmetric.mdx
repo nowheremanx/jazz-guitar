@@ -1,0 +1,60 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: scales
+lesson: symmetric
+---
+import Exercise from "../../../components/Exercise.astro";
+import ScaleBox from "../../../components/ScaleBox.astro";
+
+Most scales mix whole steps and half steps in an uneven pattern, which is why each has one root. Two scales used in
+jazz are built from a pattern that repeats, so they have several roots at once. That makes them easy to move around
+the neck and gives them a sound that seems to float: the **diminished** scale and the **whole-tone** scale.
+
+## The half-whole diminished scale
+
+Alternate half steps and whole steps, starting with a half step, and you get eight notes: from G, G Ab Bb B C# D E F.
+Over G7 those are R, b9, #9, 3, #11, 5, 13 and b7. Every note of G7 is there, with the natural 5 and 13 and three
+tensions. It is the scale for a dominant written 7b9 or 13b9.
+
+Because the pattern repeats every three frets, the scale on G is the same as the scale on Bb, C# and E. So the four
+dominants G7, Bb7, C#7 and E7 share one half-whole scale, and a line that works on one can be moved up or down three
+frets and still fit. Starting the same pattern with a whole step instead gives the **whole-half** scale, which fits a
+diminished seventh chord.
+
+<ScaleBox root="G" scale="R b9 #9 3 #11 5 13 b7" from={12} to={15} name="G half-whole, twelfth position" />
+
+## The whole-tone scale
+
+Six notes, all a whole step apart: from C, C D E F# G# Bb. Over C7 those are R, 9, 3, #11, #5 and b7. It fits a
+dominant written 7#5, 9#5 or aug7. The pattern repeats every two frets, so there are only two whole-tone scales in
+all, and C whole-tone is also D, E, F#, G# and Bb whole-tone.
+
+## Choosing between them
+
+Both scales are for dominant chords, and they differ in the fifth: half-whole has a natural 5 and a b9; whole-tone has
+a #5 and a natural 9. Let the chord symbol, or the melody, decide: a b9 or a natural 13 calls for half-whole, a #5 for
+whole-tone, and a mix of b9, #9 and #5 for the altered scale from the melodic minor lesson.
+
+## Exercise 1: half-whole on V7b9
+
+A ii-V-I in C, in twelfth position. Bar 2 is G half-whole straight up from the root, so you can hear its order: half,
+whole, half, whole, half, whole, half. The beats hold G, Bb (the #9), Db (the C# of the table, the #11) and E (the 13), and the last note,
+F, falls a half step to E, the third of Cmaj7.
+
+<Exercise lesson="symmetric" id="half-whole" />
+
+## Exercise 2: whole-tone on V7#5
+
+A ii-V-I in F with C7#5 as the V. Bar 2 comes down C whole-tone from the root to E and back up, C, Bb, G#, F#, E, F#,
+G#, Bb, so the beats hold C, G#, E and G#: the root, the #5, the third and the #5 again. The last note, Bb, falls a
+half step to A, the third of Fmaj7.
+
+<Exercise lesson="symmetric" id="whole-tone" />
+
+## Practice ideas
+
+- Play Exercise 1's G7b9 bar, then the same notes three frets higher starting on Bb, over the same backing: it still
+  fits.
+- With **Backing only** on Exercise 2, play C whole-tone over C7#5 and C mixolydian over the next loop, and compare the
+  fifths.
+- Find the two whole-tone scales in one position, one starting on C and one on C#, and play them back to back.

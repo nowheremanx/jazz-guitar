@@ -24,7 +24,19 @@ var COURSE = [
       { slug: "extensions", en: { title: "Extensions: 9, 11, 13", blurb: "Colour tones above the seventh, and why guitarists leave out the root." } }
     ]
   },
-  { slug: "scales", en: { title: "Jazz Scales", blurb: "Chord-scales, melodic minor, bebop, diminished and whole-tone scales." }, lessons: [] },
+  {
+    slug: "scales",
+    en: { title: "Jazz Scales", blurb: "Chord-scales, melodic minor, bebop, diminished and whole-tone scales." },
+    lessons: [
+      { slug: "chord-scales", en: { title: "Chord-scales", blurb: "Which scale goes with which chord, and why one note of it wants to stay off the beat." } },
+      { slug: "modes", en: { title: "The modes of major", blurb: "Seven scales from one set of notes, and the one note that gives each mode its colour." } },
+      { slug: "melodic-minor", en: { title: "Melodic minor and its modes", blurb: "A minor scale with a major top half, and the lydian dominant and altered scales inside it." } },
+      { slug: "harmonic-minor", en: { title: "Harmonic minor and phrygian dominant", blurb: "The raised seventh that gives minor keys their dominant, and the scale it makes on V." } },
+      { slug: "bebop", en: { title: "Bebop scales", blurb: "One extra chromatic note that keeps the chord tones on the beat." } },
+      { slug: "symmetric", en: { title: "Diminished and whole-tone scales", blurb: "Two scales that repeat themselves, for dominant chords with a flat nine or a sharp five." } },
+      { slug: "pentatonics", en: { title: "Pentatonics over jazz chords", blurb: "Five-note scales that land on a chord's upper notes, and one that spells the altered tensions." } }
+    ]
+  },
   { slug: "improvisation", en: { title: "Improvisation", blurb: "Target notes, enclosures, motifs and phrasing over changes." }, lessons: [] },
   { slug: "comping", en: { title: "Voicings and Comping", blurb: "Rhythm guitar, quartal voicings, chord melody and walking bass lines." }, lessons: [] },
   {

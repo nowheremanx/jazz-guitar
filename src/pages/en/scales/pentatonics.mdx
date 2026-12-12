@@ -1,0 +1,63 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: scales
+lesson: pentatonics
+---
+import Exercise from "../../../components/Exercise.astro";
+import ScaleBox from "../../../components/ScaleBox.astro";
+
+Most guitarists know the minor pentatonic scale before they know any jazz. It has five notes and no half steps, so
+none of its notes clashes with anything, and its shapes are already in the fingers. The jazz trick is to play it from
+a different root than the chord's, so that its five notes land on the chord's upper notes instead of its plain ones.
+
+## One scale, many chords
+
+E minor pentatonic is E G A B D: R b3 4 5 b7 from E. Count the same notes from the root of a chord, and they take on
+new degrees:
+
+| Chord | E | G | A | B | D |
+|---|---|---|---|---|---|
+| Dm7 | 9 | 11 | 5 | 13 | R |
+| G7 | 13 | R | 9 | 3 | 5 |
+| Cmaj7 | 3 | 5 | 13 | 7 | 9 |
+
+Over Cmaj7, E minor pentatonic has no root at all and two tensions, 9 and 13, with the third, fifth and seventh. Over
+G7 it gives the dominant's third and fifth with the 9 and 13 around them. None of its notes is an avoid note over any
+of the three. That is why one shape can cover a whole ii-V-I in C.
+
+A rule that finds these quickly: over a maj7 chord, play the minor pentatonic on its 3 (E for Cmaj7); over a m7
+chord, the minor pentatonic on its 9 or its 5 (E or A for Dm7); over a dominant, the minor pentatonic on its 13 (E
+for G7), which avoids the dominant's fourth.
+
+<ScaleBox root="E" scale="R b3 4 5 b7" from={7} to={10} labels="names" name="E minor pentatonic, seventh position" />
+
+## For altered dominants
+
+Play the minor pentatonic a **minor third above** a dominant's root, and its five notes are all tensions. Over G7,
+Bb minor pentatonic is Bb Db Eb F Ab: #9, b5, b13, b7 and b9. That is five of the altered scale's seven notes in a
+shape you already know, and it resolves the same way: Ab down to G, Eb down to D or up to E, Bb down to A.
+
+## Exercise 1: one pentatonic over a ii-V-I
+
+Every note is E minor pentatonic, in seventh position, over Dm7, G7 and Cmaj7. Over Dm7 the beats hold E, A, B and
+G, the 9, 5, 13 and 11; over G7 they hold D, G, B and B, the 5, root and third; over Cmaj7, B, E, E and A, the 7, 3,
+3 and 13. Bar 4 settles on D, B and G, the 9, 7 and 5 of Cmaj7.
+
+<Exercise lesson="pentatonics" id="one-shape" />
+
+## Exercise 2: a minor third above the root
+
+A ii-V-I in C, in third position, with G7#9 as the V. Bar 1 is D minor pentatonic over Dm7. Bar 2 is Bb minor
+pentatonic over G7#9: Bb, F, Db and F on the beats, the #9, b7, b5 and b7. Its last note, Ab, falls a half step to
+G at the start of bar 3, where the line goes back to E minor pentatonic and comes to rest on B, the seventh of
+Cmaj7.
+
+<Exercise lesson="pentatonics" id="altered-pentatonic" />
+
+## Practice ideas
+
+- Play E minor pentatonic in seventh position over each chord of Exercise 1's backing and name the degree of the
+  note you land on.
+- With **Backing only** on Exercise 2, play G minor pentatonic over G7#9 for one loop and Bb minor pentatonic for the
+  next, and compare.
+- Move Exercise 1 to the key of F by playing A minor pentatonic over Gm7, C7 and Fmaj7.
