@@ -1,15 +1,24 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { COURSE, sectionUrl, lessonUrl } from "../../lib/course.mjs";
+const lang = "en";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const lessons = [
-  { slug: "ii-v-i", title: "The ii-V-I", blurb: "The progression at the heart of jazz, with two solo exercises over a looping band." }
-];
 ---
 <Base title="Lessons">
   <h1>Jazz Guitar</h1>
-  <p>Free, open-source jazz guitar lessons. Every exercise shows standard notation and tab, plays with a band that loops, and lets you mute the solo to improvise yourself.</p>
-  <h2>Lessons</h2>
-  <ul>
-    {lessons.map(l => <li><a href={`${base}en/lessons/${l.slug}/`}>{l.title}</a>: {l.blurb}</li>)}
-  </ul>
+  <p class="lead">Free, open-source jazz guitar lessons. Every exercise shows standard notation and tab, plays with a band that loops, and lets you mute the solo to improvise yourself. The tab is fingered by a solver that keeps each line under one hand.</p>
+  <ol class="sectionlist">
+    {COURSE.map((s, i) => (
+      <li class={s.lessons.length ? "" : "planned"}>
+        <span class="num">{i + 1}</span>
+        <div>
+          <h2>{s.lessons.length ? <a href={sectionUrl(base, lang, s.slug)}>{s[lang].title}</a> : s[lang].title}{!s.lessons.length && <small> coming later</small>}</h2>
+          <p>{s[lang].blurb}</p>
+          {s.lessons.length > 0 && (
+            <ol class="lessons">{s.lessons.map(l => <li><a href={lessonUrl(base, lang, s.slug, l.slug)}>{l[lang].title}</a></li>)}</ol>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
 </Base>

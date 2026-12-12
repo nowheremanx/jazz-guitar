@@ -1,0 +1,22 @@
+---
+/* A section's page: its lessons in order with what each covers. */
+import Base from "../../../layouts/Base.astro";
+import { COURSE, EXERCISES, lessonUrl } from "../../../lib/course.mjs";
+export function getStaticPaths() {
+  return COURSE.filter(s => s.lessons.length).map(s => ({ params: { section: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const lang = "en";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Base title={s[lang].title}>
+  <p class="crumbs"><a href={`${base}${lang}/`}>All sections</a></p>
+  <h1>{s[lang].title}</h1>
+  <p class="lead">{s[lang].blurb}</p>
+  <ol class="lessonlist">
+    {s.lessons.map(l => {
+      const n = Object.keys(EXERCISES[l.slug] || {}).length;
+      return <li><a href={lessonUrl(base, lang, s.slug, l.slug)}>{l[lang].title}</a><p>{l[lang].blurb}</p><small>{n} exercise{n === 1 ? "" : "s"} with a looping band</small></li>;
+    })}
+  </ol>
+</Base>

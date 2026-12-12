@@ -1,10 +1,11 @@
 ---
-layout: ../../../layouts/Base.astro
-title: The ii-V-I
+layout: ../../../layouts/Lesson.astro
+section: progressions
+lesson: ii-v-i
 ---
 import Exercise from "../../../components/Exercise.astro";
-
-# The ii-V-I
+import ChordBox from "../../../components/ChordBox.astro";
+import ChordRow from "../../../components/ChordRow.astro";
 
 Most jazz standards are built from one small move: a minor seventh chord, a dominant seventh a fourth higher,
 then the chord they both lead to. In C major that is **Dm7, G7, Cmaj7**. The Roman numerals name the scale
@@ -16,6 +17,18 @@ Each chord pulls toward the next. Two notes do most of the pulling: the **third*
 called the guide tones. The seventh of Dm7 (C) slides down a half step to the third of G7 (B). The seventh of G7 (F)
 slides down a half step to the third of Cmaj7 (E). Play only those notes and you can already hear the progression
 without any chords at all.
+
+## On the guitar
+
+The quickest way to play the three chords is with [shell voicings](../../chords/shell-voicings/): root, third and
+seventh. With the roots on the fifth and sixth strings the hand barely moves, and the guide tones step down by a half
+step from one shape to the next.
+
+<ChordRow>
+  <ChordBox name="Dm7" frets="x 5 x 5 6 x" caption="ii" />
+  <ChordBox name="G7" frets="3 x 3 4 x x" caption="V" />
+  <ChordBox name="Cmaj7" frets="x 3 x 4 5 x" caption="I" />
+</ChordRow>
 
 ## Exercise 1: guide tones
 

@@ -1,0 +1,96 @@
+/* Exercises for the Chords section. Original lines written for this course. CC BY 4.0. */
+var S = require("./seq.js"), seq = S.seq, arp = S.arp;
+
+module.exports = {
+  "seventh-chords": {
+    "diatonic-arpeggios": {
+      title: "The seven chords of C major", tempo: 100, comp: "drop2",
+      bars: [
+        { chord: "Cmaj7 Dm7",  solo: seq("C4 E4 G4 B4 C5 A4 F4 D4") },
+        { chord: "Em7 Fmaj7",  solo: seq("E4 G4 B4 D5 E5 C5 A4 F4") },
+        { chord: "G7 Am7",     solo: seq("G4 B4 D5 F5 G5 E5 C5 A4") },
+        { chord: "Bm7b5 Cmaj7", solo: seq("B3 D4 F4 A4 G4 E4 C4/4") }
+      ]
+    },
+    "four-qualities": {
+      title: "Four qualities on one root", tempo: 90, comp: "drop2",
+      bars: [
+        { chord: "Cmaj7", solo: seq("C4 E4 G4 B4 C5 B4 G4 E4") },
+        { chord: "C7",    solo: seq("C4 E4 G4 Bb4 C5 Bb4 G4 E4") },
+        { chord: "Cm7",   solo: seq("C4 Eb4 G4 Bb4 C5 Bb4 G4 Eb4") },
+        { chord: "Cm7b5", solo: seq("C4 Eb4 Gb4 Bb4 C5/4 r/4") }
+      ]
+    }
+  },
+
+  "shell-voicings": {
+    "guide-tone-lines": {
+      title: "Two guide-tone lines", tempo: 110, comp: ["shell", "drop3"],
+      bars: [
+        { chord: "Am7",    solo: seq("G4/2 C5/2") },
+        { chord: "D7",     solo: seq("F#4/2 C5/2") },
+        { chord: "Gmaj7",  solo: seq("F#4/2 B4/2") },
+        { chord: "Cmaj7",  solo: seq("E4/2 B4/2") },
+        { chord: "F#m7b5", solo: seq("E4/2 A4/2") },
+        { chord: "B7",     solo: seq("D#4/2 A4/2") },
+        { chord: "Em7",    solo: seq("D4/2 G4/2") },
+        { chord: "Em7",    solo: seq("E4/2 G4/2") }
+      ]
+    },
+    "shell-line": {
+      title: "A line that lands on the shells", tempo: 120, comp: ["shell", "drop3"],
+      bars: [
+        { chord: "Am7",    solo: seq("E4 G4 A4 C5 B4 A4 G4 E4") },
+        { chord: "D7",     solo: seq("F#4 A4 C5 D5 C5 A4 F#4 D4") },
+        { chord: "Gmaj7",  solo: seq("F#4 G4 B4 D5 F#5/4 D5 B4") },
+        { chord: "Cmaj7",  solo: seq("B4 G4 E4 C4 E4/4 G4 F#4") },
+        { chord: "F#m7b5", solo: seq("E4 F#4 A4 C5 E5/4 C5 A4") },
+        { chord: "B7",     solo: seq("A4 F#4 D#4 B3 C4/4 D#4 F#4") },
+        { chord: "Em7",    solo: seq("G4/4 E4 F#4 G4 B4 D5/4") },
+        { chord: "Em7",    solo: seq("B4/4 G4 E4 r/2") }
+      ]
+    }
+  },
+
+  "drop-2": {
+    "inversions": {
+      title: "Cmaj7 in four inversions", tempo: 80, comp: "drop2",
+      bars: [
+        { chord: "Cmaj7", voicing: "x x 2 4 1 3",    solo: arp("x x 2 4 1 3") },
+        { chord: "Cmaj7", voicing: "x x 5 5 5 7",    solo: arp("x x 5 5 5 7") },
+        { chord: "Cmaj7", voicing: "x x 9 9 8 8",    solo: arp("x x 9 9 8 8") },
+        { chord: "Cmaj7", voicing: "x x 10 12 12 12", solo: arp("x x 10 12 12 12") }
+      ]
+    },
+    "middle-strings": {
+      title: "ii-V-I on the middle strings", tempo: 90, comp: "drop2",
+      bars: [
+        { chord: "Dm7",   voicing: "x 5 7 5 6 x", solo: arp("x 5 7 5 6 x") },
+        { chord: "G7",    voicing: "x 5 5 4 6 x", solo: arp("x 5 5 4 6 x") },
+        { chord: "Cmaj7", voicing: "x 3 5 4 5 x", solo: arp("x 3 5 4 5 x") },
+        { chord: "Cmaj7", voicing: "x 3 5 4 5 x", solo: seq("C3@5 G3@4 B3@3 E4@2 B3/2@3") }
+      ]
+    }
+  },
+
+  "extensions": {
+    "ninths-and-thirteenths": {
+      title: "Ninths and thirteenths", tempo: 110, comp: ["rootless", "drop2"],
+      bars: [
+        { chord: "Dm9",   solo: seq("F4 A4 C5 E5/4 D5 C5 A4") },
+        { chord: "G13",   solo: seq("F4 A4 B4 E5/4 D5 B4 G4") },
+        { chord: "Cmaj9", solo: seq("D5/4 B4 G4 E4 D4 E4/4") },
+        { chord: "Cmaj9", solo: seq("B4/2 r/4 E4 F4") }
+      ]
+    },
+    "flat-nine": {
+      title: "The flat nine on dominant chords", tempo: 120, comp: ["rootless", "drop2"],
+      bars: [
+        { chord: "Dm9",   solo: seq("D4 F4 A4 C5 E5 C5 A4 F4") },
+        { chord: "G7b9",  solo: seq("B3 D4 F4 Ab4 G4/4 F4 D4") },
+        { chord: "Cmaj9", solo: seq("E4 G4 B4 D5 C5/4 B4 G4") },
+        { chord: "A7b9",  solo: seq("A4/4 G4 Bb4 G4 E4 C#4/4") }
+      ]
+    }
+  }
+};

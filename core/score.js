@@ -20,14 +20,22 @@ var Score = (function () {
     return n.dot ? b * 1.5 : b;
   }
 
-  /* One comping voicing per bar: Viterbi over the family's voicings, no open strings, cost = position moved. */
-  function comp(chords, fam, C) {
-    var lists = chords.map(function (name) {
-      var all = C.jazzVoicings(C.parse(name)).filter(function (v) {
-        return (!fam || v.fam === fam) && v.frets.every(function (f) { return f !== 0; });
-      });
-      if (!all.length) throw new Error("no " + (fam || "jazz") + " voicing for " + name);
-      return all;
+  /* One comping voicing per chord: Viterbi over the voicings, no open strings, cost = position moved. fam is a family
+     name or a list of them in order of preference; a chord with no voicing in the first family takes the next one
+     (a half-diminished chord has no shell, so it falls back to drop 2). */
+  var FALLBACK = ["shell", "drop2", "drop3", "rootless"];
+  function comp(chords, fam, C, fixed) {
+    var prefs = (Array.isArray(fam) ? fam : [fam || "shell"]).concat(FALLBACK);
+    var lists = chords.map(function (name, idx) {
+      if (fixed && fixed[idx]) return [{ frets: fixed[idx], pos: C.position(fixed[idx]), fam: "fixed" }];
+      var c = C.parse(name);
+      if (!c) throw new Error("not a chord: " + name);
+      var usable = C.jazzVoicings(c).filter(function (v) { return v.frets.every(function (f) { return f !== 0; }); });
+      for (var p = 0; p < prefs.length; p++) {
+        var some = usable.filter(function (v) { return v.fam === prefs[p]; });
+        if (some.length) return some;
+      }
+      throw new Error("no jazz voicing for " + name);
     });
     var best = lists[0].map(function (v) { return v.pos * 0.05; }), back = [null], k, i, j;
     for (k = 1; k < lists.length; k++) {
@@ -48,6 +56,20 @@ var Score = (function () {
     return out;
   }
 
+  /* "x 3 x 4 5 x" or "x3x45x" (low E first) -> [-1, 3, -1, 4, 5, -1] */
+  function frets(text) {
+    if (Array.isArray(text)) return text;
+    var parts = /\s/.test(text.trim()) ? text.trim().split(/\s+/) : text.trim().split("");
+    if (parts.length !== 6) throw new Error("six strings expected: " + text);
+    return parts.map(function (p) { return p === "x" || p === "X" ? -1 : parseInt(p, 10); });
+  }
+
+  /* the bass's second note: the chord's own fifth (a b5 on a half-diminished or diminished chord) */
+  function fifth(C, name) {
+    var iv = C.qual(C.parse(name).q).iv;
+    return iv.indexOf(7) >= 0 ? 7 : iv.indexOf(6) >= 0 ? 6 : iv.indexOf(8) >= 0 ? 8 : 7;
+  }
+
   function chordTex(frets) {
     var parts = [];
     for (var s = 0; s < 6; s++) if (frets[s] >= 0) parts.push(frets[s] + "." + (6 - s));
@@ -62,26 +84,47 @@ var Score = (function () {
     return (m - 28) + ".4";
   }
 
-  /* ex: {title, tempo, comp: "shell" | "drop2" | "drop3", bars: [{chord, solo: [{note, dur, dot?}, ...]}]}
-     Every bar must hold exactly four beats of solo. Returns {tex, line, voicings}. */
+  /* ex: {title, tempo, comp: family or [families], line?: solver options,
+          bars: [{chord, solo: [{note, dur, dot?}, ...]}]}
+     A bar's chord is one name, or two separated by a space for two beats each ("Em7 A7"). Every bar must hold
+     exactly four beats of solo, and a two-chord bar must have a note or rest starting on beat 3.
+     Returns {tex, line, voicings}. */
   function build(ex, L, C) {
-    var lib = libs(L, C), notes = [], chords = [];
+    var lib = libs(L, C), notes = [], slots = [];
     ex.bars.forEach(function (bar, b) {
-      var total = 0;
+      var names = String(bar.chord).trim().split(/\s+/);
+      if (names.length > 2) throw new Error("bar " + (b + 1) + ": at most two chords");
+      var total = 0, labelled = 1;
       bar.solo.forEach(function (n, i) {
-        total += beats(n);
         var copy = {}, key;
         for (key in n) copy[key] = n[key];
-        if (n.rest) copy.rest = true;
         copy.bar = i === 0 && b > 0;
-        if (i === 0) copy.chord = bar.chord;
-        notes.push(n.rest ? { rest: true, dur: n.dur, dot: n.dot, bar: copy.bar, chord: copy.chord } : copy);
+        if (i === 0) copy.chord = names[0];
+        if (names.length === 2 && Math.abs(total - 2) < 1e-9) { copy.chord = names[1]; labelled = 2; }
+        total += beats(n);
+        notes.push(copy);
       });
       if (Math.abs(total - 4) > 1e-9) throw new Error("bar " + (b + 1) + " has " + total + " beats, not 4");
-      chords.push(bar.chord);
+      if (labelled !== names.length) throw new Error("bar " + (b + 1) + ": nothing starts on beat 3 for " + names[1]);
+      slots.push(names);
     });
-    var line = lib.Line.solve(notes, ex.line);
-    var voicings = comp(chords, ex.comp || "shell", lib.Chords);
+    var flat = [], fixed = [];
+    slots.forEach(function (names, b) {
+      var v = ex.bars[b].voicing;
+      var given = v == null ? [] : Array.isArray(v) ? v : [v];
+      names.forEach(function (n, j) { flat.push(n); fixed.push(given[j] ? frets(given[j]) : null); });
+    });
+    /* a note may name its string (str: 1 = high E ... 6 = low E); it becomes a pin for the solver */
+    var lineOpts = {}, key2;
+    if (ex.line) for (key2 in ex.line) lineOpts[key2] = ex.line[key2];
+    notes.forEach(function (n, i) {
+      if (n.rest || !n.str) return;
+      var s = 6 - n.str, m = lib.Line.midi(n.note);
+      lineOpts.pins = lineOpts.pins || {};
+      lineOpts.pins[i] = { string: s, fret: m - lib.Line.OPEN[s] };
+    });
+    var line = lib.Line.solve(notes, lineOpts);
+    var voicings = comp(flat, ex.comp || "shell", lib.Chords, fixed);
 
     var head = [];
     if (ex.title) head.push("\\title \"" + String(ex.title).replace(/"/g, "'") + "\"");
@@ -93,17 +136,26 @@ var Score = (function () {
       var fx = [];
       if (n.dot) fx.push("d");
       if (n.chord) fx.push("ch \"" + n.chord + "\"");
-      /* black keys are spelled as flats (the lessons are in C and flat keys); alphaTab would otherwise pick sharps */
-      var acc = !n.rest && [1, 3, 6, 8, 10].indexOf(n.midi % 12) >= 0 ? "{acc b}" : "";
+      /* a black key is spelled as written in the exercise (F#4, Bb3); a bare number defaults to a flat */
+      var acc = "";
+      if (!n.rest && [1, 3, 6, 8, 10].indexOf(n.midi % 12) >= 0)
+        acc = typeof n.note === "string" && n.note.indexOf("#") > 0 ? "{acc #}" : "{acc b}";
       var b = (n.rest ? "r" : n.f + "." + n.string + acc) + "." + (n.dur || 8) + (fx.length ? " {" + fx.join(" ") + "}" : "");
       beatsOut.push(b);
     });
     solo.push(beatsOut.join(" "));
 
-    var compBars = voicings.map(function (v) { var c = chordTex(v.frets); return c + ".2 " + c + ".2"; });
-    var bassBars = chords.map(function (name) {
-      var c = lib.Chords.parse(name);
-      return bassNote(c.root) + ".2 " + bassNote((c.root + 7) % 12) + ".2";
+    var compBars = [], bassBars = [], at = 0;
+    slots.forEach(function (names) {
+      var cs = names.map(function (n) { return chordTex(voicings[at++].frets); });
+      var roots = names.map(function (n) { return lib.Chords.parse(n).root; });
+      if (names.length === 1) {
+        compBars.push(cs[0] + ".2 " + cs[0] + ".2");
+        bassBars.push(bassNote(roots[0]) + ".2 " + bassNote((roots[0] + fifth(lib.Chords, names[0])) % 12) + ".2");
+      } else {
+        compBars.push(cs[0] + ".2 " + cs[1] + ".2");
+        bassBars.push(bassNote(roots[0]) + ".2 " + bassNote(roots[1]) + ".2");
+      }
     });
 
     var tex = head.join("\n") + "\n.\n" +
@@ -113,7 +165,7 @@ var Score = (function () {
     return { tex: tex, line: line, voicings: voicings };
   }
 
-  return { build: build, comp: comp };
+  return { build: build, comp: comp, frets: frets };
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = Score;

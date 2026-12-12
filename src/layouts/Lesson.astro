@@ -1,0 +1,50 @@
+---
+/* A lesson page: the course contents on the left (a fold-out list on phones), the lesson in the middle,
+   previous and next lesson at the bottom. The lesson is found from its frontmatter: section and lesson slugs. */
+import Base from "./Base.astro";
+import { COURSE, EXERCISES, locate, lessonUrl, sectionUrl } from "../lib/course.mjs";
+const fm = Astro.props.frontmatter || Astro.props;
+const lang = "en";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const here = locate(fm.section, fm.lesson);
+const t = here.lesson[lang];
+const count = Object.keys(EXERCISES[fm.lesson] || {}).length;
+---
+<Base title={t.title}>
+  <div class="course">
+    <nav class="toc" aria-label="Course contents">
+      <details open>
+        <summary>Contents</summary>
+        <ol class="sections">
+          {COURSE.map(s => (
+            <li class={s.lessons.length ? "" : "planned"}>
+              {s.lessons.length
+                ? <a href={sectionUrl(base, lang, s.slug)} class="sec">{s[lang].title}</a>
+                : <span class="sec">{s[lang].title} <small>soon</small></span>}
+              {s.slug === fm.section && (
+                <ol class="lessons">
+                  {s.lessons.map(l => (
+                    <li><a href={lessonUrl(base, lang, s.slug, l.slug)} aria-current={l.slug === fm.lesson ? "page" : undefined}>{l[lang].title}</a></li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+    <article>
+      <p class="crumbs"><a href={sectionUrl(base, lang, here.section.slug)}>{here.section[lang].title}</a> · Lesson {here.n} of {here.section.lessons.length} · {count} exercise{count === 1 ? "" : "s"}</p>
+      <h1>{t.title}</h1>
+      <slot />
+      <nav class="pager" aria-label="Previous and next lesson">
+        {here.prev ? <a class="prev" href={lessonUrl(base, lang, here.prev.section.slug, here.prev.lesson.slug)}><small>Previous</small>{here.prev.lesson[lang].title}</a> : <span />}
+        {here.next ? <a class="next" href={lessonUrl(base, lang, here.next.section.slug, here.next.lesson.slug)}><small>Next</small>{here.next.lesson[lang].title}</a> : <span />}
+      </nav>
+    </article>
+  </div>
+</Base>
+<script>
+  /* phones: the contents start folded */
+  if (window.innerWidth < 860) document.querySelectorAll<HTMLDetailsElement>(".toc details").forEach(d => { d.open = false; });
+</script>

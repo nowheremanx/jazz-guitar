@@ -1,0 +1,40 @@
+---
+/* A chord diagram drawn at build time: strings low E to high E from left to right, the nut or a fret number on the
+   left, each fretted note marked with its degree in the chord (R, 3, b7...). frets: "x 3 x 4 5 x", low E first. */
+import { createRequire } from "node:module";
+const require = createRequire(process.cwd() + "/");
+const Chords = require("./core/chords.js");
+const Score = require("./core/score.js");
+const { name, frets: text, caption } = Astro.props;
+const frets = Score.frets(text);
+const chord = Chords.parse(name);
+if (!chord) throw new Error("not a chord: " + name);
+const notes = Chords.strings(frets, chord);
+const fretted = frets.filter(f => f > 0);
+const lo = Math.min(...fretted), hi = Math.max(...fretted);
+const first = hi <= 5 ? 1 : lo;                     /* the window's first fret */
+const rows = Math.max(4, hi - first + 1);
+const X0 = 22, DX = 14, Y0 = 30, DY = 20;
+const W = X0 + DX * 5 + 14, H = Y0 + DY * rows + 10;
+const xs = [0, 1, 2, 3, 4, 5].map(s => X0 + s * DX);
+const label = (s) => (notes[s] && notes[s].lab) || "";
+---
+<figure class="chordbox">
+  <svg viewBox={`0 0 ${W} ${H}`} width={W * 1.25} height={H * 1.25} role="img" aria-label={`${name}: ${frets.map(f => f < 0 ? "x" : f).join(" ")}`}>
+    <text x={X0 + DX * 2.5} y="12" text-anchor="middle" class="name">{name}</text>
+    {first === 1
+      ? <rect x={X0 - 1} y={Y0 - 3} width={DX * 5 + 2} height="3" class="nut" />
+      : <text x={X0 - 8} y={Y0 + DY * 0.5 + 4} text-anchor="end" class="fret">{first}</text>}
+    {Array.from({ length: rows + 1 }, (_, i) => <line x1={X0} x2={X0 + DX * 5} y1={Y0 + i * DY} y2={Y0 + i * DY} class="grid" />)}
+    {xs.map(x => <line x1={x} x2={x} y1={Y0} y2={Y0 + rows * DY} class="grid" />)}
+    {frets.map((f, s) => f < 0
+      ? <text x={xs[s]} y={Y0 - 7} text-anchor="middle" class="mute">×</text>
+      : f === 0
+        ? <circle cx={xs[s]} cy={Y0 - 10} r="4" class="open" />
+        : <g>
+            <circle cx={xs[s]} cy={Y0 + (f - first + 0.5) * DY} r="6.5" class={label(s) === "R" ? "dot root" : "dot"} />
+            <text x={xs[s]} y={Y0 + (f - first + 0.5) * DY + 3} text-anchor="middle" class="deg">{label(s)}</text>
+          </g>)}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
