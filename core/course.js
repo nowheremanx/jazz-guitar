@@ -109,7 +109,8 @@ var COURSE = [
       { slug: "bossa-nova", en: { title: "Bossa nova", blurb: "The thumb on the bass, the fingers on the clave, and a melody over it." } },
       { slug: "ballads", en: { title: "Ballads", blurb: "Long notes, short fills and lines in double time at a slow tempo." } },
       { slug: "jazz-waltz", en: { title: "The jazz waltz", blurb: "Lines and comping in 3/4, with the swing kept." } },
-      { slug: "soul-jazz-funk", en: { title: "Soul jazz and funk", blurb: "A bluesy riff with double stops, and chord stabs in sixteenths." } },
+      { slug: "soul-jazz", en: { title: "Soul jazz", blurb: "Bluesy riffs with double stops, and a minor groove on the blues scale." } },
+      { slug: "funk-comping", en: { title: "Funk comping", blurb: "Chord stabs in straight sixteenths, a slide in, and a top note that moves." } },
       { slug: "la-pompe", en: { title: "Gypsy jazz: la pompe", blurb: "The gypsy-jazz rhythm guitar, and minor sixth arpeggios over it." } },
       { slug: "guitar-phrasing", en: { title: "Phrasing like a guitarist", blurb: "One riff through a blues, and a phrase in single notes, octaves and chords." } }
     ]

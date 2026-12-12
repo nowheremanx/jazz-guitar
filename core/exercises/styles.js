@@ -150,8 +150,8 @@ module.exports = {
       ]
     }
   },
-  "soul-jazz-funk": {
-    "soul-jazz": {
+  "soul-jazz": {
+    "riff": {
       title: "A soul jazz riff", tempo: 110, comp: "shell", swing: true,
       bars: [
         { chord: "F7",     solo: seq("r Ab4 A4/4 C5 D5 C5/4") },
@@ -164,13 +164,33 @@ module.exports = {
         { chord: "F7 C7",  solo: seq("A4/4 F4/4 E4 G4 Bb4/4") }
       ]
     },
-    "funk-comping": {
+    "minor-groove": {
+      title: "A minor groove", tempo: 120, comp: "shell", swing: true,
+      bars: [
+        { chord: "Fm7", solo: seq("F4 Ab4 Bb4 B4 C5/4 Ab4/4") },
+        { chord: "Bb7", solo: seq("D5/4 Ab4+D5 r Ab4/4+D5 F4/4") },
+        { chord: "Fm7", solo: seq("F4 Ab4 Bb4 B4 C5 Eb5 C5/4") },
+        { chord: "Bb7", solo: seq("Bb3/4+Bb4 Ab3/4+Ab4 F3/2+F4") }
+      ]
+    }
+  },
+  "funk-comping": {
+    "sixteenths": {
       title: "Funk comping in sixteenths", tempo: 92, comp: "none",
       bars: [
         { chord: "Am7", solo: seq("x-x-5-5-5-5/8 r/16 x-x-5-5-5-5/16 r/8 x-x-5-5-5-5/16 r/16 r/16 x-x-4-4-4-4/16 x-x-5-5-5-5/8 r/4") },
         { chord: "D9",  solo: seq("x-x-4-5-5-5/16 r/16 x-x-4-5-5-5/16 r/16 r/4 x-x-4-5-5-5/8 r/8 r/16 E#3/16@4+B3@3+D#4@2+G#4@1 x-x-4-5-5-5/16 r/16") },
         { chord: "Am7", solo: seq("x-x-5-5-5-5/8 r/16 x-x-5-5-5-5/16 r/8 x-x-5-5-5-5/16 r/16 r/16 x-x-4-4-4-4/16 x-x-5-5-5-5/8 r/4") },
         { chord: "D9",  solo: seq("x-x-4-5-5-5/16 r/16 x-x-4-5-5-5/16 r/16 r/4 x-x-4-5-5-5/8 r/8 r/16 E#3/16@4+B3@3+D#4@2+G#4@1 x-x-4-5-5-5/16 r/16") }
+      ]
+    },
+    "ninth-and-thirteenth": {
+      title: "Ninth and thirteenth on one chord", tempo: 96, comp: "none",
+      bars: [
+        { chord: "E9", solo: seq("x-x-6-7-7-7/16 r/16 r/16 x-x-6-7-7-7/16 r/16 x-x-6-7-7-7/16 r/8 x-x-6-7-7-9/16 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-7/8 r/8") },
+        { chord: "E9", solo: seq("x-x-6-7-7-7/16 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-7/8 r/8 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-9/16 x-x-6-7-7-7/4") },
+        { chord: "E9", solo: seq("x-x-6-7-7-7/16 r/16 r/16 x-x-6-7-7-7/16 r/16 x-x-6-7-7-7/16 r/8 x-x-6-7-7-9/16 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-7/8 r/8") },
+        { chord: "E9", solo: seq("r/4 r/16 x-x-6-7-7-7/16 r/8 x-x-6-7-7-9/16 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-7/8 r/8") }
       ]
     }
   },
