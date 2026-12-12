@@ -93,7 +93,9 @@ var Score = (function () {
       var fx = [];
       if (n.dot) fx.push("d");
       if (n.chord) fx.push("ch \"" + n.chord + "\"");
-      var b = (n.rest ? "r" : n.f + "." + n.string) + "." + (n.dur || 8) + (fx.length ? " {" + fx.join(" ") + "}" : "");
+      /* black keys are spelled as flats (the lessons are in C and flat keys); alphaTab would otherwise pick sharps */
+      var acc = !n.rest && [1, 3, 6, 8, 10].indexOf(n.midi % 12) >= 0 ? "{acc b}" : "";
+      var b = (n.rest ? "r" : n.f + "." + n.string + acc) + "." + (n.dur || 8) + (fx.length ? " {" + fx.join(" ") + "}" : "");
       beatsOut.push(b);
     });
     solo.push(beatsOut.join(" "));

@@ -156,7 +156,8 @@ var Line = (function () {
       if (n.bar && i) { bars.push(beats.join(" ")); beats = []; }
       var d = n.dur || 8, fx = [];
       if (n.chord) fx.push("ch \"" + n.chord + "\"");
-      var b = n.rest ? "r." + d : n.f + "." + n.string + "." + d;
+      var acc = !n.rest && [1, 3, 6, 8, 10].indexOf(n.midi % 12) >= 0 ? "{acc b}" : "";   /* flats, not sharps */
+      var b = n.rest ? "r." + d : n.f + "." + n.string + acc + "." + d;
       if (fx.length) b += " {" + fx.join(" ") + "}";
       beats.push(b);
     });

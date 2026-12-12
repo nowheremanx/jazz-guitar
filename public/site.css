@@ -1,4 +1,4 @@
-:root { --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e3e6; --accent: #b3541e; font-family: system-ui, sans-serif; color: var(--ink); }
+:root { --sel: #e9b48f; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e3e6; --accent: #b3541e; font-family: system-ui, sans-serif; color: var(--ink); }
 body { margin: 0; line-height: 1.6; }
 header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 header { padding-top: 16px; font-weight: 600; }
@@ -16,3 +16,10 @@ a { color: var(--accent); }
 .exercise .group button:last-child { border-radius: 0 6px 6px 0; }
 .exercise .status { color: var(--muted); font-size: 13px; margin-left: auto; }
 .exercise .sheet { min-height: 160px; }
+.exercise .progress { display: flex; align-items: center; gap: 8px; padding: 8px 12px 0; }
+.exercise .progress input { flex: 1; min-width: 0; height: 6px; border-radius: 3px; appearance: none; -webkit-appearance: none; background: var(--line); cursor: pointer; }
+.exercise .progress input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.exercise .progress input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--accent); }
+.exercise .progress .time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 32px; }
+.exercise .hint { margin: 4px 12px 0; font-size: 13px; color: var(--muted); }
+.exercise .at-selection-start, .exercise .at-selection div { background: rgba(179, 84, 30, 0.15); }

@@ -28,6 +28,13 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     </label>
     <span class="status" aria-live="polite"></span>
   </div>
+  <div class="progress">
+    <span class="time">0:00</span>
+    <input type="range" min="0" max="1000" value="0" step="1" aria-label="Position" />
+    <span class="time total">0:00</span>
+    <button type="button" class="clear" hidden title="Loop the whole exercise again">Clear selection</button>
+  </div>
+  <p class="hint">Click a note to start there. Drag across notes to loop just that part.</p>
   <div class="sheet"></div>
 </section>
 
@@ -42,7 +49,7 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     const api = new alphaTab.AlphaTabApi(sheet, {
       core: { fontDirectory: base + "alphatab/font/", scriptFile: base + "alphatab/alphaTab.min.js" },
       display: { layoutMode: alphaTab.LayoutMode.Page, scale: 0.9 },
-      player: { enablePlayer: true, enableCursor: true, enableUserInteraction: true, soundFont: base + "alphatab/soundfont/sonivox.sf2" }
+      player: { enablePlayer: true, enableCursor: true, enableSeekToClick: true, enablePlaybackRangeSelection: true, soundFont: base + "alphatab/soundfont/sonivox.sf2" }
     });
     let score: any = null;
     let view = window.innerWidth < 640 ? "tab" : "both";
@@ -65,6 +72,33 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     api.playerStateChanged.on((e: any) => { play.textContent = e.state === 1 ? "Pause" : "Play"; });
     api.error.on((e: any) => { status.textContent = "Could not load: " + (e && e.message || e); });
 
+    /* the progress bar: follows the player, and dragging it seeks; a selected range shows as a band on it */
+    const bar = root.querySelector(".progress input") as HTMLInputElement;
+    const [now, total] = root.querySelectorAll<HTMLElement>(".progress .time");
+    const clear = root.querySelector(".clear") as HTMLButtonElement;
+    let endTick = 0, dragging = false;
+    const mmss = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    api.playerPositionChanged.on((e: any) => {
+      endTick = e.endTick;
+      total.textContent = mmss(e.endTime);
+      now.textContent = mmss(e.currentTime);
+      if (!dragging && e.endTick) bar.value = String(Math.round(e.currentTick / e.endTick * 1000));
+    });
+    bar.addEventListener("input", () => { dragging = true; });
+    bar.addEventListener("change", () => {
+      dragging = false;
+      if (endTick) api.tickPosition = Math.round(Number(bar.value) / 1000 * endTick);
+    });
+    api.playbackRangeChanged.on((e: any) => {
+      const r = e.playbackRange;
+      clear.hidden = !r;
+      if (r && endTick) {
+        const a = r.startTick / endTick * 100, b = r.endTick / endTick * 100;
+        bar.style.background = `linear-gradient(to right, var(--line) ${a}%, var(--sel) ${a}%, var(--sel) ${b}%, var(--line) ${b}%)`;
+      } else bar.style.background = "";
+    });
+    clear.addEventListener("click", () => { api.playbackRange = null; api.clearPlaybackRangeHighlight(); });
+
     play.addEventListener("click", () => api.playPause());
     root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach(b => b.addEventListener("click", () => { view = b.dataset.view!; render(); }));
     root.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach(b => b.addEventListener("click", () => {
@@ -78,6 +112,7 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
       api.playbackSpeed = parseFloat((e.target as HTMLSelectElement).value);
     });
 
+    (root as any).alphaTabApi = api;   /* for tests and the console */
     api.tex(root.dataset.tex, [0]);
   }
 

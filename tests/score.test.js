@@ -27,6 +27,9 @@ for (const [id, ex] of Object.entries(EX)) {
       assert.ok(Math.max(...fr) - Math.min(...fr) <= 4);
     }
     assert.ok(line.shifts <= 2, "solo shifts " + line.shifts);
+    /* black keys are written as flats */
+    for (const bar of score.tracks[0].staves[0].bars) for (const b of bar.voices[0].beats) for (const n of b.notes)
+      if ([1, 3, 6, 8, 10].includes(n.realValue % 12)) assert.strictEqual(n.accidentalMode, 5, "flat at " + n.realValue);
   });
 }
 
