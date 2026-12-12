@@ -1,0 +1,8 @@
+{
+  "name": "jazz-guitar",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "@coderline/alphatab": "1.9.0" }
+}
