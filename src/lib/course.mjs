@@ -15,3 +15,6 @@ export function locate(sectionSlug, lessonSlug) {
   if (at < 0) throw new Error(`no lesson ${sectionSlug}/${lessonSlug}`);
   return { ...flat[at], prev: flat[at - 1] || null, next: flat[at + 1] || null };
 }
+
+/* one stamp per build, put on the stylesheet's address so browsers fetch the new one after a deploy */
+export const BUILD = Date.now().toString(36);

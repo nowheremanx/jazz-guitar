@@ -1,8 +1,7 @@
 ---
 const { title = "Jazz Guitar", lang = "en", description = "Free, open-source jazz guitar lessons with notation, tab and a band that plays along." } = Astro.props.frontmatter || Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-/* a build stamp on the stylesheet, so a browser that cached the old one fetches the new one after a deploy */
-const stamp = Date.now().toString(36);
+import { BUILD as stamp } from "../lib/course.mjs";
 ---
 <!doctype html>
 <html lang={lang}>
