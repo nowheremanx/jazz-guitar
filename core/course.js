@@ -71,6 +71,7 @@ var COURSE = [
       { slug: "ii-v-i", en: { title: "The ii-V-I", blurb: "The progression at the heart of jazz, and the guide tones that make it move." } },
       { slug: "minor-ii-v-i", en: { title: "The minor ii-V-i", blurb: "A half-diminished chord, a dominant with a flat nine, and a minor home." } },
       { slug: "turnarounds", en: { title: "Turnarounds", blurb: "Two bars that lead back to the top: I-vi-ii-V and its secondary dominants." } },
+      { slug: "backdoor", en: { title: "The backdoor ii-V", blurb: "Fm7 Bb7 to Cmaj7: a ii-V borrowed from the minor key that comes home from the other side." } },
       { slug: "jazz-blues", en: { title: "The jazz blues", blurb: "Twelve bars in F with the changes jazz players add to the blues." } },
       { slug: "rhythm-changes", en: { title: "Rhythm changes", blurb: "A fast I-VI-ii-V in Bb, and a bridge of dominants a fourth apart." } },
       { slug: "minor-blues", en: { title: "The minor blues", blurb: "Twelve bars in C minor, with a flat-six dominant before the turnaround." } },
@@ -85,7 +86,7 @@ var COURSE = [
       { slug: "related-ii", en: { title: "Adding related ii chords", blurb: "Put the ii in front of any dominant, so each V becomes a ii-V." } },
       { slug: "diminished-passing", en: { title: "Diminished passing chords", blurb: "A diminished seventh between two chords a whole step apart." } },
       { slug: "approach-chords", en: { title: "Chromatic approach chords", blurb: "Reach any chord from the same chord a half step above or below." } },
-      { slug: "modal-interchange", en: { title: "Modal interchange", blurb: "Borrow the minor iv and the backdoor ii-V from the parallel minor key." } },
+      { slug: "modal-interchange", en: { title: "Modal interchange", blurb: "Borrow the minor iv and other chords from the parallel minor key." } },
       { slug: "step-by-step", en: { title: "Reharmonizing a melody", blurb: "One short tune, three sets of chords, the melody unchanged." } }
     ]
   },

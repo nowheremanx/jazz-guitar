@@ -47,6 +47,35 @@ module.exports = {
     }
   },
 
+  "backdoor": {
+    "front-and-back": {
+      title: "The front door and the back door", line: { position: 10 }, tempo: 100, comp: ["drop2", "shell"], swing: true,
+      bars: [
+        { chord: "Dm7",   solo: seq("F4 A4 C5 E5 D5/4 C5/4") },
+        { chord: "G7",    solo: seq("B4 D5 F5 D5 B4/4 G4/4") },
+        { chord: "Cmaj7", solo: seq("C5/4 B4 G4 E4/2") },
+        { chord: "Cmaj7", solo: seq("G4/2 r/2") },
+        { chord: "Fm7",   solo: seq("Ab4 C5 Eb5 C5 F4/2") },
+        { chord: "Bb7",   solo: seq("D4 F4 Ab4 C5 Bb4/4 Ab4/4") },
+        { chord: "Cmaj7", solo: seq("G4/4 E4 G4 B4/2") },
+        { chord: "Cmaj7", solo: seq("C5/2 r/2") }
+      ]
+    },
+    "turnaround": {
+      title: "The backdoor turnaround", line: { position: 10 }, tempo: 110, comp: ["drop2", "shell"], swing: true,
+      bars: [
+        { chord: "Cmaj7 Am7", solo: seq("G4/4 B4/4 C5/4 G4/4") },
+        { chord: "Fm7 Bb7",   solo: seq("Ab4/4 Eb5/4 D5/4 Ab4/4") },
+        { chord: "Cmaj7 Am7", solo: seq("G4/4 E5/4 C5/4 G4/4") },
+        { chord: "Fm7 Bb7",   solo: seq("Ab4 C5 Eb5 F5 D5 C5 Bb4 Ab4") },
+        { chord: "Em7 A7",    solo: seq("G4/4 D5/4 C#5/4 G4/4") },
+        { chord: "Dm7 G7",    solo: seq("F4/4 C5/4 B4/4 F4/4") },
+        { chord: "Cmaj7 Am7", solo: seq("E5/4 B4/4 C5/4 G4/4") },
+        { chord: "Fm7 Bb7",   solo: seq("Ab4 C5 Eb5 F5 D5 C5 Bb4 Ab4") }
+      ]
+    }
+  },
+
   "jazz-blues": {
     "guide-tones": {
       title: "Jazz blues in F: guide tones", tempo: 120, comp: ["shell", "drop2"],
