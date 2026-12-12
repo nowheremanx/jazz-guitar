@@ -17,7 +17,8 @@ const rows = Math.max(4, hi - first + 1);
 const X0 = 22, DX = 14, Y0 = 30, DY = 20;
 const W = X0 + DX * 5 + 14, H = Y0 + DY * rows + 10;
 const xs = [0, 1, 2, 3, 4, 5].map(s => X0 + s * DX);
-const label = (s) => (notes[s] && notes[s].lab) || "";
+/* a note outside the chord's own tones (a 9 or 13 added to a seventh chord) is labelled as the tension it is */
+const label = (s) => (notes[s] && (notes[s].lab || Chords.degree(chord, notes[s].pc).lab)) || "";
 ---
 <figure class="chordbox">
   <svg viewBox={`0 0 ${W} ${H}`} width={W * 1.25} height={H * 1.25} role="img" aria-label={`${name}: ${frets.map(f => f < 0 ? "x" : f).join(" ")}`}>
