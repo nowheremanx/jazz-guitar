@@ -1,10 +1,35 @@
-# Jazz Guitar
+<p align="center">
+  <a href="https://nowheremanx.github.io/jazz-guitar/en/"><img src="public/logo.svg" width="96" height="96" alt="Jazz Guitar logo"></a>
+</p>
 
-An open-source jazz guitar course: lessons on the website (GitHub Pages) and an offline practice app for
-[Lo-PDA](https://github.com/nowheremanx/lopda). Both share the zero-dependency code in `core/`.
+<h1 align="center">Jazz Guitar</h1>
 
-The order of topics was inspired by [The Jazz Piano Site](https://www.thejazzpianosite.com/jazz-piano-lessons/).
-All lesson text and musical examples here are original.
+<p align="center">
+  Free, open-source jazz guitar lessons with notation, tab and a band that plays along.<br>
+  <a href="https://nowheremanx.github.io/jazz-guitar/en/"><b>Open the course: nowheremanx.github.io/jazz-guitar</b></a>
+</p>
+
+64 lessons in 9 sections, from the fretboard to modern jazz. Every exercise shows standard notation and tab, plays
+with a band (comping guitar, bass and drums) that loops, can mute the solo so you improvise over the backing, and
+plays at 50% to 125% speed. Chord and scale diagrams mark each note's degree, and the tab is fingered by a solver that
+keeps each line under one hand.
+
+| Section | Lessons | Covers |
+|---|---|---|
+| [Basics](https://nowheremanx.github.io/jazz-guitar/en/basics/) | 6 | positions, intervals, the major scale, keys, triads, swing |
+| [Jazz Chords](https://nowheremanx.github.io/jazz-guitar/en/chords/) | 6 | seventh chords, shells, drop 2, sixths, extensions, altered dominants |
+| [Jazz Scales](https://nowheremanx.github.io/jazz-guitar/en/scales/) | 7 | modes of major, melodic and harmonic minor, bebop, symmetric scales, pentatonics |
+| [Improvisation](https://nowheremanx.github.io/jazz-guitar/en/improvisation/) | 8 | target notes, enclosures, arpeggios, motifs, rhythm, triad pairs, octaves |
+| [Voicings and Comping](https://nowheremanx.github.io/jazz-guitar/en/comping/) | 7 | comping rhythms, drop 3, quartal voicings, walking bass, chord melody |
+| [Chord Progressions](https://nowheremanx.github.io/jazz-guitar/en/progressions/) | 9 | ii-V-I, turnarounds, backdoor, blues, rhythm changes, Coltrane cycles |
+| [Reharmonization](https://nowheremanx.github.io/jazz-guitar/en/reharmonization/) | 6 | tritone subs, related ii chords, diminished and approach chords, modal interchange |
+| [Modern Jazz](https://nowheremanx.github.io/jazz-guitar/en/modern/) | 6 | modal vamps, pedal points, sus chords, quartal lines, playing outside |
+| [Styles](https://nowheremanx.github.io/jazz-guitar/en/styles/) | 9 | swing, bebop, bossa nova, ballads, waltz, soul jazz, funk, la pompe |
+
+The site also feeds an offline practice app for [Lo-PDA](https://github.com/nowheremanx/lopda); both share the
+zero-dependency code in `core/`. The order of topics was inspired by
+[The Jazz Piano Site](https://www.thejazzpianosite.com/jazz-piano-lessons/). All lesson text and musical examples
+here are original.
 
 ## Website
 
@@ -31,10 +56,12 @@ Every push to `main` runs the tests, builds and deploys to GitHub Pages (`.githu
 - `chords.js`: chords and jazz voicings, copied from Lo-PDA's chord book.
 - `score.js`: an exercise (chords + solo line) to alphaTex: solo, comping with smooth voice leading, bass.
 - `course.js`: the course outline.
-- `exercises/`: the exercises by section (`basics.js`, `chords.js`, `scales.js`, `improvisation.js`, `comping.js`, `progressions.js`), written with `seq.js`'s short form:
+- `exercises/`: the exercises by section (`basics.js`, `chords.js`, `scales.js`, `improvisation.js`, `comping.js`,
+  `progressions.js`, `reharmonization.js`, `modern.js`, `styles.js`), written with `seq.js`'s short form:
   `"C4 E4/4 r/2 F#4/4. G3@4 C3/4+C4"` (duration after `/`, default an eighth; a dot; `@n` pins the note to string n;
   `+note` adds a higher note on a higher string for a double stop or an octave; `x-3-2-4-3-x/4` strikes a chord shape,
-  low E first). A note given as a number or a chord shape is spelled from its chord (F# in D7, Bb in C7).
+  low E first). `#`, `b`, `x` or `##` and `bb` spell a note as written; a note given as a number or a chord shape is
+  spelled from its chord (F# in D7, Bb in C7, Eb as the #9 of C7#9).
   A bar may hold two chords (`"Dm7 G7"`, two beats each) and may fix the comping voicing (`voicing: "x 5 7 5 6 x"`).
   `swing: true` swings the eighths (per exercise or per bar) and `compRhythm: "four"` comps on every beat.
   `comp: "none"` silences the band's comping guitar when the solo line is the comping, and `bass: "none"` the bass.
@@ -51,5 +78,11 @@ r.notes[0]; // { midi: 62, s: 2, f: 12, finger: 1, p: 12, string: 4, ... }
 ```
 
 `npm test` runs the tests; one of them parses the alphaTex output with alphaTab itself.
+
+## Logo
+
+`public/logo.svg` is the logo and the site icon: a Roman numeral ii (the ii of a ii-V-I) over a six-line tab staff.
+`python3 docs/logo-png.py` draws its PNG versions, `public/apple-touch-icon.png` and `public/social-preview.png`
+(the repo's social preview and the site's link previews).
 
 Code: MIT. Lesson text and examples: CC BY 4.0.
