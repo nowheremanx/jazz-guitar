@@ -176,3 +176,47 @@ test("bass pedal repeats each bar's bass note instead of moving to the fifth", (
   const bass = score.tracks[2].staves[0].bars.map(bar => bar.voices[0].beats.map(b => b.notes[0].realValue % 12));
   assert.deepStrictEqual(bass, [[0, 0], [0, 0]]);
 });
+
+const beatsOf = (track) => track.staves[0].bars.map(bar => bar.voices[0].beats.map(b =>
+  (b.isRest ? "r" : "x") + "@" + b.playbackStart / 960 + (b.notes.some(n => n.accentuated) ? "!" : "")).join(" "));
+
+test("seq reads triplets and accents", () => {
+  assert.deepStrictEqual(seq("D4/8t E4/4t. A4/4> x-x-2-2-1-x/8>"), [
+    { note: "D4", dur: 8, trip: true }, { note: "E4", dur: 4, trip: true, dot: true }, { note: "A4", dur: 4, accent: true },
+    { note: 52, str: 4, with: [{ note: 57, str: 3 }, { note: 60, str: 2 }], shape: true, dur: 8, accent: true }]);
+  assert.throws(() => seq("r/4>"), /accent/);
+});
+
+test("triplet eighths take a third of a beat each and are written as triplets", () => {
+  const ex = { comp: "drop2", bars: [{ chord: "Dm7", solo: seq("D4/8t E4/8t F4/8t A4/4> C5/2") }] };
+  const bar = parse(Score.build(ex).tex).tracks[0].staves[0].bars[0];
+  assert.deepStrictEqual(bar.voices[0].beats.map(b => b.hasTuplet ? b.tupletNumerator : 0), [3, 3, 3, 0, 0]);
+  assert.strictEqual(beatsOf(parse(Score.build(ex).tex).tracks[0])[0], "x@0 x@0.3333333333333333 x@0.6666666666666666 x@1! x@2");
+  assert.throws(() => Score.build({ bars: [{ chord: "C", solo: seq("C4/8t D4/8t E4/2.") }] }), /3.667 beats/);
+});
+
+test("3/4 time: bars of three beats, waltz comping on 1 and the and of 2, bass root then fifth", () => {
+  const ex = { time: 3, comp: "drop2", bars: [{ chord: "Dm7", solo: seq("D4/2.") }, { chord: "G7", solo: seq("B3/4 D4/4 F4/4") }] };
+  const score = parse(Score.build(ex).tex);
+  assert.ok(score.masterBars.every(m => m.timeSignatureNumerator === 3 && m.timeSignatureDenominator === 4));
+  assert.deepStrictEqual(beatsOf(score.tracks[1]), ["x@0 x@1.5", "x@0 x@1.5"]);
+  assert.deepStrictEqual(score.tracks[2].staves[0].bars.map(bar => bar.voices[0].beats.map(b => [b.notes[0].realValue % 12, b.playbackStart / 960])),
+    [[[2, 0], [9, 2]], [[7, 0], [2, 2]]]);
+  assert.throws(() => Score.build({ time: 3, bars: [{ chord: "C", solo: seq("C4/1") }] }), /4 beats, not 3/);
+  assert.throws(() => Score.build({ time: 3, bars: [{ chord: "Dm7 G7", solo: seq("C4/2.") }] }), /one chord a bar/);
+  assert.throws(() => Score.build({ time: 3, compRhythm: "four", bars: [{ chord: "C", solo: seq("C4/2.") }] }), /for 4 beats/);
+});
+
+test("comp rhythms: charleston, the two-bar bossa pattern and la pompe with 2 and 4 short and accented", () => {
+  const bars = [{ chord: "Cmaj7", solo: seq("E4/1") }, { chord: "Dm7 G7", solo: seq("F4/2 F4/2") }];
+  const comp = (r) => beatsOf(parse(Score.build({ comp: "shell", compRhythm: r, bars }).tex).tracks[1]);
+  assert.deepStrictEqual(comp("charleston"), ["x@0 x@1.5 r@2", "x@0 x@1.5 x@2 x@3.5"]);
+  assert.deepStrictEqual(comp("bossa"), ["x@0 x@1.5 x@3", "r@0 x@1 x@2.5"]);
+  assert.deepStrictEqual(comp("pompe")[0], "x@0 x@1! r@1.5 x@2 x@3! r@3.5");
+  /* in a two-chord bar the strokes from beat 3 on play the second chord */
+  const { voicings, tex } = Score.build({ comp: "shell", compRhythm: "bossa", bars: bars.concat([bars[1]]) });
+  const third = parse(tex).tracks[1].staves[0].bars[2].voices[0].beats.map(b => b.notes.map(n => n.realValue).sort().join());
+  const v = (k) => voicings[k].frets.map((f, s) => f < 0 ? null : [40, 45, 50, 55, 59, 64][s] + f).filter(x => x != null).sort().join();
+  assert.deepStrictEqual(third, [v(3), v(3), v(4)]);
+  assert.throws(() => Score.build({ compRhythm: "samba", bars }), /unknown comp rhythm/);
+});

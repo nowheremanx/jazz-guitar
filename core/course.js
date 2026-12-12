@@ -100,6 +100,18 @@ var COURSE = [
       { slug: "slash-chords", en: { title: "Slash chords and polychords", blurb: "A triad over a bass note, and a triad over a whole chord." } }
     ]
   },
-  { slug: "styles", en: { title: "Styles", blurb: "Swing, bebop, bossa nova, ballads and funk on the guitar." }, lessons: [] }
+  {
+    slug: "styles", en: { title: "Styles", blurb: "Swing, bebop, bossa nova, ballads and funk on the guitar." },
+    lessons: [
+      { slug: "medium-swing", en: { title: "Medium swing", blurb: "Long-short eighths, accents on the and, and room between phrases." } },
+      { slug: "bebop-lines", en: { title: "Bebop lines", blurb: "The bebop scale, chromatic passing notes, triplets and enclosures." } },
+      { slug: "bossa-nova", en: { title: "Bossa nova", blurb: "The thumb on the bass, the fingers on the clave, and a melody over it." } },
+      { slug: "ballads", en: { title: "Ballads", blurb: "Long notes, short fills and lines in double time at a slow tempo." } },
+      { slug: "jazz-waltz", en: { title: "The jazz waltz", blurb: "Lines and comping in 3/4, with the swing kept." } },
+      { slug: "soul-jazz-funk", en: { title: "Soul jazz and funk", blurb: "A bluesy riff with double stops, and chord stabs in sixteenths." } },
+      { slug: "la-pompe", en: { title: "Gypsy jazz: la pompe", blurb: "The gypsy-jazz rhythm guitar, and minor sixth arpeggios over it." } },
+      { slug: "guitar-phrasing", en: { title: "Phrasing like a guitarist", blurb: "One riff through a blues, and a phrase in single notes, octaves and chords." } }
+    ]
+  }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = COURSE;

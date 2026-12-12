@@ -17,6 +17,7 @@ var Score = (function () {
   function beats(n) {
     var b = DUR[n.dur || 8];
     if (b == null) throw new Error("unknown duration " + n.dur);
+    if (n.trip) b = b * 2 / 3;                       /* three in the time of two */
     return n.dot ? b * 1.5 : b;
   }
 
@@ -103,13 +104,20 @@ var Score = (function () {
     return iv.indexOf(7) >= 0 ? 7 : iv.indexOf(6) >= 0 ? 6 : iv.indexOf(8) >= 0 ? 8 : 7;
   }
 
-  function chordTex(frets) {
+  function chordTex(frets, accent) {
     var parts = [];
-    for (var s = 0; s < 6; s++) if (frets[s] >= 0) parts.push(frets[s] + "." + (6 - s));
+    for (var s = 0; s < 6; s++) if (frets[s] >= 0) parts.push(frets[s] + "." + (6 - s) + (accent ? " {ac}" : ""));
     return "(" + parts.join(" ") + ")";
   }
 
-  /* Bass: root on beat 1, fifth on beat 3 (a slash chord: its bass on both), as low as fits a four-string bass (E1 = 28). */
+  /* a note's own effects in alphaTex: its accidental ("{acc #}") and an accent */
+  function noteFx(acc, accent) {
+    if (!accent) return acc;
+    return acc ? acc.replace("}", " ac}") : " {ac}";
+  }
+
+  /* Bass: root on beat 1, fifth on beat 3 (a slash chord: its bass on both), as low as fits a four-string bass (E1 = 28).
+     In 3/4 the root takes beats 1 and 2 and the fifth beat 3. */
   var BASS_OPEN = [28, 33, 38, 43];
   function bassNote(pc) {
     var m = 28 + ((pc - 4 + 12) % 12);           /* the lowest pitch class at or above E1 */
@@ -117,30 +125,54 @@ var Score = (function () {
     return (m - 28) + ".4";
   }
 
-  /* The comping guitar's rhythm in one bar: "two" (the default) strikes each chord on beats 1 and 3; "four" strikes
-     it on every beat, the rhythm guitarist's four to the bar. A two-chord bar splits the strokes between its chords. */
-  var STROKES = { two: 2, four: 4 };   /* strokes per bar */
-  function compBar(cs, rhythm) {
-    var n = STROKES[rhythm || "two"], out = [];
-    if (!n) throw new Error("unknown comp rhythm " + rhythm);
-    for (var k = 0; k < n; k++) out.push(cs[Math.floor(k * cs.length / n)] + "." + n);
-    return out.join(" ");
+  /* The comping guitar's rhythm in one bar, as strokes [beat it starts on (0 = beat 1), length in beats, accent?]
+     and rests [beat, length, "r"]. In a two-chord bar a stroke before beat 3 plays the first chord, the rest the second.
+     "two" (the default in 4/4): beats 1 and 3.
+     "four": every beat, the rhythm guitarist's four to the bar.
+     "charleston": beat 1 and the and of 2, then quiet; a two-chord bar plays it twice, on 1, 2&, 3 and 4&.
+     "bossa": a two-bar pattern, 1, 2& and 4 in the first bar and 2 and 3& in the second (the bossa nova clave).
+     "pompe": la pompe of gypsy jazz, a stroke on every beat, 2 and 4 short and accented.
+     "waltz" (the default in 3/4): beat 1 and the and of 2. */
+  var RHYTHMS = {
+    two: { time: 4, one: [[0, 2], [2, 2]] },
+    four: { time: 4, one: [[0, 1], [1, 1], [2, 1], [3, 1]] },
+    charleston: { time: 4, one: [[0, 1.5], [1.5, 0.5], [2, 2, "r"]], two: [[0, 1.5], [1.5, 0.5], [2, 1.5], [3.5, 0.5]] },
+    bossa: { time: 4, bars: [[[0, 1.5], [1.5, 1.5], [3, 1]], [[0, 1, "r"], [1, 1.5], [2.5, 1.5]]] },
+    pompe: { time: 4, one: [[0, 1], [1, 0.5, true], [1.5, 0.5, "r"], [2, 1], [3, 0.5, true], [3.5, 0.5, "r"]] },
+    waltz: { time: 3, one: [[0, 1.5], [1.5, 1.5]] }
+  };
+  var LEN = { 4: "1", 3: "2.d", 2: "2", 1.5: "4.d", 1: "4", 0.5: "8" };   /* beats -> alphaTex duration (and dot) */
+  function compBar(frs, rhythm, b) {
+    var R = RHYTHMS[rhythm];
+    var pat = R.bars ? R.bars[b % R.bars.length] : frs.length === 2 && R.two ? R.two : R.one;
+    return pat.map(function (p) {
+      var d = LEN[p[1]].split(".");
+      var head = p[2] === "r" ? "r" : chordTex(frs[p[0] < 2 || frs.length === 1 ? 0 : 1], p[2] === true);
+      return head + "." + d[0] + (d[1] ? " {d}" : "");
+    }).join(" ");
   }
 
-  /* ex: {title, tempo, comp: family or [families] or "none", compRhythm?: "two" | "four", bass?: "none" | "pedal", swing?: true,
+  /* ex: {title, tempo, time?: 4 | 3, comp: family or [families] or "none", compRhythm?: a name in RHYTHMS,
+          bass?: "none" | "pedal", swing?: true,
           line?: solver options,
           bars: [{chord, solo: [{note, dur, dot?}, ...], swing?: true | false}]}
      swing plays the eighths long-short (alphaTab's triplet feel); a bar's own swing overrides the exercise's.
      comp "none" leaves the comping guitar silent (the solo is the comping), bass "none" the bass (the solo walks),
      bass "pedal" has it repeat each bar's bass note on beat 3 instead of moving to the fifth.
-     A bar's chord is one name, or two separated by a space for two beats each ("Em7 A7"). Every bar must hold
-     exactly four beats of solo, and a two-chord bar must have a note or rest starting on beat 3.
+     time is the beats in a bar, 4 (the default) or 3 for 3/4. A bar's chord is one name, or in 4/4 two separated by a
+     space for two beats each ("Em7 A7"). Every bar must hold exactly that many beats of solo, and a two-chord bar must
+     have a note or rest starting on beat 3.
      Returns {tex, line, voicings}. */
   function build(ex, L, C) {
-    var lib = libs(L, C), notes = [], slots = [];
+    var lib = libs(L, C), notes = [], slots = [], time = ex.time || 4;
+    if (time !== 4 && time !== 3) throw new Error("time is 4 or 3, not " + time);
+    var rhythm = ex.compRhythm || (time === 3 ? "waltz" : "two");
+    if (!RHYTHMS[rhythm]) throw new Error("unknown comp rhythm " + rhythm);
+    if (RHYTHMS[rhythm].time !== time) throw new Error("comp rhythm " + rhythm + " is for " + RHYTHMS[rhythm].time + " beats in a bar");
     ex.bars.forEach(function (bar, b) {
       var names = String(bar.chord).trim().split(/\s+/);
       if (names.length > 2) throw new Error("bar " + (b + 1) + ": at most two chords");
+      if (names.length > 1 && time === 3) throw new Error("bar " + (b + 1) + ": one chord a bar in 3/4");
       var total = 0, labelled = 1;
       bar.solo.forEach(function (n, i) {
         var copy = {}, key;
@@ -152,7 +184,7 @@ var Score = (function () {
         total += beats(n);
         notes.push(copy);
       });
-      if (Math.abs(total - 4) > 1e-9) throw new Error("bar " + (b + 1) + " has " + total + " beats, not 4");
+      if (Math.abs(total - time) > 1e-9) throw new Error("bar " + (b + 1) + " has " + +total.toFixed(3) + " beats, not " + time);
       if (labelled !== names.length) throw new Error("bar " + (b + 1) + ": nothing starts on beat 3 for " + names[1]);
       slots.push(names);
     });
@@ -194,34 +226,39 @@ var Score = (function () {
 
     /* swing is a property of the bar for every track (alphaTab's master bar): written once, where it changes */
     var feel = ex.bars.map(function (bar) { return (bar.swing != null ? bar.swing : ex.swing) ? "triplet-8th" : "none"; });
-    function feelTex(b) { return (b === 0 ? feel[0] !== "none" : feel[b] !== feel[b - 1]) ? "\\tf " + feel[b] + " " : ""; }
+    function feelTex(b) {
+      return (b === 0 && time !== 4 ? "\\ts (" + time + " 4) " : "") +
+        ((b === 0 ? feel[0] !== "none" : feel[b] !== feel[b - 1]) ? "\\tf " + feel[b] + " " : "");
+    }
 
     var solo = [], beatsOut = [], barNo = 0;
     line.notes.forEach(function (n, i) {
       if (n.bar) { solo.push(beatsOut.join(" ")); beatsOut = []; barNo++; }
       var fx = [];
       if (n.dot) fx.push("d");
+      if (n.trip) fx.push("tu 3");
       if (n.chord) fx.push("ch \"" + n.chord + "\"");
       var acc = n.rest ? "" : spell(n.note, n.midi, n.over, lib.Chords);
-      var cell = n.rest ? "r" : n.f + "." + n.string + acc;
-      if (n.added) cell = "(" + [cell].concat(n.added.map(function (a) { return a.f + "." + a.string + spell(a.note, a.midi, n.over, lib.Chords); })).join(" ") + ")";
+      var cell = n.rest ? "r" : n.f + "." + n.string + noteFx(acc, n.accent);
+      if (n.added) cell = "(" + [cell].concat(n.added.map(function (a) { return a.f + "." + a.string + noteFx(spell(a.note, a.midi, n.over, lib.Chords), n.accent); })).join(" ") + ")";
       var b = cell + "." + (n.dur || 8) + (fx.length ? " {" + fx.join(" ") + "}" : "");
       beatsOut.push((beatsOut.length ? "" : feelTex(barNo)) + b);
     });
     solo.push(beatsOut.join(" "));
 
     var compBars = [], bassBars = [], at = 0;
-    slots.forEach(function (names) {
-      var cs = ex.comp === "none" ? [] : names.map(function (n) { return chordTex(voicings[at++].frets); });
+    slots.forEach(function (names, b) {
+      var frs = ex.comp === "none" ? [] : names.map(function () { return voicings[at++].frets; });
       /* a slash chord's bass is its written bass note, and it stays there for the bar: a pedal (D/C plays C, C) */
       var parsed = names.map(function (n) { return lib.Chords.parse(n); });
       var roots = parsed.map(function (c) { return c.bass != null ? c.bass : c.root; });
-      compBars.push(ex.comp === "none" ? "r.1" : compBar(cs, ex.compRhythm));
+      var whole = time === 3 ? "r.2 {d}" : "r.1";
+      compBars.push(ex.comp === "none" ? whole : compBar(frs, rhythm, b));
       if (ex.bass === "none") {
-        bassBars.push("r.1");
+        bassBars.push(whole);
       } else if (names.length === 1) {
         var second = parsed[0].bass != null || ex.bass === "pedal" ? roots[0] : (roots[0] + fifth(lib.Chords, names[0])) % 12;
-        bassBars.push(bassNote(roots[0]) + ".2 " + bassNote(second) + ".2");
+        bassBars.push(bassNote(roots[0]) + ".2 " + bassNote(second) + (time === 3 ? ".4" : ".2"));
       } else {
         bassBars.push(bassNote(roots[0]) + ".2 " + bassNote(roots[1]) + ".2");
       }
