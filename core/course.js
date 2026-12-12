@@ -51,7 +51,19 @@ var COURSE = [
       { slug: "octaves", en: { title: "Octaves and double stops", blurb: "Melodies in octaves, and lines in thirds and sixths." } }
     ]
   },
-  { slug: "comping", en: { title: "Voicings and Comping", blurb: "Rhythm guitar, quartal voicings, chord melody and walking bass lines." }, lessons: [] },
+  {
+    slug: "comping",
+    en: { title: "Voicings and Comping", blurb: "Rhythm guitar, quartal voicings, chord melody and walking bass lines." },
+    lessons: [
+      { slug: "rhythms", en: { title: "Comping rhythms", blurb: "The Charleston, four to the bar, and chords that arrive early." } },
+      { slug: "drop-3", en: { title: "Drop 3 and drop 2 and 4", blurb: "Wider four-note chords with a string skipped, and how they move." } },
+      { slug: "quartal", en: { title: "Quartal voicings", blurb: "Chords stacked in fourths: open, modern and easy to move." } },
+      { slug: "upper-structures", en: { title: "Triads over a bass", blurb: "Three-note triads on the top strings that sound like richer chords." } },
+      { slug: "walking-bass", en: { title: "Walking bass lines", blurb: "A note on every beat: roots, chord tones and approach notes." } },
+      { slug: "bass-and-chords", en: { title: "Bass and chords together", blurb: "Play the bass line and the comping at once, as a duo guitarist does." } },
+      { slug: "chord-melody", en: { title: "Chord melody basics", blurb: "A melody on top, a chord under its main notes." } }
+    ]
+  },
   {
     slug: "progressions",
     en: { title: "Chord Progressions", blurb: "The progressions that jazz standards are built from, each with a band to solo over." },

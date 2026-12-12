@@ -1,0 +1,69 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: comping
+lesson: quartal
+---
+import Exercise from "../../../components/Exercise.astro";
+import ChordBox from "../../../components/ChordBox.astro";
+import ChordRow from "../../../components/ChordRow.astro";
+
+Most chords are stacked in thirds: root, third, fifth, seventh. Stack them in **fourths** instead and you get a sound
+that is open and a little ambiguous, the sound of modal jazz from the late 1950s on. Quartal chords suit the guitar
+especially well, because four of its strings are tuned in fourths: one finger across one fret already plays a stack.
+
+## Stacking fourths
+
+From D, a fourth up is G, and a fourth above that is C: D G C. Over a D bass that is the root, the 11 and the b7 of
+Dm7, with no third at all. Take the notes of one scale and stack two fourths from each of them, and every stack still
+belongs to the scale. In D dorian, which has the notes of C major, all the fourths are perfect except one: F to B, three
+whole steps, the augmented fourth. Because a stack of fourths does not spell out a root, a third and a fifth, you can
+move one up and down the scale over a single chord and every stack still sounds like that chord.
+
+## Four notes and the B string
+
+Add a third fourth on top and the stack reaches the second string. The B string is tuned a major third above the G
+string, not a fourth, so the top note sits one fret higher than the others. D G C F, the root, 11, b7 and b3, is
+a full Dm11 sound:
+
+<ChordRow>
+  <ChordBox name="Dm11" frets="x 5 5 5 6 x" caption="R 11 b7 b3" />
+  <ChordBox name="G13" frets="x 8 9 9 10 x" caption="b7 3 13 9" />
+  <ChordBox name="C6/9" frets="x 7 7 7 8 x" caption="3 6 9 5" />
+</ChordRow>
+
+## On the guitar
+
+On strings 5, 4 and 3 a stack of perfect fourths is one fret, played with a single finger flattened across it or
+with three fingertips. Where the stack holds F and B, the note a fourth above F sits one fret higher. Let the stacks
+ring short and keep the rhythm sparse: quartal chords sound best with space around them.
+
+## Exercise 1: fourths on a dorian vamp
+
+Four bars of Dm7, three-note stacks on strings 5, 4 and 3, every note from D dorian. The top notes make a small tune:
+C and D in bar 1, E and D in bar 2, F and E in bar 3, C and B in bar 4, and back to C. Two shapes break the one-fret
+pattern because they hold F and B: F B E at frets 8, 9 and 9, and C F B at frets 3, 3 and 4. That second shape, with
+B, the sixth, on top, is the most dorian sound of the four bars.
+
+<ChordRow>
+  <ChordBox name="Dm7" frets="x 5 5 5 x x" caption="R 11 b7" />
+  <ChordBox name="Dm7" frets="x 7 7 7 x x" caption="9 5 R" />
+  <ChordBox name="Dm7" frets="x 8 9 9 x x" caption="b3 13 9" />
+  <ChordBox name="Dm7" frets="x 10 10 10 x x" caption="11 b7 b3" />
+</ChordRow>
+
+<Exercise lesson="quartal" id="dorian-fourths" />
+
+## Exercise 2: four-note fourths through a ii-V-I
+
+Dm11, G13 and C6/9 in C, the three shapes shown above, with the Charleston rhythm in the first two bars. G13 is a stack
+of fourths too, F B E A, the b7, 3, 13 and 9 of G7; its first fourth, F to B, is the augmented one. From G13 to C6/9
+all four voices step down together, F to E, B to A, E to D and A to G. C6/9 is held for bar 3 and struck again on
+beat 3 of bar 4.
+
+<Exercise lesson="quartal" id="quartal-ii-v-i" />
+
+## Practice ideas
+
+- With **Backing only** on Exercise 1, move a single stack up and down the D dorian scale on strings 5, 4 and 3.
+- Play the shapes of Exercise 1 on strings 4, 3 and 2, and find where the B string moves the top note.
+- Play Exercise 2 a whole step lower, for a ii-V-I in Bb.

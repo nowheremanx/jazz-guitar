@@ -1,10 +1,22 @@
-/* A short way to write a bar of solo: "C4 E4/4 r/2 F#4/4. G3@4 C4/4+C5".
+/* A short way to write a bar of solo: "C4 E4/4 r/2 F#4/4. G3@4 C4/4+C5 x-3-2-4-3-x/4".
    note[/duration][.][@string]: duration 1 2 4 8 16 (default 8, an eighth), a dot after it for a dotted note,
    @n pins the note to string n (1 = high E). "r" is a rest. "+note[@string]" adds a higher note sounding with it, for
    a double stop or an octave: the first note is the one the fingering follows, the added note goes on a higher string
-   near it (or on the string given). MIT License. */
+   near it (or on the string given). A chord shape, six frets low E first joined by "-" with x for a string not played,
+   strikes those strings together; it takes a duration and a dot like a note. MIT License. */
 function seq(text) {
+  var OPEN = [40, 45, 50, 55, 59, 64];
   return String(text).trim().split(/\s+/).map(function (tok) {
+    var c = /^((?:x|\d{1,2})(?:-(?:x|\d{1,2})){5})(?:\/(\d+))?(\.)?$/.exec(tok);
+    if (c) {
+      var played = [];
+      c[1].split("-").forEach(function (f, s) { if (f !== "x") played.push({ note: OPEN[s] + parseInt(f, 10), str: 6 - s }); });
+      if (played.length < 2) throw new Error("a chord shape wants two strings or more: " + tok);
+      var ch = { note: played[0].note, str: played[0].str, with: played.slice(1), shape: true };
+      ch.dur = c[2] ? parseInt(c[2], 10) : 8;
+      if (c[3]) ch.dot = true;
+      return ch;
+    }
     var parts = tok.split("+");
     var m = /^([A-Ga-g](?:#|b)?-?\d|r)(?:\/(\d+))?(\.)?(?:@(\d))?$/.exec(parts[0]);
     if (!m) throw new Error("bad token: " + tok);

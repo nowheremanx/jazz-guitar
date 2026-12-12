@@ -78,9 +78,23 @@ var Score = (function () {
     }
     return { note: w.note, midi: m, s: s, f: f, string: 6 - s };
   }
-  function accOf(a) {
-    if ([1, 3, 6, 8, 10].indexOf(a.midi % 12) < 0) return "";
-    return String(a.note).indexOf("#") > 0 ? "{acc #}" : "{acc b}";
+  /* A black key's accidental. A note written as a name keeps its own (F#4, Bb3); a note given as a number (a chord shape,
+     arp()) is spelled from the chord it sounds over: its degree picks the letter, so F# in D7 and Bb in C7 come out
+     right. A degree the chord does not hold is read as the usual tension (b9, #9 over a major third, #11 beside a
+     perfect fifth, b13). */
+  var LETTERS = "CDEFGAB", NATURAL = [0, 2, 4, 5, 7, 9, 11];
+  function spell(note, midi, chord, C) {
+    var pc = midi % 12;
+    if ([1, 3, 6, 8, 10].indexOf(pc) < 0) return "";
+    if (typeof note === "string") return note.indexOf("#") > 0 ? "{acc #}" : "{acc b}";
+    var c = chord && C.parse(chord), m = chord && /^([A-G])/.exec(chord);
+    if (!c || !m) return "{acc b}";
+    var Q = C.qual(c.q), i = (pc - c.root + 12) % 12, k = Q.iv.indexOf(i), deg;
+    if (k >= 0) deg = Q.lab[k] === "R" ? 1 : parseInt(Q.lab[k].replace(/[#b]/g, ""), 10);
+    else deg = { 0: 1, 1: 9, 2: 9, 3: Q.iv.indexOf(4) >= 0 ? 9 : 3, 4: 3, 5: 11, 6: Q.iv.indexOf(7) >= 0 ? 11 : 5,
+                 7: 5, 8: Q.iv.indexOf(7) >= 0 ? 13 : 5, 9: 13, 10: 7, 11: 7 }[i];
+    var letter = (LETTERS.indexOf(m[1]) + (deg - 1)) % 7, diff = (pc - NATURAL[letter] + 12) % 12;
+    return diff === 1 ? "{acc #}" : "{acc b}";
   }
 
   /* the bass's second note: the chord's own fifth (a b5 on a half-diminished or diminished chord) */
@@ -113,9 +127,11 @@ var Score = (function () {
     return out.join(" ");
   }
 
-  /* ex: {title, tempo, comp: family or [families], compRhythm?: "two" | "four", swing?: true, line?: solver options,
+  /* ex: {title, tempo, comp: family or [families] or "none", compRhythm?: "two" | "four", bass?: "none", swing?: true,
+          line?: solver options,
           bars: [{chord, solo: [{note, dur, dot?}, ...], swing?: true | false}]}
      swing plays the eighths long-short (alphaTab's triplet feel); a bar's own swing overrides the exercise's.
+     comp "none" leaves the comping guitar silent (the solo is the comping), bass "none" the bass (the solo walks).
      A bar's chord is one name, or two separated by a space for two beats each ("Em7 A7"). Every bar must hold
      exactly four beats of solo, and a two-chord bar must have a note or rest starting on beat 3.
      Returns {tex, line, voicings}. */
@@ -131,6 +147,7 @@ var Score = (function () {
         copy.bar = i === 0 && b > 0;
         if (i === 0) copy.chord = names[0];
         if (names.length === 2 && Math.abs(total - 2) < 1e-9) { copy.chord = names[1]; labelled = 2; }
+        copy.over = names[total < 2 - 1e-9 ? 0 : names.length - 1];
         total += beats(n);
         notes.push(copy);
       });
@@ -168,7 +185,7 @@ var Score = (function () {
     });
     var line = lib.Line.solve(notes, lineOpts);
     line.notes.forEach(function (n, i) { if (n.with) n.added = n.with.map(function (w) { return added(n, w, lib.Line, i); }); });
-    var voicings = comp(flat, ex.comp || "shell", lib.Chords, fixed);
+    var voicings = ex.comp === "none" ? [] : comp(flat, ex.comp || "shell", lib.Chords, fixed);
 
     var head = [];
     if (ex.title) head.push("\\title \"" + String(ex.title).replace(/"/g, "'") + "\"");
@@ -184,12 +201,9 @@ var Score = (function () {
       var fx = [];
       if (n.dot) fx.push("d");
       if (n.chord) fx.push("ch \"" + n.chord + "\"");
-      /* a black key is spelled as written in the exercise (F#4, Bb3); a bare number defaults to a flat */
-      var acc = "";
-      if (!n.rest && [1, 3, 6, 8, 10].indexOf(n.midi % 12) >= 0)
-        acc = typeof n.note === "string" && n.note.indexOf("#") > 0 ? "{acc #}" : "{acc b}";
+      var acc = n.rest ? "" : spell(n.note, n.midi, n.over, lib.Chords);
       var cell = n.rest ? "r" : n.f + "." + n.string + acc;
-      if (n.added) cell = "(" + [cell].concat(n.added.map(function (a) { return a.f + "." + a.string + accOf(a); })).join(" ") + ")";
+      if (n.added) cell = "(" + [cell].concat(n.added.map(function (a) { return a.f + "." + a.string + spell(a.note, a.midi, n.over, lib.Chords); })).join(" ") + ")";
       var b = cell + "." + (n.dur || 8) + (fx.length ? " {" + fx.join(" ") + "}" : "");
       beatsOut.push((beatsOut.length ? "" : feelTex(barNo)) + b);
     });
@@ -197,10 +211,12 @@ var Score = (function () {
 
     var compBars = [], bassBars = [], at = 0;
     slots.forEach(function (names) {
-      var cs = names.map(function (n) { return chordTex(voicings[at++].frets); });
+      var cs = ex.comp === "none" ? [] : names.map(function (n) { return chordTex(voicings[at++].frets); });
       var roots = names.map(function (n) { return lib.Chords.parse(n).root; });
-      compBars.push(compBar(cs, ex.compRhythm));
-      if (names.length === 1) {
+      compBars.push(ex.comp === "none" ? "r.1" : compBar(cs, ex.compRhythm));
+      if (ex.bass === "none") {
+        bassBars.push("r.1");
+      } else if (names.length === 1) {
         bassBars.push(bassNote(roots[0]) + ".2 " + bassNote((roots[0] + fifth(lib.Chords, names[0])) % 12) + ".2");
       } else {
         bassBars.push(bassNote(roots[0]) + ".2 " + bassNote(roots[1]) + ".2");

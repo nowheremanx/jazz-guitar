@@ -31,11 +31,13 @@ Every push to `main` runs the tests, builds and deploys to GitHub Pages (`.githu
 - `chords.js`: chords and jazz voicings, copied from Lo-PDA's chord book.
 - `score.js`: an exercise (chords + solo line) to alphaTex: solo, comping with smooth voice leading, bass.
 - `course.js`: the course outline.
-- `exercises/`: the exercises by section (`basics.js`, `chords.js`, `scales.js`, `improvisation.js`, `progressions.js`), written with `seq.js`'s short form:
+- `exercises/`: the exercises by section (`basics.js`, `chords.js`, `scales.js`, `improvisation.js`, `comping.js`, `progressions.js`), written with `seq.js`'s short form:
   `"C4 E4/4 r/2 F#4/4. G3@4 C3/4+C4"` (duration after `/`, default an eighth; a dot; `@n` pins the note to string n;
-  `+note` adds a higher note on a higher string for a double stop or an octave).
+  `+note` adds a higher note on a higher string for a double stop or an octave; `x-3-2-4-3-x/4` strikes a chord shape,
+  low E first). A note given as a number or a chord shape is spelled from its chord (F# in D7, Bb in C7).
   A bar may hold two chords (`"Dm7 G7"`, two beats each) and may fix the comping voicing (`voicing: "x 5 7 5 6 x"`).
   `swing: true` swings the eighths (per exercise or per bar) and `compRhythm: "four"` comps on every beat.
+  `comp: "none"` silences the band's comping guitar when the solo line is the comping, and `bass: "none"` the bass.
 
 ## core/line.js
 
