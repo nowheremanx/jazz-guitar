@@ -109,7 +109,7 @@ var Score = (function () {
     return "(" + parts.join(" ") + ")";
   }
 
-  /* Bass: root on beat 1, fifth on beat 3, as low as fits a four-string bass (E1 = 28). */
+  /* Bass: root on beat 1, fifth on beat 3 (a slash chord: its bass on both), as low as fits a four-string bass (E1 = 28). */
   var BASS_OPEN = [28, 33, 38, 43];
   function bassNote(pc) {
     var m = 28 + ((pc - 4 + 12) % 12);           /* the lowest pitch class at or above E1 */
@@ -127,11 +127,12 @@ var Score = (function () {
     return out.join(" ");
   }
 
-  /* ex: {title, tempo, comp: family or [families] or "none", compRhythm?: "two" | "four", bass?: "none", swing?: true,
+  /* ex: {title, tempo, comp: family or [families] or "none", compRhythm?: "two" | "four", bass?: "none" | "pedal", swing?: true,
           line?: solver options,
           bars: [{chord, solo: [{note, dur, dot?}, ...], swing?: true | false}]}
      swing plays the eighths long-short (alphaTab's triplet feel); a bar's own swing overrides the exercise's.
-     comp "none" leaves the comping guitar silent (the solo is the comping), bass "none" the bass (the solo walks).
+     comp "none" leaves the comping guitar silent (the solo is the comping), bass "none" the bass (the solo walks),
+     bass "pedal" has it repeat each bar's bass note on beat 3 instead of moving to the fifth.
      A bar's chord is one name, or two separated by a space for two beats each ("Em7 A7"). Every bar must hold
      exactly four beats of solo, and a two-chord bar must have a note or rest starting on beat 3.
      Returns {tex, line, voicings}. */
@@ -212,12 +213,15 @@ var Score = (function () {
     var compBars = [], bassBars = [], at = 0;
     slots.forEach(function (names) {
       var cs = ex.comp === "none" ? [] : names.map(function (n) { return chordTex(voicings[at++].frets); });
-      var roots = names.map(function (n) { return lib.Chords.parse(n).root; });
+      /* a slash chord's bass is its written bass note, and it stays there for the bar: a pedal (D/C plays C, C) */
+      var parsed = names.map(function (n) { return lib.Chords.parse(n); });
+      var roots = parsed.map(function (c) { return c.bass != null ? c.bass : c.root; });
       compBars.push(ex.comp === "none" ? "r.1" : compBar(cs, ex.compRhythm));
       if (ex.bass === "none") {
         bassBars.push("r.1");
       } else if (names.length === 1) {
-        bassBars.push(bassNote(roots[0]) + ".2 " + bassNote((roots[0] + fifth(lib.Chords, names[0])) % 12) + ".2");
+        var second = parsed[0].bass != null || ex.bass === "pedal" ? roots[0] : (roots[0] + fifth(lib.Chords, names[0])) % 12;
+        bassBars.push(bassNote(roots[0]) + ".2 " + bassNote(second) + ".2");
       } else {
         bassBars.push(bassNote(roots[0]) + ".2 " + bassNote(roots[1]) + ".2");
       }

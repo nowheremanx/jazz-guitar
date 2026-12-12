@@ -1,0 +1,70 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: modern
+lesson: slash-chords
+---
+import Exercise from "../../../components/Exercise.astro";
+import ChordBox from "../../../components/ChordBox.astro";
+import ChordRow from "../../../components/ChordRow.astro";
+
+A **slash chord** names a chord and then, after a slash, the bass note under it: **D/C** is a D major triad with C in
+the bass. When the bass is a note of the chord, as in C/E, it is just an inversion. The interesting case is when it
+is not. Then the triad on top and the bass together make a new sound, and a simple three-note shape gives you a
+complex chord. Modern jazz writing uses these **hybrid chords** a lot, because they are clear and open.
+
+## What the triad becomes
+
+Name each note of the triad against the bass, and you know the chord:
+
+| Slash chord | Triad notes over the bass | Sounds like |
+|---|---|---|
+| D/C | 9, #11, 13 | Cmaj7#11 without its 3 and 7: the lydian sound |
+| Bb/C | b7, 9, 11 | C9sus4 |
+| F/G | b7, 9, 11 | G9sus4, as in the [sus chords](../sus-chords/) lesson |
+| G/F | 9, #11, 13 | F lydian, like D/C |
+
+So two patterns cover most of it: a major triad a whole step **above** the bass is lydian, and a major triad a whole
+step **below** the bass is 9sus4.
+
+## Polychords
+
+A **polychord** goes one step further: a triad over a whole chord, written as a fraction with a horizontal line,
+such as Eb over C7. C7 is C, E and Bb; the Eb triad is Eb, G and Bb. Together they make C7 with a #9 (Eb) and a 5
+(G): a **C7#9**. In the same way D over C7 adds the 9, #11 and 13, a C13#11.
+
+A guitar has six strings and four fingers, so a polychord is usually played with a note or two left out or shared.
+The C7#9 shape below holds both chords: C, E and Bb at the bottom, Eb and G on top, with the Bb shared.
+
+## On the guitar
+
+The diagrams mark each note's degree in the triad on top, and the slash bass with its letter.
+
+<ChordRow>
+  <ChordBox name="D/C" frets="x 3 x 2 3 2" caption="C lydian" />
+  <ChordBox name="Bb/C" frets="x 3 x 3 3 1" caption="C9sus4" />
+  <ChordBox name="C7#9" frets="x 3 2 3 4 3" caption="Eb over C7" />
+</ChordRow>
+
+## Exercise 1: two triads over C
+
+The bass plays C in every bar. Over it the chords alternate Cmaj7 and D/C, then two bars of Bb/C, then D/C and
+Cmaj7. The line plays the triad on top: D, F# and A over D/C, Bb, D and F over Bb/C. Listen to the two colours, the
+bright lydian F# and the floating sus sound, over the same bass. Bar 6 ends on a long C, the bass note itself, and
+bar 7 brings back D/C.
+
+<Exercise lesson="slash-chords" id="triads-over-c" />
+
+## Exercise 2: slash chords and a polychord in two keys
+
+Two ii-V-I phrases with hybrid chords. In C: Dm7, then F/G as the V, Cmaj7, and D/C to colour the tonic. In F: Gm7,
+then C7#9, the Eb-over-C7 polychord, as the V, Fmaj7, and G/F to colour the tonic. Over C7#9 the line plays the
+Eb triad, G, Bb, Eb, Bb, G, then drops to E, the 3 of C7, which rises a half step to F at the start of bar 7. Over
+G/F it plays the G triad, D, B, G, B, D: the 13, #11 and 9 of F.
+
+<Exercise lesson="slash-chords" id="hybrids" />
+
+## Practice ideas
+
+- Play a D triad over each bass note from C up to A, and name what each slash chord becomes.
+- Play Exercise 1 with **Backing only** and comp the triads yourself on the top three strings, over the bass's C.
+- Replace the V in a ii-V-I you know with a 9sus4 slash chord: the IV triad over the V's root, F/G in C.

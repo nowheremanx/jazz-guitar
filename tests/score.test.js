@@ -162,3 +162,17 @@ test("comp none and bass none leave those tracks resting", () => {
   }
   assert.deepStrictEqual(Score.build(ex).voicings, []);
 });
+
+test("a slash chord's bass plays its written bass note on beats 1 and 3", () => {
+  const ex = { bars: [{ chord: "D/C", voicing: "x 3 x 2 3 2", solo: seq("D4/1") }, { chord: "G7", solo: seq("B3/1") }] };
+  const score = parse(Score.build(ex).tex);
+  const bass = score.tracks[2].staves[0].bars.map(bar => bar.voices[0].beats.map(b => b.notes[0].realValue % 12));
+  assert.deepStrictEqual(bass, [[0, 0], [7, 2]]);
+});
+
+test("bass pedal repeats each bar's bass note instead of moving to the fifth", () => {
+  const ex = { bass: "pedal", bars: [{ chord: "Cmaj7", solo: seq("E4/1") }, { chord: "Dm7/C", solo: seq("F4/1") }] };
+  const score = parse(Score.build(ex).tex);
+  const bass = score.tracks[2].staves[0].bars.map(bar => bar.voices[0].beats.map(b => b.notes[0].realValue % 12));
+  assert.deepStrictEqual(bass, [[0, 0], [0, 0]]);
+});

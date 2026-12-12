@@ -1,0 +1,61 @@
+---
+layout: ../../../layouts/Lesson.astro
+section: modern
+lesson: sus-chords
+---
+import Exercise from "../../../components/Exercise.astro";
+import ChordBox from "../../../components/ChordBox.astro";
+import ChordRow from "../../../components/ChordRow.astro";
+
+A **sus chord** ("suspended") has a 4 in place of its 3. **G7sus4** is G, C, D and F: R, 4, 5, b7. Without the 3 the
+chord is neither major nor minor, and without the tritone between the 3 and the b7 it has no strong pull. It
+floats. Jazz uses it in two ways: as a dominant that resolves a moment late, and, in modern jazz, as a sound of its own
+that never resolves at all.
+
+## Sus, then the dominant
+
+The older use is a delay. G7sus4 comes first, and its 4, C, falls a half step to the 3, B, making G7, which then goes
+to C as usual. The ear hears the C as a note that has been held over and has to come down.
+
+## The 9sus4 chord
+
+Add the 9 and you get **G9sus4**: G, A, C, D, F. Look at the top four of those notes, F, A, C and D: they make a
+**Dm7** chord with G under it, or an F triad with G under it. That is why G9sus4 is also written **Dm7/G** or **F/G**,
+and why a ii-V can be squeezed into one chord: the ii on top, the V in the bass.
+
+A useful trick follows. The major pentatonic scale a whole step below the root holds all the notes of the 9sus4 and
+none of its missing 3: over G9sus4, F major pentatonic gives F, G, A, C and D, the b7, R, 9, 4 and 5.
+
+## On the guitar
+
+From G7sus4 to G7 only one finger moves: the C on the third string comes down a fret to B. The 9sus4 shape on the
+top four strings has F, A, C and G:
+
+<ChordRow>
+  <ChordBox name="G7sus4" frets="3 x 3 5 3 x" caption="sus" />
+  <ChordBox name="G7" frets="3 x 3 4 3 x" caption="resolved" />
+  <ChordBox name="G9sus4" frets="x x 3 2 1 3" caption="b7 9 4 R" />
+</ChordRow>
+
+## Exercise 1: from sus4 to the dominant
+
+Two ii-V-Is in C, each with a sus chord before the dominant. In bar 2 the line holds C, the 4, over G7sus4 for two
+beats and falls to B, the 3, when the chord becomes G7. In the second half, bar 6 is G9sus4 for the whole bar and the
+line plays only its 9, 4, 5 and b7; the B arrives in bar 7, over G7.
+
+<Exercise lesson="sus-chords" id="sus-to-dominant" />
+
+## Exercise 2: sus chords that do not resolve
+
+Four 9sus4 chords, two bars each: G, then Bb a minor third up, then Ab a whole step down, then back to G. None of
+them resolves; each is a colour. The line uses the pentatonic trick all the way through: F major pentatonic over
+G9sus4, Ab major pentatonic over Bb9sus4, and Gb major pentatonic over Ab9sus4. It never plays a 3, so nothing
+pulls the chords anywhere.
+
+<Exercise lesson="sus-chords" id="floating" />
+
+## Practice ideas
+
+- Play G7sus4 to G7 and back slowly, and sing the C and the B on top.
+- Improvise over Exercise 2 with only the pentatonic scale a whole step below each chord's root.
+- Find a ii-V in a tune you know and play the ii over the V's bass note for the whole bar, as a 9sus4.

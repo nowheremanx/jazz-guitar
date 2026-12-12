@@ -89,7 +89,17 @@ var COURSE = [
       { slug: "step-by-step", en: { title: "Reharmonizing a melody", blurb: "One short tune, three sets of chords, the melody unchanged." } }
     ]
   },
-  { slug: "modern", en: { title: "Modern Jazz", blurb: "Modal jazz, pedal points and playing outside." }, lessons: [] },
+  {
+    slug: "modern", en: { title: "Modern Jazz", blurb: "Modal jazz, pedal points and playing outside." },
+    lessons: [
+      { slug: "dorian-vamp", en: { title: "Modal playing on a dorian vamp", blurb: "One minor chord for many bars, and the dorian mode as the whole palette." } },
+      { slug: "pedal-points", en: { title: "Pedal points", blurb: "One bass note held while the chords above it change." } },
+      { slug: "sus-chords", en: { title: "Sus chords", blurb: "The 4 in place of the 3: a dominant that resolves later, or never." } },
+      { slug: "quartal-lines", en: { title: "Quartal lines", blurb: "Lines built from fourths instead of thirds." } },
+      { slug: "outside", en: { title: "Playing outside and coming back", blurb: "Leave the key on purpose, then land on a chord tone." } },
+      { slug: "slash-chords", en: { title: "Slash chords and polychords", blurb: "A triad over a bass note, and a triad over a whole chord." } }
+    ]
+  },
   { slug: "styles", en: { title: "Styles", blurb: "Swing, bebop, bossa nova, ballads and funk on the guitar." }, lessons: [] }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = COURSE;
