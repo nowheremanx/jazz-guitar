@@ -88,8 +88,10 @@ var COURSE = [
       { slug: "rhythm-changes", en: { title: "Rhythm changes", blurb: "A fast I-VI-ii-V in Bb, and a bridge of dominants a fourth apart." } },
       { slug: "minor-blues", en: { title: "The minor blues", blurb: "Twelve bars in C minor, with a flat-six dominant before the turnaround." } },
       { slug: "bebop-blues", en: { title: "The bebop blues", blurb: "The jazz blues with a ii-V in every bar, falling a step at a time." } },
-      { slug: "coltrane-cycles", en: { title: "Major-third cycles", blurb: "Three keys a major third apart, and how they stand in for a ii-V-I." } }
-    ]
+      { slug: "coltrane-cycles", en: { title: "Major-third cycles", blurb: "Three keys a major third apart, and how they stand in for a ii-V-I." } },
+      { slug: "long-way-home", en: { title: "Section tune: Long Way Home", blurb: "A sixteen-bar tune that puts the section together: a ii-V-I and a turnaround, a minor ii-V, the backdoor, and a major-third cycle." } }
+    ],
+    capstone: { lesson: "long-way-home", id: "tune", en: { title: "Long Way Home", blurb: "An original sixteen-bar tune in C that comes home to C four times, by a different road each time: a ii-V-I, the backdoor ii-V, a major-third cycle and a turnaround, with a minor ii-V on the way. The melody follows the guide tones." } }
   },
   {
     slug: "reharmonization", en: { title: "Reharmonization", blurb: "Tritone substitution, passing chords and other ways to recolour a tune." },

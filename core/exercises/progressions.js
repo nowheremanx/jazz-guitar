@@ -354,5 +354,28 @@ module.exports = {
         { chord: "Cmaj7",      solo: seq("C5/1") }
       ]
     }
+  },
+  "long-way-home": {
+    "tune": {
+      title: "Long Way Home", tempo: 108, comp: "drop2", swing: true, line: { open: 20 },
+      bars: [
+        { chord: "Cmaj7",       solo: seq("G4/4 A4/4 B4/2") },
+        { chord: "Cmaj7 Am7",   solo: seq("E5/2 C5/2") },
+        { chord: "Dm7 G7",      solo: seq("A4/4 C5/4 B4/2") },
+        { chord: "Cmaj7",       solo: seq("B4/2. r/4") },
+        { chord: "Em7b5 A7b9",  solo: seq("D5/4 Bb4/4 C#5/4 Bb4/4") },
+        { chord: "Dm7",         solo: seq("A4/2. r/4") },
+        { chord: "Fm7 Bb7",     solo: seq("Ab4/4 C5/4 D5/4 Ab4/4") },
+        { chord: "Cmaj7",       solo: seq("G4/2. r/4") },
+        { chord: "Cmaj7 Eb7",   solo: seq("B4/4.@2 D5 Db5/2") },
+        { chord: "Abmaj7 B7",   solo: seq("G4/4.@3 Bb4 A4/2") },
+        { chord: "Emaj7 G7",    solo: seq("D#4/4. F#4 F4/2") },
+        { chord: "Cmaj7",       solo: seq("E4/2. r/4") },
+        { chord: "Cmaj7 A7b9",  solo: seq("E4/4 G4/4 C#5/4 Bb4/4@2") },
+        { chord: "Dm7 G7b9",    solo: seq("A4/4 C5/4 B4/4 Ab4/4") },
+        { chord: "Cmaj7",       solo: seq("G4/4 E4/4 A4/4 B4/4") },
+        { chord: "Cmaj7",       solo: seq("C5/1") }
+      ]
+    }
   }
 };
