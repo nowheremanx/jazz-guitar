@@ -24,8 +24,8 @@ const first = s.lessons[0];
       <p class="lead">{s[lang].blurb}</p>
       <ol class="lessonlist">
         {s.lessons.map(l => {
-          const k = Object.keys(EXERCISES[l.slug] || {}).length;
-          return <li><a href={lessonUrl(base, lang, s.slug, l.slug)}>{l[lang].title}</a><p>{l[lang].blurb}</p><small>{k} exercise{k === 1 ? "" : "s"} with a looping band</small></li>;
+          const ids = Object.keys(EXERCISES[l.slug] || {}), k = ids.filter((id) => id !== "bonus").length;
+          return <li><a href={lessonUrl(base, lang, s.slug, l.slug)}>{l[lang].title}</a><p>{l[lang].blurb}</p><small>{k} exercise{k === 1 ? "" : "s"}{ids.includes("bonus") && " and a bonus phrase"} with a looping band</small></li>;
         })}
       </ol>
       <nav class="pager" aria-label="Previous section and first lesson">

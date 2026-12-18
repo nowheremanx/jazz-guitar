@@ -9,13 +9,15 @@ const lang = "en";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const here = locate(fm.section, fm.lesson);
 const t = here.lesson[lang];
-const count = Object.keys(EXERCISES[fm.lesson] || {}).length;
+const ids = Object.keys(EXERCISES[fm.lesson] || {});
+const count = ids.filter((id) => id !== "bonus").length;   /* the optional bonus phrase is not one of the exercises */
+const bonus = ids.includes("bonus");
 ---
 <Base title={t.title}>
   <div class="course">
     <Toc section={fm.section} lesson={fm.lesson} />
     <article>
-      <p class="crumbs"><a href={sectionUrl(base, lang, here.section.slug)}>{here.section[lang].title}</a> · Lesson {here.n} of {here.section.lessons.length} · {count} exercise{count === 1 ? "" : "s"}</p>
+      <p class="crumbs"><a href={sectionUrl(base, lang, here.section.slug)}>{here.section[lang].title}</a> · Lesson {here.n} of {here.section.lessons.length} · {count} exercise{count === 1 ? "" : "s"}{bonus && " + bonus phrase"}</p>
       <h1>{t.title}</h1>
       <slot />
       <nav class="pager" aria-label="Previous and next lesson">
