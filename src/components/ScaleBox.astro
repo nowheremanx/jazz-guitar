@@ -42,7 +42,7 @@ const nums = [];
 for (let f = firstFret; f <= to; f++) nums.push(f);
 ---
 <figure class="scalebox">
-  {name && <div class="name">{name}</div>}
+  {(heading || name) && <div class="name">{heading || name}</div>}
   <svg viewBox={`0 0 ${W} ${H}`} width={W * 1.25} role="img" aria-label={`${title}, frets ${from} to ${to}`}>
     {Array.from({ length: 6 }, (_, row) => <line x1={X0} x2={X0 + fretted * DX} y1={Y0 + row * DY} y2={Y0 + row * DY} class="string" />)}
     {Array.from({ length: fretted + 1 }, (_, i) => i === 0 && from <= 1
