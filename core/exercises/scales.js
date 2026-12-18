@@ -238,5 +238,28 @@ module.exports = {
         { chord: "Cmaj7", solo: seq("D4/4 E4/4 G4/2") }
       ]
     }
+  },
+  "colour-wheel": {
+    "tune": {
+      title: "Colour Wheel", tempo: 104, comp: ["drop2", "triad"], swing: true, line: { open: 20 },
+      bars: [
+        { chord: "Cmaj7",  solo: seq("G4/4. A4 B4/4 D5/4") },
+        { chord: "Fmaj7",  solo: seq("C5/4 B4/4 A4/2") },
+        { chord: "Dm7",    solo: seq("F4/4@3 A4/4 B4/4. C5") },
+        { chord: "G7b9",   solo: seq("B4/4 Ab4/4 F4/4 D4/4") },
+        { chord: "Cmaj7",  solo: seq("E4/2 G4/4 C5/4") },
+        { chord: "D9",     solo: seq("F#4/4 A4/4 B4/4 G#4/4") },
+        { chord: "Dm7",    solo: seq("A4/2. F4/4") },
+        { chord: "G7",     solo: seq("G4 F#4 F4 E4 D4/2") },
+        { chord: "Bm7b5",  solo: seq("D5/4. C5 B4/4 F4/4") },
+        { chord: "E7b9",   solo: seq("E4/4 F4/4 G#4/4 B4/4") },
+        { chord: "Am",     solo: seq("C5/2 A4/4 E4/4") },
+        { chord: "Am",     solo: seq("F4/4 G#4/4 A4/2") },
+        { chord: "Dm7",    solo: seq("D5/4 B4/4 A4/4 G4/4") },
+        { chord: "G7#9",   solo: seq("Bb4/4 Db5/4 Bb4/4 Ab4/4") },
+        { chord: "Cmaj7",  solo: seq("G4/4 A4/4 B4/4 D5/4") },
+        { chord: "Cmaj7",  solo: seq("E5/2 r/2") }
+      ]
+    }
   }
 };

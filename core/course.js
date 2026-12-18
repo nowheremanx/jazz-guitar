@@ -40,8 +40,10 @@ var COURSE = [
       { slug: "harmonic-minor", en: { title: "Harmonic minor and phrygian dominant", blurb: "The raised seventh that gives minor keys their dominant, and the scale it makes on V." } },
       { slug: "bebop", en: { title: "Bebop scales", blurb: "One extra chromatic note that keeps the chord tones on the beat." } },
       { slug: "symmetric", en: { title: "Diminished and whole-tone scales", blurb: "Two scales that repeat themselves, for dominant chords with a flat nine or a sharp five." } },
-      { slug: "pentatonics", en: { title: "Pentatonics over jazz chords", blurb: "Five-note scales that land on a chord's upper notes, and one that spells the altered tensions." } }
-    ]
+      { slug: "pentatonics", en: { title: "Pentatonics over jazz chords", blurb: "Five-note scales that land on a chord's upper notes, and one that spells the altered tensions." } },
+      { slug: "colour-wheel", en: { title: "Section tune: Colour Wheel", blurb: "A sixteen-bar tune that puts the section together: one scale colour in almost every bar, from lydian to the altered pentatonic." } }
+    ],
+    capstone: { lesson: "colour-wheel", id: "tune", en: { title: "Colour Wheel", blurb: "An original sixteen-bar tune in C: each bar leans on the one note that gives its scale away, the #11 of lydian, the 13 of dorian, a bebop passing note, the augmented second of harmonic minor, and ends on two pentatonics." } }
   },
   {
     slug: "improvisation",
