@@ -129,8 +129,10 @@ var COURSE = [
       { slug: "soul-jazz", en: { title: "Soul jazz", blurb: "Bluesy riffs with double stops, and a minor groove on the blues scale." } },
       { slug: "funk-comping", en: { title: "Funk comping", blurb: "Chord stabs in straight sixteenths, a slide in, and a top note that moves." } },
       { slug: "la-pompe", en: { title: "Gypsy jazz: la pompe", blurb: "The gypsy-jazz rhythm guitar, and minor sixth arpeggios over it." } },
-      { slug: "guitar-phrasing", en: { title: "Phrasing like a guitarist", blurb: "One riff through a blues, and a phrase in single notes, octaves and chords." } }
-    ]
+      { slug: "guitar-phrasing", en: { title: "Phrasing like a guitarist", blurb: "One riff through a blues, and a phrase in single notes, octaves and chords." } },
+      { slug: "change-of-clothes", en: { title: "Section tune: Change of Clothes", blurb: "One eight-bar melody in four grooves: medium swing, bossa nova, a ballad with a fill, and funk an octave lower with stabs between the phrases." } }
+    ],
+    capstone: { lesson: "change-of-clothes", id: "swing", en: { title: "Change of Clothes", blurb: "An original eight-bar tune in F, played four ways: swung with the band in four, as a bossa nova, as a slow ballad with one fill, and as funk with chord stabs. The notes stay the same; the rhythm and the feel change." } }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = COURSE;

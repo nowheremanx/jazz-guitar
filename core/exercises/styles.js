@@ -366,5 +366,59 @@ module.exports = {
         { chord: "Cmaj7",  solo: seq("x-3-5-4-5-x/1") }
       ]
     }
+  },
+  "change-of-clothes": {
+    "swing": {
+      title: "Change of Clothes: swing", tempo: 132, swing: true, comp: "shell", compRhythm: "four", line: { open: 20 },
+      bars: [
+        { chord: "Fmaj7", solo: seq("A4/4 C5/4@2 E5/2") },
+        { chord: "D7", solo: seq("D5/4. C5 A4/4 F#4/4") },
+        { chord: "Gm7", solo: seq("G4/4 Bb4/4 D5/2") },
+        { chord: "C7", solo: seq("C5/4.@1 Bb4 G4/4 E4/4") },
+        { chord: "Am7", solo: seq("A4/4 C5/4@2 E5/2") },
+        { chord: "D7b9", solo: seq("Eb5/4. D5 C5/4 A4/4") },
+        { chord: "Gm7 C7", solo: seq("Bb4/4 A4/4 G4/4 E4/4") },
+        { chord: "Fmaj7", solo: seq("F4/2. r/4") }
+      ]
+    },
+    "bossa": {
+      title: "Change of Clothes: bossa nova", tempo: 120, comp: "drop2", compRhythm: "bossa", line: { open: 20 },
+      bars: [
+        { chord: "Fmaj7", solo: seq("r/4 A4 C5@2 E5/2") },
+        { chord: "D7", solo: seq("r/4 D5 C5 A4/4 F#4/4") },
+        { chord: "Gm7", solo: seq("r/4 G4 Bb4 D5/2") },
+        { chord: "C7", solo: seq("r/4 C5@1 Bb4 G4/4 E4/4") },
+        { chord: "Am7", solo: seq("r/4 A4 C5@2 E5/2") },
+        { chord: "D7b9", solo: seq("r/4 Eb5 D5 C5/4 A4/4") },
+        { chord: "Gm7 C7", solo: seq("Bb4/4. A4 G4/4. E4") },
+        { chord: "Fmaj7", solo: seq("F4/1") }
+      ]
+    },
+    "ballad": {
+      title: "Change of Clothes: ballad", tempo: 63, comp: "drop2", line: { open: 20 },
+      bars: [
+        { chord: "Fmaj7", solo: seq("A4/2 C5/4@2 E5/4") },
+        { chord: "D7", solo: seq("D5/2 C5/4 A4/8 F#4/8") },
+        { chord: "Gm7", solo: seq("G4/4 Bb4/4 D5/2") },
+        { chord: "C7", solo: seq("C5/2@1 r/16 Bb4/16 A4/16 G4/16 E4/4") },
+        { chord: "Am7", solo: seq("A4/2 C5/4@2 E5/4") },
+        { chord: "D7b9", solo: seq("Eb5/2 D5/4 C5/8 A4/8") },
+        { chord: "Gm7 C7", solo: seq("Bb4/4. A4/8 G4/4. E4/8") },
+        { chord: "Fmaj7", solo: seq("F4/1") }
+      ]
+    },
+    "funk": {
+      title: "Change of Clothes: funk", tempo: 96, comp: "none",
+      bars: [
+        { chord: "Fmaj7", solo: seq("A3/8 r/16 C4/16 r/16 E4/8. r/16 x-x-3-5-5-5/16 r/16 x-x-3-5-5-5/16 r/8 x-x-3-5-5-5/8") },
+        { chord: "D7", solo: seq("D4/16 r/16 C4/16 r/16 A3/8 F#3/8 r/16 x-x-4-5-3-5/16 r/16 x-x-4-5-3-5/16 r/8 x-x-4-5-3-5/8") },
+        { chord: "Gm7", solo: seq("G3/8 r/16 Bb3/16 r/16 D4/8. r/16 x-x-3-3-3-3/16 r/16 x-x-3-3-3-3/16 r/8 x-x-3-3-3-3/8") },
+        { chord: "C7", solo: seq("C4/16 r/16 Bb3/16 r/16 G3/8 E3/8 r/16 x-x-2-3-1-3/16 r/16 x-x-2-3-1-3/16 r/8 x-x-2-3-1-3/8") },
+        { chord: "Am7", solo: seq("A3/8 r/16 C4/16 r/16 E4/8. r/16 x-x-5-5-5-5/16 r/16 x-x-5-5-5-5/16 r/8 x-x-5-5-5-5/8") },
+        { chord: "D7b9", solo: seq("Eb4/16 r/16 D4/16 r/16 C4/8 A3/8 r/16 x-x-4-5-4-5/16 r/16 x-x-4-5-4-5/16 r/8 x-x-4-5-4-5/8") },
+        { chord: "Gm7 C7", solo: seq("Bb3/8 A3/8 x-x-3-3-3-3/16 r/16 r/8 G3/8 E3/8 x-x-2-3-1-3/16 r/16 r/8") },
+        { chord: "Fmaj7", solo: seq("F3/8 r/16 x-x-3-5-5-5/16 r/4 r/2") }
+      ]
+    }
   }
 };
