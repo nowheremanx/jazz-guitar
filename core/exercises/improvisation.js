@@ -20,6 +20,19 @@ module.exports = {
         { chord: "Cmaj7", solo: seq("E4/4 G4/4 A4/4 D5 C5") },
         { chord: "Cmaj7", solo: seq("B4/2 r/2") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: every downbeat on a 3 or a 7", tempo: 100, comp: "drop2", swing: true,
+      bars: [
+        { chord: "Dm7",   solo: seq("F4/2 A4/4. C5") },
+        { chord: "G7",    solo: seq("B4/2 G4/4. F4") },
+        { chord: "Cmaj7", solo: seq("E4/2 G4/4. A#4") },
+        { chord: "Cmaj7", solo: seq("B4/2. r G4") },
+        { chord: "Dm7",   solo: seq("F4/4 A4/4 C5/4. A#4") },
+        { chord: "G7",    solo: seq("B4/4 D5/4 A4/4 G4 F4") },
+        { chord: "Cmaj7", solo: seq("E4/2 G4/4. A#4") },
+        { chord: "Cmaj7", solo: seq("B4/1") }
+      ]
     }
   },
 
@@ -40,6 +53,19 @@ module.exports = {
         { chord: "C7",    solo: seq("E4/4 G4/4 C5 Bb4 G4 G#4") },
         { chord: "Fmaj7", solo: seq("A4/4 C5/4 G4 F4 D4 D#4") },
         { chord: "Fmaj7", solo: seq("E4/2 r/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: arriving from both sides", tempo: 100, comp: "drop2", swing: true,
+      bars: [
+        { chord: "Gm7",   solo: seq("Bb4/2 D5/4 F4 D#4") },
+        { chord: "C7",    solo: seq("E4/2 G4/4 Bb4 G#4") },
+        { chord: "Fmaj7", solo: seq("A4/2. r/4") },
+        { chord: "Fmaj7", solo: seq("r/2 r A4 F4 F#4") },
+        { chord: "Gm7",   solo: seq("G4/4 Bb4/4 r F4 D4 D#4") },
+        { chord: "C7",    solo: seq("E4/2 G4 Bb4 G4 G#4") },
+        { chord: "Fmaj7", solo: seq("A4/2 C5/4 E4/4") },
+        { chord: "Fmaj7", solo: seq("F4/1") }
       ]
     }
   },
@@ -62,6 +88,19 @@ module.exports = {
         { chord: "Fmaj7", solo: seq("A4 Ab4 G4 Gb4 F4 E4 D4 C4") },
         { chord: "Fmaj7", solo: seq("E4/2 r/2") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: up a slide, down a slide", tempo: 104, comp: "drop2", swing: true,
+      bars: [
+        { chord: "Dm7",   solo: seq("F4/4 F4 F#4 G4/4 A4/4") },
+        { chord: "G7",    solo: seq("B4/4 A4 A#4 B4/4 D5/4") },
+        { chord: "Cmaj7", solo: seq("G4/4 G4 G#4 A4/4 B4/4") },
+        { chord: "Cmaj7", solo: seq("C5/2. r/4") },
+        { chord: "Dm7",   solo: seq("D5/4 D5 Db5 C5/4 A4/4") },
+        { chord: "G7",    solo: seq("B4/4 A4 Ab4 G4/4 F4/4") },
+        { chord: "Cmaj7", solo: seq("E4/4 E4 Eb4 D4/4 G4/4") },
+        { chord: "Cmaj7", solo: seq("E4/1") }
+      ]
     }
   },
 
@@ -82,6 +121,19 @@ module.exports = {
         { chord: "G7b9",  solo: seq("B3 E4 G#4 B4 G#4 E4 B3 G#3") },
         { chord: "Cmaj7", solo: seq("G3 B3 D4 G4 B4 G4 D4 B3") },
         { chord: "Cmaj7", solo: seq("B3/4 D4/4 r/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: singing the ninths", tempo: 92, comp: "drop2", swing: true, line: { position: 9 },
+      bars: [
+        { chord: "Dm7",   solo: seq("E5/2 C5/4 A4/4") },
+        { chord: "G7",    solo: seq("A4/2 F4/4 D4/4") },
+        { chord: "Cmaj7", solo: seq("D5/2 B4/4 G4/4") },
+        { chord: "Cmaj7", solo: seq("E4/2. r/4") },
+        { chord: "Dm7",   solo: seq("F4 A4 C5/4 E5/2") },
+        { chord: "G7b9",  solo: seq("E5/4 B4 G#4 B4/2") },
+        { chord: "Cmaj7", solo: seq("D5/4 B4 G4 E4/2") },
+        { chord: "Cmaj7", solo: seq("G4/4 B4/4 D5/2") }
       ]
     }
   },
@@ -108,6 +160,19 @@ module.exports = {
         { chord: "Cmaj7", solo: seq("C4 E4 G4 B4/4 r r/4") },
         { chord: "Cmaj7", solo: seq("E4/2 r/2") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: one small idea, five ways", tempo: 100, comp: "drop2", swing: true, line: { position: 7 },
+      bars: [
+        { chord: "Fmaj7",   solo: seq("r/4 G4 A4 C5/2") },
+        { chord: "D7",      solo: seq("r/4 E4 F#4 A4/2") },
+        { chord: "Gm7",     solo: seq("r/4 A4 Bb4 D5/2") },
+        { chord: "C7",      solo: seq("r/4 D4 E4 G4/2") },
+        { chord: "Fmaj7",   solo: seq("r/4 G4 A4 C5/2") },
+        { chord: "D7",      solo: seq("r/4 E4 F#4 A4/4 C5/4") },
+        { chord: "Gm7 C7",  solo: seq("r/4 r A4 Bb4 D5/4.") },
+        { chord: "Fmaj7",   solo: seq("r/4 G4 A4 F4/2") }
+      ]
     }
   },
 
@@ -128,6 +193,19 @@ module.exports = {
         { chord: "Dm7", solo: seq("r D4 F4 A4 C5/4 r/4") },
         { chord: "Dm7", solo: seq("r/4 D4 F4 A4 C5/4 r") },
         { chord: "Dm7", solo: seq("r/4 r D4 F4 A4 C5/4") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: leaning forward, leaving space", tempo: 100, comp: "drop2", swing: true, line: { position: 8 },
+      bars: [
+        { chord: "Cm7",    solo: seq("r/4 G4/4 Bb4/4 r A4") },
+        { chord: "F7",     solo: seq("r/4 C5/4 A4/4 r D5") },
+        { chord: "Bbmaj7", solo: seq("r/4 C5 Bb4 A4/4 r/4") },
+        { chord: "Bbmaj7", solo: seq("F4/2 r/2") },
+        { chord: "Cm7",    solo: seq("r G4/4 Bb4/4 r/4 A4") },
+        { chord: "F7",     solo: seq("r C5/4 A4/4 r/4 D5") },
+        { chord: "Bbmaj7", solo: seq("r/4 C5 Bb4 A4/4 F4/4") },
+        { chord: "Bbmaj7", solo: seq("D4/2 r/2") }
       ]
     }
   },
@@ -150,6 +228,19 @@ module.exports = {
         { chord: "Cmaj7", solo: seq("G4 B4 D5 B4 C5 E5 C5 A4") },
         { chord: "Cmaj7", solo: seq("D5 B4 A4 C5 E5/2") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: two triads, then the next two", tempo: 96, comp: "drop2", swing: true,
+      bars: [
+        { chord: "Dm7",   solo: seq("F4 A4 C5/4 D5 B4 G4/4") },
+        { chord: "G7",    solo: seq("A4 C5 F4/4 G4 B4 D5/4") },
+        { chord: "Cmaj7", solo: seq("E5/4 C5 A4 B4/4 G4/4") },
+        { chord: "Cmaj7", solo: seq("D5/4 B4/4 C5/2") },
+        { chord: "Dm7",   solo: seq("D5/4 B4 G4 A4/4 F4/4") },
+        { chord: "G7",    solo: seq("D4 G4 B4/4 A4 F4/4.") },
+        { chord: "Cmaj7", solo: seq("E4 A4 C5/4 B4 D5 G4/4") },
+        { chord: "Cmaj7", solo: seq("E4/1") }
+      ]
     }
   },
 
@@ -170,6 +261,19 @@ module.exports = {
         { chord: "G7",    solo: seq("B3/4+D4 D4/4+F4 F4/4+A4 G4/4+B4") },
         { chord: "Cmaj7", solo: seq("B3/4+G4@2 C4/4+A4 E4/4+C5 D4/4+B4") },
         { chord: "Cmaj7", solo: seq("E4/2+C5 r/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: one melody in octaves, then in sixths", tempo: 88, comp: "drop2", swing: true,
+      bars: [
+        { chord: "Gm7",   solo: seq("F3/4+F4 G3/4+G4 Bb3/2+Bb4") },
+        { chord: "C7",    solo: seq("A3/4+A4 G3/4+G4 E3/2+E4") },
+        { chord: "Fmaj7", solo: seq("A3/4+A4 C4/4+C5 D4/2+D5") },
+        { chord: "Fmaj7", solo: seq("A3/1+A4") },
+        { chord: "Gm7",   solo: seq("A3/4+F4 Bb3/4+G4 D4/2+Bb4") },
+        { chord: "C7",    solo: seq("C4/4+A4 Bb3/4+G4 G3/2+E4") },
+        { chord: "Fmaj7", solo: seq("C4/4+A4 E4/4+C5 F4/2+D5") },
+        { chord: "Fmaj7", solo: seq("C4/1+A4") }
       ]
     }
   }
