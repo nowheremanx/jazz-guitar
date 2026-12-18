@@ -225,5 +225,29 @@ module.exports = {
         { chord: "Fmaj7",    voicing: "1 x 2 2 1 x",           solo: seq("C5/1") }
       ]
     }
+  },
+
+  "shades-of-seven": {
+    "tune": {
+      title: "Shades of Seven", tempo: 96, comp: "drop2", swing: true, line: { open: 20 },
+      bars: [
+        { chord: "C6",       solo: seq("E5/4. D5 C5/4 A4/4") },
+        { chord: "A7b9",     solo: seq("E5/4 G4/4 Bb4/2") },
+        { chord: "Dm9",      solo: seq("A4/4 C5/4 E5/2") },
+        { chord: "G13",      solo: seq("F5/4 E5/2.") },
+        { chord: "C6",       solo: seq("E5/4. D5 C5/4 A4/4") },
+        { chord: "A7b9",     solo: seq("C#5/4 Bb4/4 G4/4 E4/4") },
+        { chord: "Dm7 G7b9", solo: seq("F4/4 A4/4 B4/4 Ab4/4") },
+        { chord: "C6",       solo: seq("G4/2 A4/2") },
+        { chord: "Am",       voicing: "5 x 7 5 5 x", solo: seq("E5/4 C5/4 A4/2") },
+        { chord: "Am(maj7)", voicing: "5 x 6 5 5 x", solo: seq("G#4/2. B4/4") },
+        { chord: "Am7",      voicing: "5 x 5 5 5 x", solo: seq("C5/4 E5/4 G4/2") },
+        { chord: "Am6",      voicing: "5 x 4 5 5 x", solo: seq("F#4/2. A4/4") },
+        { chord: "Dm7",      voicing: "x x 10 10 10 10", solo: seq("x-x-10-10-10-10/2 x-x-12-14-13-13/2") },
+        { chord: "G7",       voicing: "x x 12 12 12 13", solo: seq("x-x-12-12-12-13/2 x-x-9-10-8-10/2") },
+        { chord: "Cmaj7",    voicing: "x x 10 12 12 12", solo: seq("x-x-10-12-12-12/1") },
+        { chord: "Cmaj7",    voicing: "x x 9 9 8 8",   solo: seq("x-x-9-9-8-8/2 r/2") }
+      ]
+    }
   }
 };

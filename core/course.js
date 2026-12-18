@@ -25,8 +25,10 @@ var COURSE = [
       { slug: "drop-2", en: { title: "Drop 2 voicings", blurb: "Four-note chords that fit under the fingers, in every inversion." } },
       { slug: "sixth-chords", en: { title: "Sixth chords and m(maj7)", blurb: "C6 and Cm6 as home chords, and the minor major seventh in the line cliché." } },
       { slug: "extensions", en: { title: "Extensions: 9, 11, 13", blurb: "Colour tones above the seventh, and why guitarists leave out the root." } },
-      { slug: "altered-dominants", en: { title: "Altered dominants", blurb: "The b9, #9 and #5 on a dominant chord: the shapes, and where each altered note goes." } }
-    ]
+      { slug: "altered-dominants", en: { title: "Altered dominants", blurb: "The b9, #9 and #5 on a dominant chord: the shapes, and where each altered note goes." } },
+      { slug: "shades-of-seven", en: { title: "Section tune: Shades of Seven", blurb: "A sixteen-bar tune that puts the section together: sixth chords, extensions, flat nines, a line cliché and drop 2." } }
+    ],
+    capstone: { lesson: "shades-of-seven", id: "tune", en: { title: "Shades of Seven", blurb: "An original sixteen-bar tune in C: a melody that rests on sixths, ninths and thirteenths and resolves its flat nines, a minor line cliché, and an ending in drop 2 chords." } }
   },
   {
     slug: "scales",
