@@ -11,8 +11,10 @@ var COURSE = [
       { slug: "major-scale", en: { title: "The major scale in positions", blurb: "Two positions of C major, each played without moving the hand." } },
       { slug: "keys", en: { title: "Keys and the cycle of fifths", blurb: "Why keys gain one sharp or flat at a time, and the cycle that orders jazz harmony." } },
       { slug: "triads", en: { title: "Triads and inversions", blurb: "Three-note chords on three adjacent strings, in every inversion, up the neck." } },
-      { slug: "swing", en: { title: "Swing feel", blurb: "Long and short eighths, the beat on two and four, and notes that land off the beat." } }
-    ]
+      { slug: "swing", en: { title: "Swing feel", blurb: "Long and short eighths, the beat on two and four, and notes that land off the beat." } },
+      { slug: "position-seven", en: { title: "Section tune: Position Seven", blurb: "A sixteen-bar tune that puts the whole section together: a swung melody, triads and octaves." } }
+    ],
+    capstone: { lesson: "position-seven", id: "tune", en: { title: "Position Seven", blurb: "An original sixteen-bar tune in C: a swung melody in seventh position, four bars of triads on the top strings, and the melody again in octaves." } }
   },
   {
     slug: "chords",
@@ -90,7 +92,8 @@ var COURSE = [
       { slug: "approach-chords", en: { title: "Chromatic approach chords", blurb: "Reach any chord from the same chord a half step above or below." } },
       { slug: "modal-interchange", en: { title: "Modal interchange", blurb: "Borrow the minor iv and other chords from the parallel minor key." } },
       { slug: "step-by-step", en: { title: "Reharmonizing a melody", blurb: "One short tune, three sets of chords, the melody unchanged." } }
-    ]
+    ],
+    capstone: { lesson: "step-by-step", id: "colours", en: { title: "one melody with new chords", blurb: "The eight-bar tune from the last lesson in its third version: a diminished passing chord, a tritone substitute and the minor iv under a melody that does not change." } }
   },
   {
     slug: "modern", en: { title: "Modern Jazz", blurb: "Modal jazz, pedal points and playing outside." },

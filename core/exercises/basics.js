@@ -200,5 +200,28 @@ module.exports = {
         { chord: "G7",    solo: seq("B3/4 D4/4 F4/4. E4") }
       ]
     }
+  },
+  "position-seven": {
+    "tune": {
+      title: "Position Seven", tempo: 112, comp: ["shell", "drop2"], compRhythm: "four", swing: true, line: { open: 20 },
+      bars: [
+        { chord: "Cmaj7", solo: seq("E4/4@3 G4/4 C5/4. B4") },
+        { chord: "Am7",   solo: seq("A4/2 r/2") },
+        { chord: "Dm7",   solo: seq("F4/4@3 A4/4 D5/4. C5") },
+        { chord: "G7",    solo: seq("B4/2 r/2") },
+        { chord: "Cmaj7", solo: seq("E4/4 G4/4 C5/2") },
+        { chord: "Am7",   solo: seq("r D5 C5 A4 G4/2") },
+        { chord: "Dm7 G7", solo: seq("F4/4 A4/4 B4/4 D5/4") },
+        { chord: "Cmaj7", solo: seq("C5/2 r/2") },
+        { chord: "Fmaj7", voicing: "x x x 10 10 8", solo: seq("x-x-x-10-10-8/4 r x-x-x-10-10-8/4. r/4") },
+        { chord: "Em7",   voicing: "x x x 9 8 7",   solo: seq("x-x-x-9-8-7/4 r x-x-x-9-8-7/4. r/4") },
+        { chord: "Dm7",   voicing: "x x x 7 6 5",   solo: seq("x-x-x-7-6-5/4 r x-x-x-7-6-5/4. r/4") },
+        { chord: "G7",    voicing: "x x x 7 8 7",   solo: seq("x-x-x-7-8-7/4 r x-x-x-7-8-7/4. r/4") },
+        { chord: "Cmaj7", solo: seq("E3/4@5+E4 G3/4@5+G4 C4/4.@4+C5 B3@4+B4") },
+        { chord: "Am7",   solo: seq("A3/2@4+A4 r/2") },
+        { chord: "Dm7 G7", solo: seq("F4/4 A4/4 B4/4 D5/4") },
+        { chord: "Cmaj7", solo: seq("C5/2 r/2") }
+      ]
+    }
   }
 };

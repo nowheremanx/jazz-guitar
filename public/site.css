@@ -19,6 +19,13 @@ a { color: var(--accent); }
 .exercise .group button:last-child { border-radius: 0 6px 6px 0; }
 .exercise .status { color: var(--muted); font-size: 13px; margin-left: auto; }
 .exercise .sheet { min-height: 160px; }
+/* a listen-only player (section pages): the score is laid out off screen, where nobody sees it, so the band can play */
+.exercise.listen { display: inline-block; margin: 8px 0 0; }
+.exercise.listen .bar { border-bottom: 0; }
+.exercise.listen .sheet { position: absolute; left: -10000px; top: 0; width: 900px; min-height: 0; }
+.capstone { margin: 24px 0 32px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 10px; background: #fafafa; }
+.capstone h2 { margin: 0 0 6px; font-size: 20px; }
+.capstone p { margin: 0 0 6px; }
 .exercise .hint { margin: 4px 12px 0; font-size: 13px; color: var(--muted); }
 .exercise .at-selection-start, .exercise .at-selection div { background: rgba(179, 84, 30, 0.15); }
 

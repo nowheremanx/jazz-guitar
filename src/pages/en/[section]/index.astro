@@ -3,6 +3,7 @@
    lessons in order on the right. */
 import Base from "../../../layouts/Base.astro";
 import Toc from "../../../components/Toc.astro";
+import Exercise from "../../../components/Exercise.astro";
 import { COURSE, EXERCISES, lessonUrl, sectionUrl } from "../../../lib/course.mjs";
 export function getStaticPaths() {
   return COURSE.filter(s => s.lessons.length).map(s => ({ params: { section: s.slug }, props: { s } }));
@@ -14,6 +15,9 @@ const open = COURSE.filter(x => x.lessons.length);
 const n = open.indexOf(s);
 const prev = open[n - 1];
 const first = s.lessons[0];
+/* the section's tune: a listen-only player, with a link to the lesson that has its score */
+const cap = s.capstone;
+const capLesson = cap && s.lessons.find(l => l.slug === cap.lesson);
 ---
 <Base title={s[lang].title}>
   <div class="course">
@@ -22,6 +26,13 @@ const first = s.lessons[0];
       <p class="crumbs">Section {n + 1} of {open.length} · {s.lessons.length} lessons</p>
       <h1>{s[lang].title}</h1>
       <p class="lead">{s[lang].blurb}</p>
+      {cap && (
+        <section class="capstone" aria-label="The section's tune">
+          <h2>After this section you can play {cap[lang].title}</h2>
+          <p>{cap[lang].blurb} The score and a walkthrough are in <a href={lessonUrl(base, lang, s.slug, capLesson.slug)}>{capLesson[lang].title}</a>.</p>
+          <Exercise lesson={cap.lesson} id={cap.id} listen />
+        </section>
+      )}
       <ol class="lessonlist">
         {s.lessons.map(l => {
           const ids = Object.keys(EXERCISES[l.slug] || {}), k = ids.filter((id) => id !== "bonus").length;

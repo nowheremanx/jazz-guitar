@@ -5,12 +5,18 @@ import { createRequire } from "node:module";
 const require = createRequire(process.cwd() + "/");   /* the project root: the bundled page lives elsewhere */
 const Score = require("./core/score.js");
 const all = require("./core/exercises/index.js");
-const { lesson, id } = Astro.props;
+const { lesson, id, listen = false } = Astro.props;   /* listen: a play button only, no score (section pages) */
 const ex = all[lesson] && all[lesson][id];
 if (!ex) throw new Error(`no exercise ${lesson}/${id}`);
 const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson heading already names it */
 ---
-<section class="exercise" data-tex={tex} data-tempo={ex.tempo}>
+<section class:list={["exercise", { listen }]} data-tex={tex} data-tempo={ex.tempo} data-listen={listen ? "true" : undefined}>
+  {listen ? (
+  <div class="bar">
+    <button class="play" type="button" disabled>Loading…</button>
+    <span class="status" aria-live="polite"></span>
+  </div>
+  ) : (
   <div class="bar">
     <button class="play" type="button" disabled>Loading…</button>
     <span class="group" role="group" aria-label="View">
@@ -28,8 +34,9 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     </label>
     <span class="status" aria-live="polite"></span>
   </div>
-  <p class="hint">Click a note to start there. Drag across notes to loop just that part.</p>
-  <div class="sheet"></div>
+  )}
+  {!listen && <p class="hint">Click a note to start there. Drag across notes to loop just that part.</p>}
+  <div class="sheet" aria-hidden={listen ? "true" : undefined}></div>
 </section>
 
 <script>
@@ -67,7 +74,7 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
 
     api.scoreLoaded.on((s: any) => { score = s; applyView(); });
     api.soundFontLoad.on((e: any) => { status.textContent = `Loading sounds ${Math.round(e.loaded / e.total * 100)}%`; });
-    api.playerReady.on(() => { play.disabled = false; play.textContent = "Play"; status.textContent = ""; api.isLooping = true; });
+    api.playerReady.on(() => { play.disabled = false; play.textContent = "Play"; status.textContent = ""; api.isLooping = root.dataset.listen !== "true"; });
     let playing = false;
     players.push(api);
     api.playerStateChanged.on((e: any) => {
@@ -76,8 +83,9 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
       if (playing) players.forEach(p => { if (p !== api) p.pause(); });
     });
     /* while this exercise plays, keep its cursor on screen: scroll only when the cursor's line leaves the view */
+    const listenOnly = root.dataset.listen === "true";   /* the score is drawn off screen: never scroll to it */
     api.playedBeatChanged.on(() => {
-      if (!playing) return;
+      if (!playing || listenOnly) return;
       const cur = sheet.querySelector(".at-cursor-beat") as HTMLElement | null;
       if (!cur) return;
       const r = cur.getBoundingClientRect();
@@ -94,7 +102,7 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
       if (b.dataset.toggle === "metronome") api.metronomeVolume = on ? 1 : 0;
       if (b.dataset.toggle === "backing" && score) api.changeTrackMute([score.tracks[0]], on);
     }));
-    (root.querySelector("[data-speed]") as HTMLSelectElement).addEventListener("change", e => {
+    root.querySelector("[data-speed]")?.addEventListener("change", e => {
       api.playbackSpeed = parseFloat((e.target as HTMLSelectElement).value);
     });
 
