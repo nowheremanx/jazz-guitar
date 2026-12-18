@@ -259,5 +259,30 @@ module.exports = {
         { chord: "Cmaj7", solo: seq("E5/2 r/2") }
       ]
     }
+  },
+  "fourth-floor": {
+    "tune": {
+      title: "Fourth Floor", tempo: 112, swing: true, comp: "drop2", line: { open: 20 },
+      bars: vamp(rep("Dm7", 8), [
+        "E4/4 A4/4 D5/2",
+        "C5/4 B4/4 A4/2",
+        "G4/4 C5/4 F5/2",
+        "E5/4 D5/4 B4/2",
+        "E4/4 A4/4 D5/2",
+        "F4/4 Bb4/4 Eb5/2",
+        "D5/4 C5/4 A4/2",
+        "F4/2 r/2"
+      ]).concat([
+        { chord: "Dm7/G", voicing: "3 x 3 5 3 5", solo: seq("G4/4 C5/4 D5/2") },
+        { chord: "Fmaj7/G", voicing: "3 x 3 5 5 5", solo: seq("E5/2 C5/4 A4/4") },
+        { chord: "Dm7/G", voicing: "3 x 3 5 3 5", solo: seq("G4/4 C5/4 F5/2") },
+        { chord: "Eb/G", voicing: "3 x 1 3 4 x", solo: seq("Eb5/4 Bb4/4 G4/2") }
+      ], vamp(rep("Dm7", 4), [
+        "A4/4 E4/4 A4/4 D5/4",
+        "C5/4 B4/4 A4/2",
+        "G4/4 C5/4 F5/4 E5/4",
+        "D5/1"
+      ]))
+    }
   }
 };

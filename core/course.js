@@ -113,8 +113,10 @@ var COURSE = [
       { slug: "sus-chords", en: { title: "Sus chords", blurb: "The 4 in place of the 3: a dominant that resolves later, or never." } },
       { slug: "quartal-lines", en: { title: "Quartal lines", blurb: "Lines built from fourths instead of thirds." } },
       { slug: "outside", en: { title: "Playing outside and coming back", blurb: "Leave the key on purpose, then land on a chord tone." } },
-      { slug: "slash-chords", en: { title: "Slash chords and polychords", blurb: "A triad over a bass note, and a triad over a whole chord." } }
-    ]
+      { slug: "slash-chords", en: { title: "Slash chords and polychords", blurb: "A triad over a bass note, and a triad over a whole chord." } },
+      { slug: "fourth-floor", en: { title: "Section tune: Fourth Floor", blurb: "A sixteen-bar modal tune that puts the section together: D dorian over quartal chords, a bar outside, sus chords over a G pedal, and a slash chord that leads home." } }
+    ],
+    capstone: { lesson: "fourth-floor", id: "tune", en: { title: "Fourth Floor", blurb: "An original sixteen-bar modal tune in D dorian: a melody that climbs in fourths over quartal chords, steps a half step outside and back, waits on a G pedal under sus chords, and slides home from a slash chord." } }
   },
   {
     slug: "styles", en: { title: "Styles", blurb: "Swing, bebop, bossa nova, ballads and funk on the guitar." },
