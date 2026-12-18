@@ -36,7 +36,7 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
   </div>
   )}
   {!listen && <p class="hint">Click a note to start there. Drag across notes to loop just that part.</p>}
-  <div class="sheet" aria-hidden={listen ? "true" : undefined}></div>
+  {listen ? <div class="offscreen" aria-hidden="true"><div class="sheet"></div></div> : <div class="sheet"></div>}
 </section>
 
 <script>
@@ -50,7 +50,8 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     const play = root.querySelector(".play") as HTMLButtonElement;
     const status = root.querySelector(".status") as HTMLElement;
     const api = new alphaTab.AlphaTabApi(sheet, {
-      core: { fontDirectory: base + "alphatab/font/", scriptFile: base + "alphatab/alphaTab.min.js" },
+      core: { fontDirectory: base + "alphatab/font/", scriptFile: base + "alphatab/alphaTab.min.js",
+              enableLazyLoading: root.dataset.listen !== "true" },   /* off screen never scrolls into view */
       display: { layoutMode: alphaTab.LayoutMode.Page, scale: 0.9 },
       /* no automatic scrolling: with several players on a page each one would pull the page to its own cursor
          on load; the page follows only the exercise that is playing (below) */
@@ -73,7 +74,7 @@ const { tex } = Score.build({ ...ex, title: undefined });   /* the lesson headin
     }
 
     api.scoreLoaded.on((s: any) => { score = s; applyView(); });
-    api.soundFontLoad.on((e: any) => { status.textContent = `Loading sounds ${Math.round(e.loaded / e.total * 100)}%`; });
+    api.soundFontLoad.on((e: any) => { if (e.total > 0) status.textContent = `Loading sounds ${Math.round(e.loaded / e.total * 100)}%`; });
     api.playerReady.on(() => { play.disabled = false; play.textContent = "Play"; status.textContent = ""; api.isLooping = root.dataset.listen !== "true"; });
     let playing = false;
     players.push(api);

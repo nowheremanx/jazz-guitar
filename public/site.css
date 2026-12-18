@@ -22,7 +22,7 @@ a { color: var(--accent); }
 /* a listen-only player (section pages): the score is laid out off screen, where nobody sees it, so the band can play */
 .exercise.listen { display: inline-block; margin: 8px 0 0; }
 .exercise.listen .bar { border-bottom: 0; }
-.exercise.listen .sheet { position: absolute; left: -10000px; top: 0; width: 900px; min-height: 0; }
+.exercise.listen .offscreen { position: absolute; left: -10000px; top: 0; width: 900px; height: 0; overflow: hidden; }
 .capstone { margin: 24px 0 32px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 10px; background: #fafafa; }
 .capstone h2 { margin: 0 0 6px; font-size: 20px; }
 .capstone p { margin: 0 0 6px; }
