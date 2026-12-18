@@ -180,7 +180,7 @@ module.exports = {
   },
   "outside": {
     "side-slip": {
-      title: "Out a half step, and back", tempo: 120, swing: true, comp: "drop2", line: { position: 10 },
+      title: "Out a half step, and back", tempo: 120, swing: true, comp: "drop2", line: { open: 20 },
       bars: vamp(rep("Dm7", 8), [
         "D4 F4 G4 A4 C5/4 A4/4",
         "C5 D5 F5 D5 C5/4 A4/4",
