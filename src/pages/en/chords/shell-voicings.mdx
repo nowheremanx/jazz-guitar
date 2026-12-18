@@ -6,6 +6,7 @@ lesson: shell-voicings
 import Exercise from "../../../components/Exercise.astro";
 import ChordBox from "../../../components/ChordBox.astro";
 import ChordRow from "../../../components/ChordRow.astro";
+import ScaleBox from "../../../components/ScaleBox.astro";
 
 A four-note seventh chord has one note that adds little: the fifth. It sits a perfect fifth above the root and
 blends into it. Take it out and you keep everything that names the chord: the **root**, the **third** (major or minor)
@@ -58,6 +59,32 @@ seventh. A few colour notes appear on the way: the F# over Cmaj7 (a sharp eleven
 the C over B7 (a flat nine, which leads toward E minor).
 
 <Exercise lesson="shell-voicings" id="shell-line" />
+
+## Exercise 3: every 3 and every b7 of one chord
+
+The third and the seventh are called **guide tones**: they are the two notes that say what kind of chord is playing,
+and lines that land on them sound like the changes. To use them in a line you need to find them anywhere on the neck,
+not only inside the two shell shapes. Take G7: its 3 is B and its b7 is F. The diagrams show every B and then every F
+from the open strings to the twelfth fret, with G, the root, in orange.
+
+<ScaleBox root="G" scale="R 3" from={0} to={12} heading="G7: every 3 (B)" />
+<ScaleBox root="G" scale="R b7" from={0} to={12} heading="G7: every b7 (F)" />
+
+Find them from a root you already know, by shape, rather than by working out the note names:
+
+- **The 3** is four frets above the root on the same string, or one string higher and one fret lower. Going from the
+  G string to the B string it is on the same fret, because those two strings are a major third apart instead of a fourth.
+- **The b7** is two frets below the root on the same string, or two strings higher on the same fret. When that jump
+  crosses from the G string to the B string, it is one fret higher.
+
+The exercise climbs through the B in each octave, B2, B3 and B4, and back to B3, then does the same with F, over a G7
+vamp. Each step up is an octave: two strings up and two frets up, or three frets up when the jump crosses from the G
+string to the B string.
+
+<Exercise lesson="shell-voicings" id="every-third-and-seventh" />
+
+Then turn on **Backing only** and do it yourself: say "three" on every B and "seven" on every F as you play it. Do the
+same for Cmaj7 (E and B) and Am7 (C and G), and play each chord's shell shape first so you know where the root is.
 
 ## Practice ideas
 

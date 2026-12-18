@@ -49,6 +49,15 @@ module.exports = {
         { chord: "Em7",    solo: seq("G4/4 E4 F#4 G4 B4 D5/4") },
         { chord: "Em7",    solo: seq("B4/4 G4 E4 r/2") }
       ]
+    },
+    "every-third-and-seventh": {
+      title: "Every 3, then every b7, of G7", tempo: 72, comp: "shell",
+      bars: [
+        { chord: "G7", solo: seq("B2/2@5 B3/2@3") },
+        { chord: "G7", solo: seq("B4/2@1 B3/2@3") },
+        { chord: "G7", solo: seq("F2/2@6 F3/2@4") },
+        { chord: "G7", solo: seq("F4/2@2 F3/2@4") }
+      ]
     }
   },
 
