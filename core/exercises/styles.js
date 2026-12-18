@@ -40,6 +40,19 @@ module.exports = {
         { chord: "Bb7 G7",  solo: seq("F4/4 D4> r B3/4 F4/4") },
         { chord: "Cm7 F7",  solo: seq("Eb4/4 G4/4 A4/4 C5> r") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a tune that leans on the and", tempo: 132, comp: "shell", compRhythm: "four", swing: true,
+      bars: [
+        { chord: "F6",     solo: seq("r/4 A4/4 C5 D5/4.>") },
+        { chord: "D7",     solo: seq("C5/4 A4/4 F#4/2") },
+        { chord: "Gm7",    solo: seq("r/4 Bb4/4 D5 F5/4.>") },
+        { chord: "C7",     solo: seq("E5/4 D5/4 Bb4/2") },
+        { chord: "F6",     solo: seq("r/4 A4/4 C5 D5/4.>") },
+        { chord: "D7",     solo: seq("C5/4 A4/4 F#4/4 A4/4") },
+        { chord: "Gm7 C7", solo: seq("Bb4/4 A4 G4> r/4 E4/4") },
+        { chord: "F6",     solo: seq("F4/2 r/2") }
+      ]
     }
   },
   "bebop-lines": {
@@ -67,6 +80,19 @@ module.exports = {
         { chord: "F7",      solo: seq("A4/8t C5/8t Eb5/8t D5 Db5 C5 A4 F4 Eb4") },
         { chord: "Bbmaj7 G7", solo: seq("D4 F4 A4 C5 B4/8t D5/8t F5/8t Eb5/4") },
         { chord: "Cm7 F7",  solo: seq("D5 C5 Bb4 G4 A4/8t C5/8t Eb5/8t r/4") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: one passing tone", tempo: 120, comp: "shell", swing: true,
+      bars: [
+        { chord: "Gm7",   solo: seq("Bb4/4. A4 G4/2") },
+        { chord: "C7",    solo: seq("C5 B4 Bb4 A4 G4/2") },
+        { chord: "Fmaj7", solo: seq("A4/2. r/4") },
+        { chord: "Fmaj7", solo: seq("r/2 r/4 r C5") },
+        { chord: "Gm7",   solo: seq("D5/4. C5 Bb4/2") },
+        { chord: "C7",    solo: seq("C5 B4 Bb4 A4 G4 F4 E4/4") },
+        { chord: "Fmaj7", solo: seq("F4/2 r/4 A4 C5") },
+        { chord: "Fmaj7", solo: seq("E5/4 C5/4 A4/2") }
       ]
     }
   },
@@ -96,6 +122,19 @@ module.exports = {
         { chord: "Em7 A7", solo: seq("r/4 G4 B4 C#5/2") },
         { chord: "Dm7 G7", solo: seq("D5/4 A4/4 B4/4 G4/4") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a little bossa tune", tempo: 116, comp: "drop2", compRhythm: "bossa",
+      bars: [
+        { chord: "Cmaj7",  solo: seq("r/4 G4 E5/4. D5/4") },
+        { chord: "A7",     solo: seq("C#5/2. r/4") },
+        { chord: "Dm7",    solo: seq("r/4 F4 D5/4. C5/4") },
+        { chord: "G7",     solo: seq("B4/2. r/4") },
+        { chord: "Em7",    solo: seq("r/4 G4 E5/4. D5/4") },
+        { chord: "A7",     solo: seq("C#5/4. B4 A4/2") },
+        { chord: "Dm7 G7", solo: seq("F4/4. A4 B4/2") },
+        { chord: "Cmaj7",  solo: seq("C5/1") }
+      ]
     }
   },
   "ballads": {
@@ -119,6 +158,19 @@ module.exports = {
         { chord: "C7",    solo: seq("E4/16 G4/16 Bb4/16 Db5/16 C5/16 Bb4/16 A4/16 G4/16 Ab4/16 G4/16 F4/16 E4/16 G4 Bb4") },
         { chord: "Fmaj7", solo: seq("A4/2 r/16 F4/16 A4/16 C5/16 E5 D5") },
         { chord: "Fmaj7", solo: seq("C5/2. r/4") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: long notes and one fill", tempo: 66, comp: "drop2",
+      bars: [
+        { chord: "Fmaj7",  solo: seq("A4/2. G4/4") },
+        { chord: "Dm7",    solo: seq("F4/1") },
+        { chord: "Gm7",    solo: seq("Bb4/2. A4/4") },
+        { chord: "C7",     solo: seq("G4/2 r/16 E4/16 G4/16 Bb4/16 D5/16 C5/16 Bb4/16 G4/16") },
+        { chord: "Am7",    solo: seq("A4/2. C5/4") },
+        { chord: "D7",     solo: seq("D5/2. C5/4") },
+        { chord: "Gm7 C7", solo: seq("Bb4/2 E4/4 G4/4") },
+        { chord: "Fmaj7",  solo: seq("A4/1") }
       ]
     }
   },
@@ -148,6 +200,19 @@ module.exports = {
         { chord: "Dm7",   solo: waltz1("x-5-3-5-x-x") },
         { chord: "G7",    solo: waltz2("3-x-3-4-x-x") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a waltz tune", tempo: 140, time: 3, comp: "drop2", swing: true,
+      bars: [
+        { chord: "Dm7",   solo: seq("A4/2 C5/4") },
+        { chord: "G7",    solo: seq("B4/2 G4/4") },
+        { chord: "Cmaj7", solo: seq("E5/2.") },
+        { chord: "A7",    solo: seq("C#5/2 A4/4") },
+        { chord: "Dm7",   solo: seq("D5/2 C5/4") },
+        { chord: "G7",    solo: seq("B4/2 F4/4") },
+        { chord: "Cmaj7", solo: seq("E4/2 G4/4") },
+        { chord: "Cmaj7", solo: seq("C5/2.") }
+      ]
     }
   },
   "soul-jazz": {
@@ -172,6 +237,19 @@ module.exports = {
         { chord: "Fm7", solo: seq("F4 Ab4 Bb4 B4 C5 Eb5 C5/4") },
         { chord: "Bb7", solo: seq("Bb3/4+Bb4 Ab3/4+Ab4 F3/2+F4") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a soul jazz tune", tempo: 108, comp: "shell", swing: true,
+      bars: [
+        { chord: "F7",  solo: seq("F4/4 Ab4 A4 C5/4 r/4") },
+        { chord: "F7",  solo: seq("D5/4 C5/4 A4/2") },
+        { chord: "Bb7", solo: seq("r/4 D5 Db5 Bb4/2") },
+        { chord: "F7",  solo: seq("A4/4+C5 A4+C5 r F4/2") },
+        { chord: "C7",  solo: seq("E4/4 G4 Bb4 C5/2") },
+        { chord: "Bb7", solo: seq("D5/4 F4 Ab4 Bb4/2") },
+        { chord: "F7",  solo: seq("F4/4 Ab4 A4 C5/4 r/4") },
+        { chord: "F7",  solo: seq("Eb4/4+A4 Eb4+A4 r F4/2") }
+      ]
     }
   },
   "funk-comping": {
@@ -191,6 +269,15 @@ module.exports = {
         { chord: "E9", solo: seq("x-x-6-7-7-7/16 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-7/8 r/8 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-9/16 x-x-6-7-7-7/4") },
         { chord: "E9", solo: seq("x-x-6-7-7-7/16 r/16 r/16 x-x-6-7-7-7/16 r/16 x-x-6-7-7-7/16 r/8 x-x-6-7-7-9/16 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-7/8 r/8") },
         { chord: "E9", solo: seq("r/4 r/16 x-x-6-7-7-7/16 r/8 x-x-6-7-7-9/16 r/16 x-x-6-7-7-9/16 r/16 x-x-6-7-7-7/8 r/8") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a hook and two stabs", tempo: 92, comp: "none", line: { position: 4 },
+      bars: [
+        { chord: "Am7", solo: seq("A3/8 r/16 C4/16 r/16 D4/16 r/8 E4/8 r/16 D4/16 C4/4") },
+        { chord: "D9",  solo: seq("x-x-4-5-5-5/16 r/16 x-x-4-5-5-5/16 r/16 r/4 F#4/8 E4/8 D4/4") },
+        { chord: "Am7", solo: seq("A3/8 r/16 C4/16 r/16 D4/16 r/8 E4/8 r/16 D4/16 C4/4") },
+        { chord: "D9",  solo: seq("x-x-4-5-5-5/16 r/16 x-x-4-5-5-5/16 r/16 r/4 r/8 x-x-4-5-5-5/8 r/4") }
       ]
     }
   },
@@ -219,6 +306,19 @@ module.exports = {
         { chord: "E7",  solo: seq("D5 B4 G#4 F4 D4 B3 G#3 B3") },
         { chord: "Am6", solo: seq("C4 E4 F#4 A4 C5 A4 E4 C4") },
         { chord: "E7",  solo: seq("B3 D4 F4 G#4 E4/4 r/4") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a minor tune over la pompe", tempo: 132, comp: "drop2", compRhythm: "pompe", swing: true,
+      bars: [
+        { chord: "Am6", solo: seq("A4/4 C5/4 E5/2") },
+        { chord: "Am6", solo: seq("F#5/4. E5 C5/2") },
+        { chord: "Dm6", solo: seq("D5/4 F5/4 B4/2") },
+        { chord: "Dm6", solo: seq("A4/2. r/4") },
+        { chord: "Am6", solo: seq("C5/4. B4 A4/4 E4/4") },
+        { chord: "E7",  solo: seq("G#4/4 B4/4 D5/4 F5/4") },
+        { chord: "Am6", solo: seq("E5/2. C5/4") },
+        { chord: "Am6", solo: seq("A4/2 r/2") }
       ]
     }
   },
@@ -251,6 +351,19 @@ module.exports = {
         { chord: "G7",    solo: seq("x-x-x-7-6-7/4. x-x-9-7-8-x r/2") },
         { chord: "Cmaj7", solo: seq("E4/4 D4 B3 G3/4 E3/4") },
         { chord: "Cmaj7", solo: seq("x-3-5-4-5-x/2 r/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: one phrase, three ways", tempo: 112, comp: "shell", swing: true,
+      bars: [
+        { chord: "Dm7",    solo: seq("C5/4. A4 F4/2") },
+        { chord: "G7",     solo: seq("B4/2 r/2") },
+        { chord: "Dm7",    solo: seq("C4/4.@3+C5 A3@4+A4 F3/2@4+F4") },
+        { chord: "G7",     solo: seq("B3/2@3+B4 r/2") },
+        { chord: "Dm7",    solo: seq("x-x-x-7-6-8/4. x-x-x-5-6-5 x-x-7-5-6-x/2") },
+        { chord: "G7",     solo: seq("x-x-x-7-6-7/2 r/2") },
+        { chord: "Dm7 G7", solo: seq("C5/4. A4 B4/2") },
+        { chord: "Cmaj7",  solo: seq("x-3-5-4-5-x/1") }
       ]
     }
   }
