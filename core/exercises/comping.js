@@ -35,6 +35,19 @@ module.exports = {
         { chord: "Dm7",   solo: seq("r/4 " + DM7 + "/4 r/4 r " + G7) },
         { chord: "G7",    solo: seq("r/4 " + G7 + "/4 r/4 r " + CMAJ7) }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a comping chorus", tempo: 120, comp: "none", swing: true,
+      bars: [
+        { chord: "Cmaj7", solo: charleston(CMAJ7) },
+        { chord: "A7",    solo: charleston(A7) },
+        { chord: "Dm7",   solo: seq("r/4 " + DM7 + "/4 r/4 r " + G7) },
+        { chord: "G7",    solo: seq("r/4 " + G7 + "/4 r/4 r " + CMAJ7) },
+        { chord: "Cmaj7", solo: seq([CMAJ7, CMAJ7, CMAJ7, CMAJ7].join("/4 ") + "/4") },
+        { chord: "A7",    solo: seq([A7, A7, A7, A7].join("/4 ") + "/4") },
+        { chord: "Dm7",   solo: seq(DM7 + "/4. " + DM7 + " r/4 r " + G7) },
+        { chord: "G7",    solo: seq("r/4 " + G7 + "/4 r/4 r " + CMAJ7) }
+      ]
     }
   },
 
@@ -55,6 +68,19 @@ module.exports = {
         { chord: "G7",    solo: charleston("x-5-5-x-6-7") },
         { chord: "Cmaj7", solo: charleston("x-3-5-x-5-7") },
         { chord: "Cmaj7", solo: seq("x-3-5-x-5-7/2 r/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a melody on the top string", tempo: 100, comp: "none", swing: true,
+      bars: [
+        { chord: "Dm7",   solo: seq("5-x-3-5-3-x/2 8-x-7-7-6-x/2") },
+        { chord: "G7",    solo: seq("10-x-9-10-8-x/2 7-x-5-7-6-x/2") },
+        { chord: "Cmaj7", solo: seq("7-x-5-5-5-x/1") },
+        { chord: "Cmaj7", solo: seq("8-x-9-9-8-x/4. 7-x-5-5-5-x r/2") },
+        { chord: "Dm7",   solo: seq("8-x-7-7-6-x/2 10-x-10-10-10-x/2") },
+        { chord: "G7",    solo: seq("10-x-9-10-8-x/2 7-x-5-7-6-x/2") },
+        { chord: "Cmaj7", solo: seq("7-x-5-5-5-x/2 3-x-2-4-1-x/2") },
+        { chord: "Cmaj7", solo: seq("3-x-2-4-1-x/1") }
       ]
     }
   },
@@ -77,6 +103,19 @@ module.exports = {
         { chord: "C6/9", solo: seq("x-7-7-7-8-x/1") },
         { chord: "C6/9", solo: seq("r/2 x-7-7-7-8-x/4 r/4") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a melody in fourths", tempo: 112, comp: "none", swing: true,
+      bars: [
+        { chord: "Dm7", solo: seq("x-5-5-5-x-x/4. x-7-7-7-x-x r/2") },
+        { chord: "Dm7", solo: seq("r/4 x-8-9-9-x-x/4 x-10-10-10-x-x/2") },
+        { chord: "Dm7", solo: seq("x-12-12-12-x-x/4. x-10-10-10-x-x r/2") },
+        { chord: "Dm7", solo: seq("r/4 x-8-9-9-x-x/4 x-7-7-7-x-x/2") },
+        { chord: "Dm7", solo: seq("x-5-5-5-x-x/4. x-7-7-7-x-x r/2") },
+        { chord: "Dm7", solo: seq("r/4 x-8-9-9-x-x/4 x-7-7-7-x-x/4 x-5-5-5-x-x/4") },
+        { chord: "Dm7", solo: seq("x-3-3-4-x-x/4. x-5-5-5-x-x r/2") },
+        { chord: "Dm7", solo: seq("x-7-7-7-x-x/1") }
+      ]
     }
   },
 
@@ -97,6 +136,19 @@ module.exports = {
         { chord: "G7b9",  solo: charleston("x-x-3-4-5-4") },
         { chord: "Cmaj7", solo: charleston("x-x-2-4-3-3") },
         { chord: "A7b9",  solo: charleston("x-x-5-6-7-6") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: triads that sing", tempo: 104, comp: "none", swing: true,
+      bars: [
+        { chord: "Cmaj7",    solo: seq("x-x-x-12-12-12/4. x-x-x-12-12-10 r/2") },
+        { chord: "Am7",      solo: seq("x-x-x-12-13-12/4. x-x-x-9-8-8 r/2") },
+        { chord: "Dm7",      solo: seq("x-x-x-10-10-8/4. x-x-x-9-10-8 r/2") },
+        { chord: "G7b9",     solo: seq("x-x-x-9-9-7/4. x-x-x-7-6-7 r/2") },
+        { chord: "Cmaj7",    solo: seq("x-x-x-9-8-7/1") },
+        { chord: "Am7",      solo: seq("x-x-x-9-8-8/4. x-x-x-5-5-3 r/2") },
+        { chord: "Dm7 G7b9", solo: seq("x-x-x-5-5-5/2 x-x-x-4-5-4/2") },
+        { chord: "Cmaj7",    solo: seq("x-x-x-4-3-3/1") }
       ]
     }
   },
@@ -127,6 +179,19 @@ module.exports = {
         { chord: "F7 D7",   solo: seq("F3/4 A3/4 D3/4 F#3/4") },
         { chord: "Gm7 C7",  solo: seq("G3/4 D3/4 C3/4 E3/4") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a walking line to sing", tempo: 112, comp: "shell", bass: "none", swing: true, line: { open: 20 },
+      bars: [
+        { chord: "Fmaj7",  solo: seq("F2/4 A2/4 C3/4 C#3/4") },
+        { chord: "D7",     solo: seq("D3/4 C3/4 A2/4 Ab2/4") },
+        { chord: "Gm7",    solo: seq("G2/4 A2/4 Bb2/4 B2/4") },
+        { chord: "C7",     solo: seq("C3/4 Bb2/4 G2/4 G#2/4") },
+        { chord: "Am7",    solo: seq("A2/4 C3/4 E3/4 Eb3/4") },
+        { chord: "D7",     solo: seq("D3/4 F#3/4 A3/4 Ab3/4") },
+        { chord: "Gm7 C7", solo: seq("G3/4 F3/4 C3/4 E3/4") },
+        { chord: "Fmaj7",  solo: seq("F3/2 r/2") }
+      ]
     }
   },
 
@@ -152,6 +217,19 @@ module.exports = {
         { chord: "Gm7",   solo: seq("3-x-3-3-x-x/4 Bb2/4 D3/4 Db3/4") },
         { chord: "C7",    solo: seq("x-3-2-3-x-x/4 Bb2/4 A2/4 G2/4") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: two players on one guitar", tempo: 104, comp: "none", bass: "none", swing: true,
+      bars: [
+        { chord: "Dm7",   solo: seq("D3/4@5 x-x-3-5-x-x/4 A2/4@6 x-x-x-5-6-x/4") },
+        { chord: "G7",    solo: seq("G2/4@6 x-x-3-4-x-x/4 D3/4@5 x-x-x-4-6-x/4") },
+        { chord: "Cmaj7", solo: seq("C3/4@5 x-x-2-4-x-x/4 G2/4@6 x-x-x-4-5-x/4") },
+        { chord: "A7",    solo: seq("A2/4@6 x-x-5-6-x-x/4 E3/4@5 x-x-x-6-8-x/4") },
+        { chord: "Dm7",   solo: seq("D3/4@5 x-x-3-5-x-x/4 C3/4@5 x-x-x-5-6-x/4") },
+        { chord: "G7",    solo: seq("B2/4@5 x-x-3-4-x-x/4 G2/4@6 x-x-x-4-6-x/4") },
+        { chord: "Cmaj7", solo: seq("C3/4@5 x-x-2-4-x-x/4 G2/4@6 x-x-x-4-5-x/4") },
+        { chord: "Cmaj7", solo: seq("C3/4@5 x-x-2-4-x-x/2 r/4") }
+      ]
     }
   },
 
@@ -176,6 +254,19 @@ module.exports = {
         { chord: "C7",    solo: seq("x-x-5-5-5-6/2 A4/4 G4/4") },
         { chord: "Fmaj7", solo: seq("x-x-3-5-5-5/2 G4/4 E4/4") },
         { chord: "Fmaj7", solo: seq("x-7-7-5-6-x/2 r/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: a little tune in C", tempo: 92, comp: "none", swing: true,
+      bars: [
+        { chord: "Cmaj7",  solo: seq("x-x-2-4-1-3/2 A4/4 B4/4") },
+        { chord: "Am7",    solo: seq("x-x-7-9-8-8/2 B4/4 A4/4") },
+        { chord: "Dm7",    solo: seq("x-x-3-5-3-5/2 G4/4 F4/4") },
+        { chord: "G7",     solo: seq("x-x-3-4-3-3/2 F4/4 D4/4") },
+        { chord: "Em7",    solo: seq("x-x-2-4-3-3/2 A4/4 B4/4") },
+        { chord: "A7",     solo: seq("x-x-7-9-8-9/2 B4/4 A4/4") },
+        { chord: "Dm7 G7", solo: seq("x-x-7-7-6-8/2 x-x-5-7-6-7/2") },
+        { chord: "Cmaj7",  solo: seq("x-x-9-9-8-8/1") }
       ]
     }
   }
