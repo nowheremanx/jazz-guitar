@@ -276,5 +276,28 @@ module.exports = {
         { chord: "Fmaj7", solo: seq("C4/1+A4") }
       ]
     }
+  },
+  "say-it-again": {
+    "tune": {
+      title: "Say It Again", tempo: 100, comp: "drop2", swing: true, line: { open: 20 },
+      bars: [
+        { chord: "Fmaj7",  solo: seq("C5/4. Bb4 A4/4 G4/4") },
+        { chord: "D7",     solo: seq("F#4/2. r/4") },
+        { chord: "Gm7",    solo: seq("D5/4. C5 Bb4/4 F4 D#4") },
+        { chord: "C7",     solo: seq("E4/2. r/4") },
+        { chord: "Fmaj7",  solo: seq("C5/4. Bb4 A4/4 G4/4") },
+        { chord: "D7",     solo: seq("F#4 A4 C5/4@2 E5/2") },
+        { chord: "Gm7",    solo: seq("D5 C#5 C5 Bb4 A4/2") },
+        { chord: "C7",     solo: seq("Bb4/4 G4/4 E4/4 r Eb4") },
+        { chord: "Cm7",    solo: seq("r/4 r G4 Bb4/4 D5/4") },
+        { chord: "F7",     solo: seq("C5/4 A4/4 r/4 r D5") },
+        { chord: "Bbmaj7", solo: seq("F4 Bb4 D5/4 G4@3 C5@2 E5/4") },
+        { chord: "Bbmaj7", solo: seq("D5/4. C5 A4/2") },
+        { chord: "Gm7",    solo: seq("D4/4.+D5 C4+C5 Bb3/4+Bb4 A3/4+A4") },
+        { chord: "C7",     solo: seq("G3/4+G4 Bb3/4+Bb4 E3/2+E4") },
+        { chord: "Fmaj7",  solo: seq("F4/4+D5 E4/4+C5 C4/2+A4") },
+        { chord: "Fmaj7",  solo: seq("A3/1+F4") }
+      ]
+    }
   }
 };

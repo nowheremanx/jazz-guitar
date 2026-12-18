@@ -56,8 +56,10 @@ var COURSE = [
       { slug: "motifs", en: { title: "Motifs and development", blurb: "A short idea, repeated, moved, extended and shifted, instead of a stream of notes." } },
       { slug: "phrasing", en: { title: "Rhythm and phrasing", blurb: "Anticipations, displacement and rests: where the notes fall matters as much as which notes." } },
       { slug: "triad-pairs", en: { title: "Triad pairs", blurb: "Two triads a step apart, with no notes in common, for an open, modern sound." } },
-      { slug: "octaves", en: { title: "Octaves and double stops", blurb: "Melodies in octaves, and lines in thirds and sixths." } }
-    ]
+      { slug: "octaves", en: { title: "Octaves and double stops", blurb: "Melodies in octaves, and lines in thirds and sixths." } },
+      { slug: "say-it-again", en: { title: "Section tune: Say It Again", blurb: "A sixteen-bar tune that puts the section together: one motif, developed with targets, enclosures, superimposed arpeggios, anticipations, a triad pair and octaves." } }
+    ],
+    capstone: { lesson: "say-it-again", id: "tune", en: { title: "Say It Again", blurb: "An original sixteen-bar tune in F, written the way a solo is built: a four-note motif that comes back, lands on target notes, borrows the section's devices one by one, and ends in octaves and sixths." } }
   },
   {
     slug: "comping",
