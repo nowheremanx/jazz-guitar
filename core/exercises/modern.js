@@ -44,6 +44,19 @@ module.exports = {
         "E4 F4 A4 B4 C5/4 A4/4",
         "D5/2 r/2"
       ])
+    },
+    "bonus": {
+      title: "Bonus phrase: a tune in D dorian", tempo: 112, swing: true, comp: "drop2", line: { position: 10 },
+      bars: vamp(rep("Dm7", 8), [
+        "D5/4. B4 A4/2",
+        "r/4 G4 A4 F4/2",
+        "C5/4. B4 A4/2",
+        "r/4 G4 F4 D4/2",
+        "F5/4. E5 D5/2",
+        "r/4 C5 B4 A4/2",
+        "C5/4. B4 G4/4 F4/4",
+        "D4/2 r/2"
+      ])
     }
   },
   "pedal-points": {
@@ -71,6 +84,19 @@ module.exports = {
         { chord: "Dm7/C",   solo: seq("F4 A4 C5 D5 C5/4 A4/4") },
         { chord: "Fm6/C",   voicing: "x 3 3 1 3 x", solo: seq("Ab4/4 C5/4 D5/4 Ab4/4") },
         { chord: "Cmaj7",   solo: seq("G4/2 r/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: waiting on G", tempo: 100, swing: true, comp: "drop2", bass: "pedal", line: { position: 10, open: 20 },
+      bars: [
+        { chord: "Dm7/G",   voicing: "3 x 3 5 3 5", solo: seq("A4/4. C5 D5/2") },
+        { chord: "Fmaj7/G", voicing: "3 x 3 5 5 5", solo: seq("E5/4. C5 A4/2") },
+        { chord: "Dm7/G",   voicing: "3 x 3 5 3 5", solo: seq("F4/4. A4 C5/2") },
+        { chord: "Fmaj7/G", voicing: "3 x 3 5 5 5", solo: seq("E5/2 r/2") },
+        { chord: "Dm7/G",   voicing: "3 x 3 5 3 5", solo: seq("A4/4. C5 D5/2") },
+        { chord: "Fmaj7/G", voicing: "3 x 3 5 5 5", solo: seq("E5/4. C5 A4/4 F4/4") },
+        { chord: "G7",      solo: seq("D5/4. B4 F5/2") },
+        { chord: "Cmaj7",   solo: seq("E5/1") }
       ]
     }
   },
@@ -100,6 +126,19 @@ module.exports = {
         { chord: "G9sus4",  solo: seq("A4 C5 D5 F5 D5 C5 A4 G4") },
         { chord: "G9sus4",  solo: seq("G4/2 r/2") }
       ]
+    },
+    "bonus": {
+      title: "Bonus phrase: held over, then home", tempo: 104, swing: true, comp: ["drop2", "shell"], line: { position: 10, open: 20 },
+      bars: [
+        { chord: "Dm7",       solo: seq("F4/2 A4/4 C5/4") },
+        { chord: "G7sus4 G7", solo: seq("D5/4 C5/4 B4/2") },
+        { chord: "Cmaj7",     solo: seq("E5/2 D5/4 C5/4") },
+        { chord: "Cmaj7",     solo: seq("B4/2 r/2") },
+        { chord: "Dm7",       solo: seq("F4/2 A4/4 C5/4") },
+        { chord: "G9sus4",    solo: seq("D5/4 C5/4 A4/2") },
+        { chord: "G7sus4 G7", solo: seq("D5/4 C5/4 B4/2") },
+        { chord: "Cmaj7",     solo: seq("C5/2 r/2") }
+      ]
     }
   },
   "quartal-lines": {
@@ -123,6 +162,19 @@ module.exports = {
         "B4/4 F4/4 E4/2",
         "D4 G4 C5 F5 E5 C5 A4 G4",
         "D4/2 r/2"
+      ])
+    },
+    "bonus": {
+      title: "Bonus phrase: open fourths", tempo: 100, swing: true, comp: "drop2", line: { open: 20 },
+      bars: vamp(rep("Dm7", 8), [
+        "D4/4 G4/4 C5/2",
+        "A4/2 r/2",
+        "E4/4 A4/4 D5/2",
+        "C5/2 r/2",
+        "F5/4 C5/4 G4/2",
+        "A4/2 r/2",
+        "G4/4 C5/4 F5/4 E5/4",
+        "D5/2 r/2"
       ])
     }
   },
@@ -152,6 +204,19 @@ module.exports = {
         "E4 A4 D5 A4 Eb4 Ab4 Db5 Ab4",
         "D4/4 G4/4 A4/2"
       ])
+    },
+    "bonus": {
+      title: "Bonus phrase: one motif, out and back", tempo: 112, swing: true, comp: "drop2", line: { open: 20 },
+      bars: vamp(rep("Dm7", 8), [
+        "D5/4. C5 A4/2",
+        "r/4 F4 G4 A4/2",
+        "Eb5/4. Db5 Bb4/2",
+        "r/4 Gb4 Ab4 A4/2",
+        "D5/4. C5 A4/2",
+        "r/4 F4 G4 A4/2",
+        "C#5/4. B4 G#4/2",
+        "A4/4 F4/4 D4/2"
+      ])
     }
   },
   "slash-chords": {
@@ -179,6 +244,19 @@ module.exports = {
         { chord: "C7#9",  voicing: "x 3 2 3 4 3", solo: seq("G4 Bb4 Eb5 Bb4 G4/4 E4/4") },
         { chord: "Fmaj7", solo: seq("F4/4 A4 C5 E5/2") },
         { chord: "G/F",   voicing: "x 8 9 7 8 x", solo: seq("D5 B4 G4 B4 D5/2") }
+      ]
+    },
+    "bonus": {
+      title: "Bonus phrase: three colours over C", tempo: 96, swing: true, comp: "drop2", bass: "pedal", line: { position: 10 },
+      bars: [
+        { chord: "Cmaj7", solo: seq("E5/4. D5 B4/2") },
+        { chord: "D/C",   voicing: "x 3 x 2 3 2", solo: seq("D5/4. A4 F#4/2") },
+        { chord: "Cmaj7", solo: seq("G4/4. B4 E5/2") },
+        { chord: "D/C",   voicing: "x 3 x 2 3 2", solo: seq("A4/2 F#4/4 A4/4") },
+        { chord: "Bb/C",  voicing: "x 3 x 3 3 1", solo: seq("Bb4/4. D5 F5/2") },
+        { chord: "Bb/C",  voicing: "x 3 x 3 3 1", solo: seq("D5/2 C5/2") },
+        { chord: "D/C",   voicing: "x 3 x 2 3 2", solo: seq("F#4/4. A4 D5/2") },
+        { chord: "Cmaj7", solo: seq("E5/2 r/2") }
       ]
     }
   }
