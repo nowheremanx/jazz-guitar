@@ -262,7 +262,7 @@ module.exports = {
         { chord: "Cmaj7",  solo: seq("x-x-2-4-1-3/2 A4/4 B4/4") },
         { chord: "Am7",    solo: seq("x-x-7-9-8-8/2 B4/4 A4/4") },
         { chord: "Dm7",    solo: seq("x-x-3-5-3-5/2 G4/4 F4/4") },
-        { chord: "G7",     solo: seq("x-x-3-4-3-3/2 F4/4 D4/4") },
+        { chord: "G7",     solo: seq("x-x-3-4-3-3/2 F4/4 A4/4") },
         { chord: "Em7",    solo: seq("x-x-2-4-3-3/2 A4/4 B4/4") },
         { chord: "A7",     solo: seq("x-x-7-9-8-9/2 B4/4 A4/4") },
         { chord: "Dm7 G7", solo: seq("x-x-7-7-6-8/2 x-x-5-7-6-7/2") },
