@@ -163,6 +163,14 @@ test("comp none and bass none leave those tracks resting", () => {
   assert.deepStrictEqual(Score.build(ex).voicings, []);
 });
 
+test("a bar's own bass none rests the bass in that bar only", () => {
+  const ex = { bars: [{ chord: "C7", solo: seq("E4/1") }, { chord: "F7", bass: "none", solo: seq("F2/4 A2/4 C3/4 E3/4") }] };
+  const score = parse(Score.build(ex).tex);
+  const bars = score.tracks[2].staves[0].bars;
+  assert.ok(!bars[0].voices[0].beats[0].isRest);
+  for (const b of bars[1].voices[0].beats) assert.ok(b.isRest);
+});
+
 test("a slash chord's bass plays its written bass note on beats 1 and 3", () => {
   const ex = { bars: [{ chord: "D/C", voicing: "x 3 x 2 3 2", solo: seq("D4/1") }, { chord: "G7", solo: seq("B3/1") }] };
   const score = parse(Score.build(ex).tex);

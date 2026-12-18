@@ -159,10 +159,11 @@ var Score = (function () {
   /* ex: {title, tempo, time?: 4 | 3, comp: family or [families] or "none", compRhythm?: a name in RHYTHMS,
           bass?: "none" | "pedal", swing?: true,
           line?: solver options,
-          bars: [{chord, solo: [{note, dur, dot?}, ...], swing?: true | false}]}
+          bars: [{chord, solo: [{note, dur, dot?}, ...], swing?: true | false, bass?: "none"}]}
      swing plays the eighths long-short (alphaTab's triplet feel); a bar's own swing overrides the exercise's.
      comp "none" leaves the comping guitar silent (the solo is the comping), bass "none" the bass (the solo walks),
      bass "pedal" has it repeat each bar's bass note on beat 3 instead of moving to the fifth.
+     A bar's own bass "none" rests the bass for that bar alone, for a bar where the solo plays its own bass line.
      time is the beats in a bar, 4 (the default) or 3 for 3/4. A bar's chord is one name, or in 4/4 two separated by a
      space for two beats each ("Em7 A7"). Every bar must hold exactly that many beats of solo, and a two-chord bar must
      have a note or rest starting on beat 3.
@@ -258,7 +259,7 @@ var Score = (function () {
       var roots = parsed.map(function (c) { return c.bass != null ? c.bass : c.root; });
       var whole = time === 3 ? "r.2 {d}" : "r.1";
       compBars.push(ex.comp === "none" ? whole : compBar(frs, rhythm, b));
-      if (ex.bass === "none") {
+      if (ex.bass === "none" || ex.bars[b].bass === "none") {
         bassBars.push(whole);
       } else if (names.length === 1) {
         var second = parsed[0].bass != null || ex.bass === "pedal" ? roots[0] : (roots[0] + fifth(lib.Chords, names[0])) % 12;

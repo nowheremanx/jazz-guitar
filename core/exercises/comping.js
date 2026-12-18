@@ -269,5 +269,28 @@ module.exports = {
         { chord: "Cmaj7",  solo: seq("x-x-9-9-8-8/1") }
       ]
     }
+  },
+  "whole-band": {
+    "tune": {
+      title: "The Whole Band", tempo: 108, comp: "none", swing: true,
+      bars: [
+        { chord: "Dm7",    solo: seq("8-x-7-7-6-x/4. 10-x-10-10-10-x r/2") },
+        { chord: "G7",     solo: seq("10-x-9-10-8-x/4. 7-x-5-7-6-x r/2") },
+        { chord: "Cmaj7",  solo: seq("7-x-5-5-5-x/4. 8-x-9-9-8-x r/2") },
+        { chord: "A7",     solo: seq("5-x-5-6-5-x/4. 5-x-5-6-5-x r/4 r x-5-5-5-6-x") },
+        { chord: "Dm11",   solo: seq("r/4 x-5-5-5-6-x/4 r/4 r x-8-9-9-10-x") },
+        { chord: "G13",    solo: seq("r/4 x-8-9-9-10-x/4 r/4 r x-7-7-7-8-x") },
+        { chord: "C6/9",   solo: seq("r/4 x-7-7-7-8-x/4 r/2") },
+        { chord: "C6/9",   solo: seq("r/2 x-7-7-7-8-x/4 r/4") },
+        { chord: "Cmaj7",  solo: seq("x-x-x-9-8-7/2 C5/4 D5/4") },
+        { chord: "Am7",    solo: seq("x-x-x-9-8-8/2 B4/4 A4/4") },
+        { chord: "Dm7",    solo: seq("x-x-x-10-10-8/2 D5/4 C5/4") },
+        { chord: "G7b9",   solo: seq("x-x-x-7-9-7/2 Ab4/4 G4/4") },
+        { chord: "Cmaj7",  bass: "none", solo: seq("x-3-2-4-x-x/4 E3/4@4 D3/4@5 Db3/4@5") },
+        { chord: "Dm7 G7", bass: "none", solo: seq("x-5-3-5-x-x/4 A2/4@6 3-x-3-4-x-x/4 B2/4@5") },
+        { chord: "Cmaj7",  bass: "none", solo: seq("x-3-2-4-x-x/4 D3/4@5 E3/4@4 B2/4@5") },
+        { chord: "Cmaj7",  bass: "none", solo: seq("x-3-2-4-5-x/1") }
+      ]
+    }
   }
 };

@@ -71,8 +71,10 @@ var COURSE = [
       { slug: "upper-structures", en: { title: "Triads over a bass", blurb: "Three-note triads on the top strings that sound like richer chords." } },
       { slug: "walking-bass", en: { title: "Walking bass lines", blurb: "A note on every beat: roots, chord tones and approach notes." } },
       { slug: "bass-and-chords", en: { title: "Bass and chords together", blurb: "Play the bass line and the comping at once, as a duo guitarist does." } },
-      { slug: "chord-melody", en: { title: "Chord melody basics", blurb: "A melody on top, a chord under its main notes." } }
-    ]
+      { slug: "chord-melody", en: { title: "Chord melody basics", blurb: "A melody on top, a chord under its main notes." } },
+      { slug: "whole-band", en: { title: "Section tune: The Whole Band", blurb: "A sixteen-bar tune that puts the section together: Charleston comping in drop 3, quartal chords that arrive early, triads with a melody, and a walking bass under shells." } }
+    ],
+    capstone: { lesson: "whole-band", id: "tune", en: { title: "The Whole Band", blurb: "An original sixteen-bar tune in C that you play as the rhythm section: comping in drop 3 and in fourths with the top notes as a melody, triads that turn into chord melody, and four bars where you walk the bass yourself." } }
   },
   {
     slug: "progressions",
